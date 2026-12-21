@@ -1,0 +1,639 @@
+accelerate==1.16.0
+    # via
+    #   patram-ref (pyproject.toml)
+    #   docling-slim
+    #   flagembedding
+aiohappyeyeballs==2.7.1
+    # via aiohttp
+aiohttp==3.14.5
+    # via
+    #   datasets
+    #   fsspec
+aiosignal==1.4.0
+    # via aiohttp
+alabaster==1.0.0
+    # via sphinx
+annotated-doc==0.0.7
+    # via
+    #   fastapi
+    #   typer
+annotated-types==0.8.0
+    # via pydantic
+anyio==4.16.0
+    # via
+    #   fastapi
+    #   gradio
+    #   httpx
+    #   starlette
+attrs==26.1.0
+    # via
+    #   aiohttp
+    #   jsonschema
+    #   referencing
+babel==2.19.0
+    # via sphinx
+beautifulsoup4==4.15.0
+    # via docling-slim
+brotli==1.2.1
+    # via gradio
+certifi==2026.11.20
+    # via
+    #   docling-slim
+    #   httpcore
+    #   httpx
+    #   requests
+charset-normalizer==3.5.3
+    # via requests
+click==8.5.1
+    # via
+    #   python-oxmsg
+    #   sacremoses
+    #   uvicorn
+cloudpickle==3.1.3
+    # via joblib
+colorama==0.4.6
+    # via sacrebleu
+colorlog==6.12.0
+    # via rapidocr
+cuda-bindings==12.9.4
+    # via torch
+cuda-pathfinder==1.10.1
+    # via cuda-bindings
+cython==3.3.2
+    # via indictranstoolkit
+datasets==2.14.4
+    # via flagembedding
+defusedxml==0.7.1
+    # via
+    #   docling-core
+    #   docling-slim
+dill==0.3.7
+    # via
+    #   datasets
+    #   multiprocess
+doclang==0.11.0
+    # via docling-core
+docling==2.159.1
+    # via patram-ref (pyproject.toml)
+docling-core==2.110.0
+    # via
+    #   docling-parse
+    #   docling-slim
+docling-ibm-models==4.0.6
+    # via docling-slim
+docling-parse==7.29.1
+    # via docling-slim
+docling-slim==2.159.1
+    # via docling
+docutils==0.22.4
+    # via
+    #   sphinx
+    #   sphinx-argparse
+    #   sphinx-rtd-theme
+einops==0.8.2
+    # via patram-ref (pyproject.toml)
+et-xmlfile==2.0.0
+    # via openpyxl
+faker==40.83.0
+    # via polyfactory
+fastapi==0.168.4
+    # via gradio
+filelock==4.7.0
+    # via
+    #   huggingface-hub
+    #   torch
+    #   transformers
+filetype==1.2.0
+    # via docling-slim
+flagembedding==1.2.11
+    # via patram-ref (pyproject.toml)
+flatbuffers==26.12.11
+    # via onnxruntime
+frozenlist==1.8.0
+    # via
+    #   aiohttp
+    #   aiosignal
+fsspec==2026.9.0
+    # via
+    #   datasets
+    #   gradio-client
+    #   huggingface-hub
+    #   torch
+gradio==6.17.3
+    # via patram-ref (pyproject.toml)
+gradio-client==2.5.0
+    # via
+    #   gradio
+    #   hf-gradio
+groovy==0.1.2
+    # via gradio
+h11==0.16.0
+    # via
+    #   httpcore
+    #   uvicorn
+hf-gradio==0.4.1
+    # via gradio
+hf-xet==1.8.2
+    # via huggingface-hub
+httpcore==1.0.9
+    # via httpx
+httpx==0.29.0
+    # via
+    #   docling-slim
+    #   gradio
+    #   gradio-client
+    #   safehttpx
+huggingface-hub==0.36.2
+    # via
+    #   patram-ref (pyproject.toml)
+    #   accelerate
+    #   datasets
+    #   docling-ibm-models
+    #   docling-slim
+    #   gradio
+    #   gradio-client
+    #   sentence-transformers
+    #   tokenizers
+    #   transformers
+idna==3.22
+    # via
+    #   anyio
+    #   httpx
+    #   requests
+    #   yarl
+imagesize==2.0.1
+    # via sphinx
+indic-nlp-library-itt==0.1.1
+    # via indictranstoolkit
+indictranstoolkit==1.1.1
+    # via patram-ref (pyproject.toml)
+iniconfig==2.3.1
+    # via pytest
+jinja2==3.1.6
+    # via
+    #   gradio
+    #   sphinx
+    #   torch
+joblib==1.6.0
+    # via
+    #   sacremoses
+    #   scikit-learn
+jsonref==1.1.0
+    # via docling-core
+jsonschema==4.26.0
+    # via
+    #   docling-core
+    #   docling-slim
+jsonschema-specifications==2025.9.1
+    # via jsonschema
+langcodes==3.5.1
+    # via docling-slim
+latex2mathml==3.81.1
+    # via docling-core
+lxml==6.2.1
+    # via
+    #   doclang
+    #   python-docx
+    #   python-pptx
+    #   sacrebleu
+mail-parser==4.15.0
+    # via docling-slim
+markdown-it-py==4.4.0
+    # via rich
+marko==2.2.6
+    # via docling-slim
+markupsafe==3.0.4
+    # via
+    #   gradio
+    #   jinja2
+mdurl==0.1.2
+    # via markdown-it-py
+morfessor==2.0.6
+    # via indic-nlp-library-itt
+mpire==2.10.2
+    # via semchunk
+mpmath==1.3.0
+    # via sympy
+multidict==7.3.0
+    # via
+    #   aiohttp
+    #   yarl
+multiprocess==0.70.15
+    # via
+    #   datasets
+    #   mpire
+narwhals==2.31.0
+    # via scikit-learn
+networkx==3.7
+    # via
+    #   pymupdf
+    #   torch
+numpy==2.5.5
+    # via
+    #   patram-ref (pyproject.toml)
+    #   accelerate
+    #   datasets
+    #   docling-ibm-models
+    #   docling-slim
+    #   gradio
+    #   indic-nlp-library-itt
+    #   onnxruntime
+    #   opencv-python-headless
+    #   pandas
+    #   pymupdf
+    #   rank-bm25
+    #   rapidocr
+    #   sacrebleu
+    #   safetensors
+    #   scikit-learn
+    #   scipy
+    #   sentence-transformers
+    #   shapely
+    #   torchvision
+    #   transformers
+nvidia-cublas-cu12==12.8.4.1
+    # via
+    #   nvidia-cudnn-cu12
+    #   nvidia-cusolver-cu12
+    #   torch
+nvidia-cuda-cupti-cu12==12.8.90
+    # via torch
+nvidia-cuda-nvrtc-cu12==12.8.93
+    # via torch
+nvidia-cuda-runtime-cu12==12.8.90
+    # via torch
+nvidia-cudnn-cu12==9.10.2.21
+    # via torch
+nvidia-cufft-cu12==11.3.3.83
+    # via torch
+nvidia-cufile-cu12==1.13.1.3
+    # via torch
+nvidia-curand-cu12==10.3.9.90
+    # via torch
+nvidia-cusolver-cu12==11.7.3.90
+    # via torch
+nvidia-cusparse-cu12==12.5.8.93
+    # via
+    #   nvidia-cusolver-cu12
+    #   torch
+nvidia-cusparselt-cu12==0.7.1
+    # via torch
+nvidia-nccl-cu12==2.27.5
+    # via torch
+nvidia-nvjitlink-cu12==12.8.93
+    # via
+    #   nvidia-cufft-cu12
+    #   nvidia-cusolver-cu12
+    #   nvidia-cusparse-cu12
+    #   torch
+nvidia-nvshmem-cu12==3.4.5
+    # via torch
+nvidia-nvtx-cu12==12.8.90
+    # via torch
+olefile==0.47
+    # via python-oxmsg
+omegaconf==2.4.0
+    # via rapidocr
+onnxruntime==1.32.0
+    # via pymupdf
+opencv-python-headless==5.1.0.95
+    # via rapidocr
+openpyxl==3.1.5
+    # via docling-slim
+opentelemetry-api==1.46.2
+    # via fastapi
+orjson==3.13.0
+    # via gradio
+packaging==26.4
+    # via
+    #   accelerate
+    #   datasets
+    #   gradio
+    #   gradio-client
+    #   huggingface-hub
+    #   onnxruntime
+    #   pytest
+    #   sphinx
+    #   transformers
+pandas==3.1.2
+    # via
+    #   datasets
+    #   docling-core
+    #   gradio
+    #   indic-nlp-library-itt
+pillow==12.3.0
+    # via
+    #   patram-ref (pyproject.toml)
+    #   docling-core
+    #   docling-ibm-models
+    #   docling-parse
+    #   docling-slim
+    #   gradio
+    #   python-pptx
+    #   rapidocr
+    #   torchvision
+pluggy==1.7.0
+    # via
+    #   docling-slim
+    #   pytest
+polyfactory==3.5.0
+    # via docling-slim
+portalocker==4.5.0
+    # via sacrebleu
+propcache==0.5.4
+    # via
+    #   aiohttp
+    #   yarl
+protobuf==7.37.1
+    # via onnxruntime
+psutil==7.2.2
+    # via
+    #   accelerate
+    #   pymupdf
+pyarrow==27.0.0
+    # via
+    #   patram-ref (pyproject.toml)
+    #   datasets
+pyclipper==1.4.0
+    # via rapidocr
+pydantic==2.14.4
+    # via
+    #   docling-core
+    #   docling-parse
+    #   docling-slim
+    #   fastapi
+    #   gradio
+    #   pydantic-settings
+pydantic-core==2.50.5
+    # via pydantic
+pydantic-settings==2.16.4
+    # via
+    #   docling-core
+    #   docling-slim
+pydub==0.25.1
+    # via gradio
+pygments==2.21.0
+    # via
+    #   mpire
+    #   pytest
+    #   rich
+    #   sphinx
+pylatexenc==2.11
+    # via docling-slim
+pymupdf==2.3
+    # via
+    #   patram-ref (pyproject.toml)
+    #   pymupdf-layout
+    #   pymupdf4llm
+pymupdf-layout==2.3
+    # via
+    #   pymupdf
+    #   pymupdf4llm
+pymupdf4llm==2.3
+    # via
+    #   pymupdf
+    #   pymupdf-layout
+pypdfium2==5.15.2
+    # via docling-slim
+pytest==9.2.0
+    # via patram-ref (pyproject.toml)
+python-dateutil==4.0.0
+    # via pandas
+python-docx==1.2.0
+    # via docling-slim
+python-dotenv==1.2.4
+    # via
+    #   docling-slim
+    #   pydantic-settings
+python-multipart==0.0.37
+    # via gradio
+python-oxmsg==0.0.2
+    # via docling-slim
+python-pptx==1.0.2
+    # via docling-slim
+pytz==2026.6
+    # via gradio
+pyyaml==6.0.5
+    # via
+    #   patram-ref (pyproject.toml)
+    #   accelerate
+    #   datasets
+    #   docling-core
+    #   gradio
+    #   huggingface-hub
+    #   omegaconf
+    #   pymupdf
+    #   rapidocr
+    #   transformers
+rank-bm25==0.2.2
+    # via patram-ref (pyproject.toml)
+rapidocr==3.10.1
+    # via docling-slim
+referencing==0.37.0
+    # via
+    #   jsonschema
+    #   jsonschema-specifications
+regex==2026.12.19
+    # via
+    #   sacrebleu
+    #   sacremoses
+    #   transformers
+requests==2.34.2
+    # via
+    #   patram-ref (pyproject.toml)
+    #   datasets
+    #   docling-core
+    #   docling-slim
+    #   huggingface-hub
+    #   rapidocr
+    #   sphinx
+    #   transformers
+rich==15.0.0
+    # via
+    #   docling-slim
+    #   typer
+roman-numerals==4.1.0
+    # via sphinx
+rpds-py==2026.9.1
+    # via
+    #   jsonschema
+    #   referencing
+rtree==1.4.1
+    # via docling-slim
+sacrebleu==2.6.0
+    # via indictranstoolkit
+sacremoses==0.2.0
+    # via indictranstoolkit
+safehttpx==0.1.9
+    # via gradio
+safetensors==0.8.0
+    # via
+    #   accelerate
+    #   docling-ibm-models
+    #   transformers
+scikit-learn==1.10.0
+    # via sentence-transformers
+scipy==1.18.1
+    # via
+    #   docling-slim
+    #   scikit-learn
+    #   sentence-transformers
+semantic-version==2.10.0
+    # via gradio
+semchunk==3.2.5
+    # via docling-core
+sentence-transformers==5.7.0
+    # via flagembedding
+setuptools==84.2.1
+    # via torch
+shapely==2.2.0
+    # via rapidocr
+shellingham==1.5.4
+    # via typer
+six==1.17.0
+    # via rapidocr
+snowballstemmer==3.2.1
+    # via sphinx
+soupsieve==4.1.6
+    # via beautifulsoup4
+sphinx==9.1.1
+    # via
+    #   sphinx-argparse
+    #   sphinx-rtd-theme
+    #   sphinxcontrib-jquery
+sphinx-argparse==0.6.1
+    # via indic-nlp-library-itt
+sphinx-rtd-theme==3.1.1
+    # via indic-nlp-library-itt
+sphinxcontrib-applehelp==2.0.0
+    # via sphinx
+sphinxcontrib-devhelp==2.0.0
+    # via sphinx
+sphinxcontrib-htmlhelp==2.1.0
+    # via sphinx
+sphinxcontrib-jquery==4.1
+    # via sphinx-rtd-theme
+sphinxcontrib-jsmath==2.0.0
+    # via sphinx
+sphinxcontrib-qthelp==2.0.0
+    # via sphinx
+sphinxcontrib-serializinghtml==2.0.0
+    # via sphinx
+starlette==1.11.2
+    # via
+    #   fastapi
+    #   gradio
+sympy==1.14.0
+    # via torch
+tabulate==0.10.0
+    # via
+    #   docling-core
+    #   pymupdf
+    #   sacrebleu
+threadpoolctl==3.8.0
+    # via scikit-learn
+tokenizers==0.22.2
+    # via
+    #   sentence-transformers
+    #   transformers
+tomlkit==0.14.0
+    # via gradio
+torch==2.10.0
+    # via
+    #   -c requirements/constraints.txt
+    #   patram-ref (pyproject.toml)
+    #   accelerate
+    #   docling-ibm-models
+    #   docling-slim
+    #   flagembedding
+    #   safetensors
+    #   sentence-transformers
+    #   torchvision
+torchvision==0.25.0
+    # via
+    #   patram-ref (pyproject.toml)
+    #   docling-ibm-models
+    #   docling-slim
+tqdm==4.70.2
+    # via
+    #   patram-ref (pyproject.toml)
+    #   datasets
+    #   docling-slim
+    #   huggingface-hub
+    #   mpire
+    #   rapidocr
+    #   sacremoses
+    #   semchunk
+    #   sentence-transformers
+    #   transformers
+transformers==4.57.6
+    # via
+    #   -c requirements/constraints.txt
+    #   patram-ref (pyproject.toml)
+    #   docling-core
+    #   docling-ibm-models
+    #   flagembedding
+    #   indictranstoolkit
+    #   sentence-transformers
+tree-sitter==0.26.1
+    # via docling-core
+tree-sitter-c==0.24.2
+    # via docling-core
+tree-sitter-javascript==0.25.0
+    # via docling-core
+tree-sitter-python==0.25.0
+    # via docling-core
+tree-sitter-typescript==0.23.2
+    # via docling-core
+triton==3.6.0
+    # via torch
+typer==0.27.3
+    # via
+    #   doclang
+    #   docling-core
+    #   docling-slim
+    #   gradio
+    #   hf-gradio
+typing-extensions==4.16.0
+    # via
+    #   aiohttp
+    #   aiosignal
+    #   anyio
+    #   beautifulsoup4
+    #   docling-core
+    #   fastapi
+    #   gradio
+    #   gradio-client
+    #   huggingface-hub
+    #   opentelemetry-api
+    #   polyfactory
+    #   pydantic
+    #   pydantic-core
+    #   pydantic-settings
+    #   python-docx
+    #   python-oxmsg
+    #   python-pptx
+    #   referencing
+    #   sentence-transformers
+    #   starlette
+    #   torch
+    #   typing-inspection
+typing-inspection==0.4.5
+    # via
+    #   fastapi
+    #   pydantic
+    #   pydantic-settings
+tzdata==2026.6
+    # via python-dateutil
+urllib3==2.8.1
+    # via requests
+uvicorn==0.58.0
+    # via gradio
+websockets==17.4
+    # via docling-slim
+xlsxwriter==3.3.7
+    # via python-pptx
+xxhash==4.1.0
+    # via datasets
+yarl==1.25.1
+    # via aiohttp

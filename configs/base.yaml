@@ -4,9 +4,9 @@ name: base
 
 model:
   id: bharatgenai/Patram1.5-7B
-  revision: null            # TODO day 1: pin the commit sha; it is part of every cache key
+  revision: 02bef1fe7f87ee19288aacca852a7314567e3d96  # = data/manifests/model.json; part of every cache key
   server_url: http://localhost:8000/v1
-  served_name: Patram1.5-7B # name vLLM serves the model under
+  served_name: patram       # name the model card's launch_vllm.sh serves it under
   max_new_tokens: 8192
   temperature: 0.0          # greedy, as the model card recommends
   timeout_s: 600

@@ -25,6 +25,10 @@ The collection deliberately contains near-duplicates that make pooled retrieval 
 - Two PLFS state tables differ only in age group, and their age group appears only in the page image.
 - In Budget at a Glance, the Hindi font does not extract, and some numbers are missing from the text layer.
 
+### Overlap with the model's own examples
+
+The Patram 1.5 model repository ships example images that include pages of *Budget at a Glance 2026-27*: `budget-glance.png` and the two rupee pie charts (`budget-pie-2025-26.png`, `budget-pie-2026-27.png`). The example images are gated, so we could not see which pages they show. Every question with evidence in Budget at a Glance (c001-c008 and c013, English and Hindi) is therefore marked `meta.model_example_overlap: "possible"`. The write-up reports custom-set results with and without these questions.
+
 ### documents.csv
 
 | Column | Meaning |
@@ -56,6 +60,7 @@ One question per line, with the fields of `patram_ref.records.Question`:
 | `split` | The split of its documents. Both versions of a pair share it |
 | `meta.evidence_mode` | `any`: the listed pages are alternatives, because the same fact appears in several places, and finding one counts. `all`: every listed page is needed (multi-page questions). Benchmarks use `all` |
 | `meta.note` | How the answer was checked, e.g. "Checked visually" for chart answers |
+| `meta.model_example_overlap` | `possible` when the evidence is in a document the model's own examples show (see above) |
 | `meta.translation` | Hindi rows only: how the question was translated and whether a Hindi reader has reviewed it |
 
 ### How the questions were checked
