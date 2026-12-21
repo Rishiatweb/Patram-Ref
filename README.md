@@ -33,7 +33,7 @@ PDFs → page images (doc_id, 0-based page_index, printed page_label)
 | `results/env/` | GPU server record and smoke-test report |
 | `results/parse/<job>/<format>/report.json` | bulk-parse report: failures, truncated outputs, invalid JSON, latency, throughput, provenance |
 | `requirements/` | lockfile for the GPU machine and how to rebuild it |
-| `scripts/` | `run_eval.py`, `parse_corpus.py`, `download_benchmarks.py`, `smoke_patram.py`, `model_manifest.py`, `gpu/setup_server.sh`, custom-set and Hindi tools |
+| `scripts/` | `run_eval.py`, `parse_corpus.py`, `download_benchmarks.py`, `smoke_patram.py`, `model_manifest.py`, `gpu/setup_server.sh`, `gpu/kaggle_serve.py`, custom-set and Hindi tools |
 | `app/demo.py` | Gradio demo |
 | `docs/` | experiment plan |
 
@@ -69,6 +69,28 @@ bash scripts/gpu/setup_server.sh 0 8000             # GPU id, port
 5. runs `scripts/smoke_patram.py`, which checks all three parse formats, that greedy decoding is deterministic, the image tokens per page and one answer, and writes `results/env/smoke.json`
 
 Set `answer.image_token_estimate` in `configs/base.yaml` to the measured image tokens per page.
+
+#### On Kaggle (2x T4, free)
+
+Kaggle notebooks give two 16 GB T4s, no Docker and sessions of up to 12 hours. `scripts/gpu/kaggle_serve.py` runs the model's own `launch_vllm.sh` with a stand-in `docker` that only records the `docker run` command, then reproduces it without a container: the same vLLM version (from the image tag), the same patch files copied to where they were mounted, the same server flags. Three things change, and each is recorded under `deviations` in `results/env/server.json`:
+
+- `--tensor-parallel-size 2`: the BF16 weights do not fit one 16 GB card
+- `--dtype float16`: T4 has no BF16. The smoke test's determinism and answer checks run on FP16 output; compare a few pages with a BF16 server when one is available
+- `--max-model-len 16384`: room for the KV cache; a page needs about 2.5k image tokens plus at most 8k output tokens
+
+Notebook settings: Accelerator **GPU T4 x2**, Internet **on**, and a secret named `HF_TOKEN` (Add-ons > Secrets) from an account that has accepted the model's terms. Then:
+
+```bash
+!git clone https://github.com/Rishiatweb/Patram-Ref && cd Patram-Ref && pip install -q -e ".[benchmarks]"
+%cd Patram-Ref
+!python scripts/gpu/kaggle_serve.py                  # download, verify, serve, smoke test (~15-25 min)
+!python scripts/download_benchmarks.py
+!python scripts/bulk_parse.py --job e1 --max-docs 2  # canary
+!python scripts/bulk_parse.py --job e1
+!python scripts/cache_archive.py pack                # dist/patram-cache-*.tar.gz: save it from the Output tab
+```
+
+When a session ends, the server and anything outside `/kaggle/working` are gone. In a new session, unpack the archive (`python scripts/cache_archive.py unpack <archive>`) and re-run the same cells: every step skips what is already done, and `bulk_parse.py` parses only the pages not in the cache.
 
 ## Reproducibility
 
