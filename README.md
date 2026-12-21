@@ -37,9 +37,12 @@ PDFs → page images (doc_id, 0-based page_index, printed page_label)
 ## Setup
 
 ```bash
-pip install -e .[retrieval,dev]          # add [baselines], [translate], [demo] as needed
-pytest                                   # runs without a GPU
+pip install -e .[retrieval,benchmarks,dev]   # add [baselines], [translate], [demo] as needed
+pytest                                       # runs without a GPU
+python scripts/download_benchmarks.py        # fixed MMLongBench-Doc and MP-DocVQA subsets (about 0.6 GB)
 ```
+
+The benchmark subsets, their sources and licences are described in [data/manifests/benchmarks.md](data/manifests/benchmarks.md).
 
 ### Serve Patram 1.5
 
@@ -89,7 +92,6 @@ python scripts/run_eval.py --config configs/final.yaml --rescore   # re-score sa
 
 Each stub is marked `TODO` in the code:
 
-- Benchmark loaders and download (`benchmarks/mp_docvqa.py`, `benchmarks/mmlongbench.py`, `scripts/download_benchmarks.py`)
 - Docling reader
 - IndicTrans2 query translation
 - LLM judge

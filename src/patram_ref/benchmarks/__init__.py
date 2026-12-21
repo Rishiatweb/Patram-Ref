@@ -20,6 +20,7 @@ def load_benchmark(cfg: dict[str, Any]) -> tuple[list[Question], dict[str, Path]
     dcfg = cfg["data"]
     questions, docs = LOADERS[dcfg["benchmark"]](cfg)
     questions = [q for q in questions if q.split == dcfg.get("split", q.split)]
+    split_docs = {d for q in questions for d in q.doc_ids}  # pooled scope: the whole split
     if dcfg.get("query_lang"):
         questions = [q for q in questions if q.lang == dcfg["query_lang"]]
     if dcfg.get("categories"):
@@ -27,10 +28,11 @@ def load_benchmark(cfg: dict[str, Any]) -> tuple[list[Question], dict[str, Path]
     if dcfg.get("limit"):
         rng = random.Random(int(dcfg.get("seed", 0)))
         questions = sorted(rng.sample(questions, min(int(dcfg["limit"]), len(questions))), key=lambda q: q.qid)
-    # Only parse documents that are in scope; the pooled setting searches all of them.
+    # Only parse documents in scope. The pooled setting searches every document of the
+    # split (never documents from another split), even after category/language/limit filters.
     needed = {d for q in questions for d in q.doc_ids}
-    if not dcfg.get("pooled"):
-        docs = {d: p for d, p in docs.items() if d in needed}
+    scope = split_docs if dcfg.get("pooled") else needed
+    docs = {d: p for d, p in docs.items() if d in scope}
     missing = needed - set(docs)
     if missing:
         raise FileNotFoundError(f"{len(missing)} documents missing, e.g. {sorted(missing)[:3]}")

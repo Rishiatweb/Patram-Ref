@@ -51,6 +51,7 @@ data:
 
 paths:
   pdfs: data/pdfs
+  benchmarks: data/benchmarks
   cache: data/cache
   results: results
 
