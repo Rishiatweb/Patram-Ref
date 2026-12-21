@@ -26,3 +26,25 @@ jobs:
       # Base dependencies only: tests use a fake Patram server and never load models.
       - run: pip install -e ".[dev]"
       - run: pytest -q
+
+  lockfile:
+    name: Lockfile matches pyproject
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.11.18"
+      # Re-resolves with the committed lockfile as the preference, so it only changes when
+      # pyproject.toml or constraints.txt changed without regenerating it.
+      - run: bash requirements/compile.sh
+      - run: git diff --exit-code requirements/
+
+  shell:
+    name: Shell scripts
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: shellcheck scripts/gpu/*.sh requirements/*.sh

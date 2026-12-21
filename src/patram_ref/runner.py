@@ -15,6 +15,7 @@ from .benchmarks import load_benchmark
 from .config import config_hash, deep_merge, expand_variants, parse_override
 from .eval.report import comparison_table, paired_table
 from .eval.score import aggregate, score_one
+from .provenance import collect, require_clean_git
 from .records import Prediction, PageRef
 
 
@@ -39,12 +40,19 @@ def run(config: str, variants: list[str] | None, overrides: list[str], rescore: 
             cfg = deep_merge(cfg, parse_override(o))
         if limit:
             cfg["data"]["limit"] = limit
+        if cfg.get("require_clean_git") and not rescore:
+            require_clean_git()
+        if not (rescore or offline or cfg["model"].get("revision")):
+            raise ValueError("model.revision is not pinned; run scripts/model_manifest.py pin and set it")
         out_dir = Path(cfg["paths"]["results"]) / cfg.get("name", Path(config).stem) / vname
         out_dir.mkdir(parents=True, exist_ok=True)
         questions, docs = load_benchmark(cfg)
         print(f"[{vname}] {len(questions)} questions over {len(docs)} documents")
 
         pred_path = out_dir / "predictions.jsonl"
+        prov = collect(cfg, offline=offline or rescore)
+        (out_dir / ("rescore.json" if rescore else "run.json")).write_text(
+            json.dumps(prov, indent=2, default=str), encoding="utf-8")
         if rescore:
             saved = _load_predictions(pred_path)
             preds = [saved[q.qid] for q in questions]

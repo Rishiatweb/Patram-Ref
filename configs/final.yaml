@@ -2,6 +2,7 @@
 # the single test-set run.
 extends: base.yaml
 name: final
+require_clean_git: true   # the test-set run must come from a commit, recorded in run.json
 parse: {format: markdown, mode: whole_page}   # TODO: E1 / E3 winners
 chunk: {strategy: element}                    # TODO: E2 winner
 data: {split: test}

@@ -1,0 +1,5 @@
+# Versions the Patram 1.5 model card was tested with (Transformers fallback, and the
+# libraries bge-m3, IndicTrans2 and Docling load next to it). vLLM itself runs in the
+# container started by the model's vllm_patch/launch_vllm.sh, not from this environment.
+torch==2.10.0
+transformers==4.57.6

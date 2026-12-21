@@ -29,8 +29,10 @@ PDFs → page images (doc_id, 0-based page_index, printed page_label)
 | `configs/experiments/` | E1–E7. Each file lists `variants`, and each variant changes only the keys it names. |
 | `data/manifests/` | document lists, sources, licences, splits and questions (committed). See [SCHEMA.md](data/manifests/SCHEMA.md). |
 | `data/pdfs/`, `data/benchmarks/`, `data/cache/` | documents, benchmark files and cached model output (not committed) |
-| `results/<experiment>/<variant>/` | `predictions.jsonl`, `scores.jsonl`, `summary.json`, `config.json`, `parse_stats.json` |
-| `scripts/` | `run_eval.py`, `parse_corpus.py`, `download_benchmarks.py` |
+| `results/<experiment>/<variant>/` | `predictions.jsonl`, `scores.jsonl`, `summary.json`, `config.json`, `parse_stats.json`, `run.json` (provenance) |
+| `results/env/` | GPU server record and smoke-test report |
+| `requirements/` | lockfile for the GPU machine and how to rebuild it |
+| `scripts/` | `run_eval.py`, `parse_corpus.py`, `download_benchmarks.py`, `smoke_patram.py`, `model_manifest.py`, `gpu/setup_server.sh`, custom-set and Hindi tools |
 | `app/demo.py` | Gradio demo |
 | `docs/` | experiment plan |
 
@@ -44,16 +46,41 @@ python scripts/download_benchmarks.py        # custom set PDFs + fixed MMLongBen
 
 The benchmark subsets, their sources and licences are described in [data/manifests/benchmarks.md](data/manifests/benchmarks.md). The custom set has 53 questions over 17 public Government of India documents (Budget 2026-27, Economic Survey 2025-26, PLFS bulletins). Every custom question and 100 benchmark questions also have a Hindi version, machine-drafted and awaiting review by a Hindi reader; see [data/manifests/SCHEMA.md](data/manifests/SCHEMA.md).
 
-### Serve Patram 1.5
+### GPU setup: serve Patram 1.5
 
-You need a GPU with 24 GB or more for BF16. The model is gated: accept its terms on Hugging Face and set `HF_TOKEN`.
+Patram 1.5 in BF16 needs a Linux GPU with 24 GB or more (L4, A10, RTX 3090/4090, A100), Docker with the NVIDIA container toolkit, and a Hugging Face token with the model's access terms accepted.
 
 ```bash
-huggingface-cli download bharatgenai/Patram1.5-7B --local-dir Patram1.5-7B
-bash ./Patram1.5-7B/vllm_patch/launch_vllm.sh <gpu_id> 8000 ./Patram1.5-7B
+git clone https://github.com/Rishiatweb/Patram-Ref && cd Patram-Ref
+uv venv --python 3.12 && source .venv/bin/activate
+uv pip sync requirements/gpu-linux-py312.txt && uv pip install -e . --no-deps
+export HF_TOKEN=...                                 # never commit it; see .env.example
+python scripts/download_benchmarks.py
+bash scripts/gpu/setup_server.sh 0 8000             # GPU id, port
 ```
 
-Then pin the model commit in `configs/base.yaml` (`model.revision`). Every cache key includes it.
+`setup_server.sh` is safe to re-run. It:
+
+1. checks the GPU memory, the Docker NVIDIA runtime and the token
+2. downloads the commit pinned in [data/manifests/model.json](data/manifests/model.json) and verifies every weight file against its SHA-256
+3. starts the model's own `vllm_patch/launch_vllm.sh` (Docker, served as `patram`)
+4. records the container image digest and patch hashes in `results/env/server.json`
+5. runs `scripts/smoke_patram.py`, which checks all three parse formats, that greedy decoding is deterministic, the image tokens per page and one answer, and writes `results/env/smoke.json`
+
+Set `answer.image_token_estimate` in `configs/base.yaml` to the measured image tokens per page.
+
+## Reproducibility
+
+| What | How it is fixed |
+| --- | --- |
+| Model | Commit and weight SHA-256 hashes in `data/manifests/model.json`; `model.revision` in `configs/base.yaml`. Runs that call the model refuse an unpinned revision. Every cache key includes the revision. |
+| Model server | The model's own vLLM patch and launcher. Image digest and patch hashes in `results/env/server.json`. Greedy decoding, checked by the smoke test. |
+| Python packages | `requirements/gpu-linux-py312.txt`, a full lockfile built by `requirements/compile.sh` with the model card's torch and transformers versions (`requirements/constraints.txt`). CI fails if it is out of date. |
+| Data | Manifests with dataset revisions, seeds, splits, question IDs and file hashes in `data/manifests/`. Downloads are hash-checked. |
+| Configuration | One YAML file per experiment; each variant changes only the keys it names. The full resolved config and its hash are saved with every run. |
+| Each run | `results/<experiment>/<variant>/run.json`: git commit and uncommitted changes, packages, GPU and driver, vLLM version, model revision and manifest hashes. `configs/final.yaml` refuses to run from uncommitted code. |
+| Re-running | Parse and answer caches; `--offline` rebuilds every table from caches without a GPU, and `--rescore` re-scores saved predictions. |
+| Secrets | `HF_TOKEN` from the environment only. `.env` is ignored by git. |
 
 ## Usage
 

@@ -1,0 +1,114 @@
+{
+  "repo_id": "bharatgenai/Patram1.5-7B",
+  "revision": "02bef1fe7f87ee19288aacca852a7314567e3d96",
+  "last_modified": "2026-11-26 06:17:44+00:00",
+  "pinned_at": "2026-12-21T16:20:04+00:00",
+  "licence": "apache-2.0",
+  "gated": "auto",
+  "total_bytes": 15531650051,
+  "files": {
+    ".gitattributes": {
+      "size": 1084
+    },
+    "LICENSE": {
+      "size": 11358
+    },
+    "NOTICE": {
+      "size": 308
+    },
+    "README.md": {
+      "size": 10004
+    },
+    "added_tokens.json": {
+      "size": 247
+    },
+    "chat_template.jinja": {
+      "size": 3168
+    },
+    "config.json": {
+      "size": 2608
+    },
+    "configuration_patram15.py": {
+      "size": 8790
+    },
+    "examples/hf_examples.py": {
+      "size": 8426
+    },
+    "examples/inference_hf.py": {
+      "size": 6535
+    },
+    "examples/vllm_examples.py": {
+      "size": 3477
+    },
+    "generation_config.json": {
+      "size": 182
+    },
+    "image_processing_patram15.py": {
+      "size": 12227
+    },
+    "merges.txt": {
+      "size": 916646
+    },
+    "model-00001-of-00003.safetensors": {
+      "size": 5345889864,
+      "sha256": "d9845d118eb2975699d9c0327d91e610e9b69f5b41a0849bf309806d334b81cf"
+    },
+    "model-00002-of-00003.safetensors": {
+      "size": 5362857312,
+      "sha256": "67f66d932e7ce6ce76216c9645222f28b4a8ab21ffbe9b662254cd0831d07678"
+    },
+    "model-00003-of-00003.safetensors": {
+      "size": 4812910504,
+      "sha256": "1b34294b38bc6f7e16f45a5f044162785aff17323857cd64df77b5a88f6055b3"
+    },
+    "model.safetensors.index.json": {
+      "size": 62180
+    },
+    "modeling_patram15.py": {
+      "size": 46298
+    },
+    "preprocessor_config.json": {
+      "size": 567
+    },
+    "processing_patram15.py": {
+      "size": 10645
+    },
+    "processor_config.json": {
+      "size": 306
+    },
+    "special_tokens_map.json": {
+      "size": 802
+    },
+    "tokenizer.json": {
+      "size": 7139097,
+      "sha256": "66a2ca893023286be67ffec59c9c565e16a8479253822efbd1838cf29795885a"
+    },
+    "tokenizer_config.json": {
+      "size": 6470
+    },
+    "video_preprocessor_config.json": {
+      "size": 995
+    },
+    "video_processing_patram15.py": {
+      "size": 21205
+    },
+    "vision_ops_patram15.py": {
+      "size": 3650
+    },
+    "vllm_patch/chat_template_trained.jinja": {
+      "size": 3168
+    },
+    "vllm_patch/launch_vllm.sh": {
+      "size": 2839
+    },
+    "vllm_patch/patram15_vllm0.30.0_patched.py": {
+      "size": 96380
+    },
+    "vllm_patch/register_arch.py": {
+      "size": 1630
+    },
+    "vocab.json": {
+      "size": 1611079
+    }
+  }
+}
