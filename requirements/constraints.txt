@@ -3,3 +3,5 @@
 # container started by the model's vllm_patch/launch_vllm.sh, not from this environment.
 torch==2.10.0
 transformers==4.57.6
+# Docling: the version is part of its parse-cache key (configs/base.yaml parse.docling.version).
+docling==2.159.1

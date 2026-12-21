@@ -132,11 +132,96 @@ def parse_with_pymupdf(doc_paths: dict[str, Path]) -> list[ParsedPage]:
     return pages
 
 
-def parse_with_docling(doc_paths: dict[str, Path], cfg: dict[str, Any]) -> list[ParsedPage]:
-    """TODO(day 3): docling DocumentConverter -> per-page Markdown
-    (``result.document.export_to_markdown(page_no=n)``), cached like Patram output.
-    ``chunk.strategy: docling_native`` (HybridChunker) is a separate full-pipeline variant."""
-    raise NotImplementedError("Docling reader not implemented yet (E6)")
+def docling_options(cfg: dict[str, Any]) -> dict[str, Any]:
+    d = cfg["parse"].get("docling") or {}
+    return {"version": d.get("version"), "ocr": bool(d.get("ocr", True)),
+            "ocr_engine": d.get("ocr_engine", "rapidocr"), "table_mode": d.get("table_mode", "accurate")}
+
+
+def docling_cache(cfg: dict[str, Any]) -> tuple[ParseCache, str]:
+    """Cache and key for Docling output. The pinned Docling version plays the part of the model
+    revision, and the pipeline options the part of the prompt, so changing either never reuses
+    old output."""
+    o = docling_options(cfg)
+    if not o["version"]:
+        raise ValueError("parse.docling.version is not pinned")
+    key = f"docling|ocr={o['ocr']}|ocr_engine={o['ocr_engine']}|tables={o['table_mode']}"
+    return ParseCache(cfg["paths"]["cache"], "docling", f"docling-{o['version']}"), key
+
+
+def _docling_converter(opts: dict[str, Any]):
+    from importlib import metadata
+
+    from docling.datamodel.base_models import InputFormat
+    from docling.datamodel.pipeline_options import EasyOcrOptions, PdfPipelineOptions, RapidOcrOptions, TableFormerMode
+    from docling.document_converter import DocumentConverter, PdfFormatOption
+
+    have = metadata.version("docling")
+    if have != opts["version"]:
+        raise RuntimeError(f"docling {have} installed, config pins {opts['version']} (parse.docling.version)")
+    engines = {"easyocr": EasyOcrOptions, "rapidocr": RapidOcrOptions}
+    po = PdfPipelineOptions(do_ocr=opts["ocr"], do_table_structure=True)
+    po.ocr_options = engines[opts["ocr_engine"]]()
+    po.table_structure_options.mode = TableFormerMode(opts["table_mode"])
+    return DocumentConverter(format_options={InputFormat.PDF: PdfFormatOption(pipeline_options=po)})
+
+
+def _docling_pages(converter, pdf: Path, n_pages: int) -> list[tuple[str | None, str | None]]:
+    """(markdown, error) per page, one conversion per document. A page Docling could not
+    convert gets an error and no text."""
+    from docling.datamodel.base_models import ConversionStatus
+
+    res = converter.convert(str(pdf), raises_on_error=False)
+    if res.status not in (ConversionStatus.SUCCESS, ConversionStatus.PARTIAL_SUCCESS):
+        err = "; ".join(e.error_message for e in res.errors) or str(res.status)
+        return [(None, f"docling: {err}")] * n_pages
+    done = set(res.document.pages)  # 1-based page numbers that converted
+    return [(res.document.export_to_markdown(page_no=i + 1), None) if i + 1 in done
+            else (None, "docling: page not converted") for i in range(n_pages)]
+
+
+def parse_with_docling(
+    doc_paths: dict[str, Path], cfg: dict[str, Any], from_cache: bool = False,
+    on_page: Callable[[ParsedPage], None] | None = None,
+) -> list[ParsedPage]:
+    """Parse with Docling (E6 comparison reader) into per-page Markdown, cached like Patram.
+
+    Docling converts a whole document at once (layout model, TableFormer, OCR for scanned
+    pages), so a document with any page missing from the cache is converted again in full.
+    ``latency_s`` is the document's conversion time divided by its pages. Pictures, charts
+    included, come out as ``<!-- image -->``: Docling does not read them.
+    """
+    cache, key = docling_cache(cfg)
+    opts = docling_options(cfg)
+    out: list[ParsedPage] = []
+    converter = None
+    for doc_id, pdf in tqdm(sorted(doc_paths.items()), desc="docling"):
+        refs = page_refs(pdf, doc_id)
+        hits = [cache.get(r, "markdown", "whole_page", key) for r in refs]
+        if all(h is not None for h in hits):
+            out += hits
+            continue
+        if from_cache:
+            missing = next(r for r, h in zip(refs, hits) if h is None)
+            raise MissingCacheError(f"no cached Docling output for {missing.cite()}")
+        converter = converter or _docling_converter(opts)
+        t0 = time.perf_counter()
+        try:
+            results = _docling_pages(converter, pdf, len(refs))
+        except Exception as e:  # noqa: BLE001 - recorded per page, never cached
+            results = [(None, f"docling: {e!r}")] * len(refs)
+        per_page = (time.perf_counter() - t0) / max(1, len(refs))
+        for ref, (text, err) in zip(refs, results):
+            if err is None:
+                page = ParsedPage(ref, "docling", "markdown", "whole_page", text or "", prompt=key,
+                                  model_revision=f"docling-{opts['version']}", latency_s=per_page)
+                cache.put(page)
+            else:
+                page = ParsedPage(ref, "docling", "markdown", "whole_page", "", ok=False, error=err, prompt=key)
+            out.append(page)
+            if on_page:
+                on_page(page)
+    return out
 
 
 def parse_corpus(
@@ -148,8 +233,12 @@ def parse_corpus(
     if reader == "pymupdf":
         return parse_with_pymupdf(doc_paths)
     if reader == "docling":
-        return parse_with_docling(doc_paths, cfg)
+        return parse_with_docling(doc_paths, cfg, from_cache=from_cache)
     raise ValueError(f"unknown reader {reader!r}")
+
+
+def _mean(xs: list[float]) -> float | None:
+    return sum(xs) / len(xs) if xs else None  # None: the reader does not report this
 
 
 def parse_stats(pages: list[ParsedPage]) -> dict[str, Any]:
@@ -171,8 +260,8 @@ def parse_stats(pages: list[ParsedPage]) -> dict[str, Any]:
         "mean_latency_s": round(sum(lat) / len(lat), 2) if lat else None,
         "p50_latency_s": pct(0.5),
         "p95_latency_s": pct(0.95),
-        "mean_output_tokens": (sum(p.output_tokens or 0 for p in ok) / len(ok)) if ok else None,
-        "mean_prompt_tokens": (sum(p.prompt_tokens or 0 for p in ok) / len(ok)) if ok else None,
+        "mean_output_tokens": _mean([p.output_tokens for p in ok if p.output_tokens is not None]),
+        "mean_prompt_tokens": _mean([p.prompt_tokens for p in ok if p.prompt_tokens is not None]),
     }
     if ok and ok[0].format == "json":
         stats["json_invalid"] = sum(not json_is_valid(p.raw) for p in ok)

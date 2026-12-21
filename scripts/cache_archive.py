@@ -4,7 +4,8 @@ without a GPU (`run_eval.py --offline`).
     python scripts/cache_archive.py pack                 # -> dist/patram-cache-<rev>.tar.gz (+ .sha256)
     python scripts/cache_archive.py unpack <archive>     # checks the SHA-256, then extracts into data/cache
 
-The archive holds the parse cache and the answer cache for the pinned model revision only.
+The archive holds the Patram parse cache and the answer cache for the pinned model revision,
+and the Docling parse cache for the pinned Docling version (parse.docling.version).
 It is deterministic: the same cache always gives the same bytes and the same hash, so the
 hash can be written into the README next to the download link. Unpacking refuses an
 archive whose hash differs from its .sha256 file, and any member path outside data/cache.
@@ -28,6 +29,13 @@ def revision() -> str:
     return json.loads((ROOT / "data" / "manifests" / "model.json").read_text(encoding="utf-8"))["revision"]
 
 
+def docling_version() -> str | None:
+    sys.path.insert(0, str(ROOT / "src"))
+    from patram_ref.config import load_config
+
+    return (load_config(ROOT / "configs" / "base.yaml")["parse"].get("docling") or {}).get("version")
+
+
 def sha256(path: Path) -> str:
     h = hashlib.sha256()
     with path.open("rb") as f:
@@ -39,6 +47,8 @@ def sha256(path: Path) -> str:
 def pack() -> None:
     rev = revision()
     roots = [CACHE / "patram" / rev, CACHE / "answers" / rev]
+    if docling_version():
+        roots.append(CACHE / "docling" / f"docling-{docling_version()}")
     files = sorted(p for r in roots if r.exists() for p in r.rglob("*.json"))
     if not files:
         sys.exit(f"nothing cached for revision {rev}")
