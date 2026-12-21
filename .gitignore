@@ -15,3 +15,6 @@ data/translations/
 results/_scratch/
 
 .env
+
+# Cache archives for release (published separately, not committed)
+dist/

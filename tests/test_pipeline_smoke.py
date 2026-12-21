@@ -44,6 +44,7 @@ def test_end_to_end_with_fake_patram(tmp_path, monkeypatch):
     cfg = deep_merge(load_config(ROOT / "configs/base.yaml"), {
         "retrieve": {"method": "bm25"},
         "chunk": {"strategy": "element"},
+        "parse": {"concurrency": 1},  # the fake maps calls to pages by call order
         "paths": {"cache": str(tmp_path / "cache"), "results": str(tmp_path / "results")},
     })
     system = System(cfg, {"report": pdf})

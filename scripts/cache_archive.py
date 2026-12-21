@@ -1,0 +1,88 @@
+"""Pack the Patram caches into one archive, and unpack it, so results can be reproduced
+without a GPU (`run_eval.py --offline`).
+
+    python scripts/cache_archive.py pack                 # -> dist/patram-cache-<rev>.tar.gz (+ .sha256)
+    python scripts/cache_archive.py unpack <archive>     # checks the SHA-256, then extracts into data/cache
+
+The archive holds the parse cache and the answer cache for the pinned model revision only.
+It is deterministic: the same cache always gives the same bytes and the same hash, so the
+hash can be written into the README next to the download link. Unpacking refuses an
+archive whose hash differs from its .sha256 file, and any member path outside data/cache.
+"""
+
+import argparse
+import gzip
+import hashlib
+import io
+import json
+import sys
+import tarfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+CACHE = ROOT / "data" / "cache"
+DIST = ROOT / "dist"
+
+
+def revision() -> str:
+    return json.loads((ROOT / "data" / "manifests" / "model.json").read_text(encoding="utf-8"))["revision"]
+
+
+def sha256(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        for block in iter(lambda: f.read(1 << 20), b""):
+            h.update(block)
+    return h.hexdigest()
+
+
+def pack() -> None:
+    rev = revision()
+    roots = [CACHE / "patram" / rev, CACHE / "answers" / rev]
+    files = sorted(p for r in roots if r.exists() for p in r.rglob("*.json"))
+    if not files:
+        sys.exit(f"nothing cached for revision {rev}")
+    DIST.mkdir(exist_ok=True)
+    out = DIST / f"patram-cache-{rev[:8]}.tar.gz"
+    with out.open("wb") as raw, gzip.GzipFile(fileobj=raw, mode="wb", mtime=0) as gz, \
+            tarfile.open(fileobj=gz, mode="w", format=tarfile.PAX_FORMAT) as tar:
+        for p in files:
+            data = p.read_bytes()
+            info = tarfile.TarInfo(p.relative_to(CACHE).as_posix())
+            info.size, info.mtime, info.mode = len(data), 0, 0o644
+            tar.addfile(info, io.BytesIO(data))
+    digest = sha256(out)
+    out.with_name(out.name + ".sha256").write_text(f"{digest}  {out.name}\n", encoding="utf-8")
+    print(f"{out} ({len(files)} files, {out.stat().st_size / 1e6:.1f} MB)\nsha256 {digest}")
+
+
+def unpack(archive: Path) -> None:
+    expected_file = archive.with_name(archive.name + ".sha256")
+    if not expected_file.exists():
+        sys.exit(f"{expected_file} missing: cannot check the archive")
+    expected = expected_file.read_text(encoding="utf-8").split()[0]
+    if sha256(archive) != expected:
+        sys.exit("SHA-256 differs from the .sha256 file: refusing to unpack")
+    CACHE.mkdir(parents=True, exist_ok=True)
+    with tarfile.open(archive, "r:gz") as tar:
+        members = tar.getmembers()
+        for m in members:
+            target = (CACHE / m.name).resolve()
+            if not m.isfile() or CACHE.resolve() not in target.parents:
+                sys.exit(f"unexpected member {m.name!r}: refusing to unpack")
+        tar.extractall(CACHE, members=members, filter="data")
+    print(f"unpacked {len(members)} files into {CACHE}")
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("pack")
+    u = sub.add_parser("unpack")
+    u.add_argument("archive", type=Path)
+    a = ap.parse_args()
+    pack() if a.cmd == "pack" else unpack(a.archive)
+
+
+if __name__ == "__main__":
+    main()

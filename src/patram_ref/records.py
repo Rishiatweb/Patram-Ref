@@ -45,6 +45,13 @@ class ParsedPage:
     model_revision: str | None = None
     latency_s: float | None = None
     output_tokens: int | None = None
+    prompt_tokens: int | None = None
+    finish_reason: str | None = None  # "length" means the output hit max_new_tokens (truncated)
+    attempts: int | None = None  # HTTP attempts, including retries
+
+    @property
+    def truncated(self) -> bool:
+        return self.finish_reason == "length"
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)

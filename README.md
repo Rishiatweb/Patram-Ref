@@ -31,6 +31,7 @@ PDFs → page images (doc_id, 0-based page_index, printed page_label)
 | `data/pdfs/`, `data/benchmarks/`, `data/cache/` | documents, benchmark files and cached model output (not committed) |
 | `results/<experiment>/<variant>/` | `predictions.jsonl`, `scores.jsonl`, `summary.json`, `config.json`, `parse_stats.json`, `run.json` (provenance) |
 | `results/env/` | GPU server record and smoke-test report |
+| `results/parse/<job>/<format>/report.json` | bulk-parse report: failures, truncated outputs, invalid JSON, latency, throughput, provenance |
 | `requirements/` | lockfile for the GPU machine and how to rebuild it |
 | `scripts/` | `run_eval.py`, `parse_corpus.py`, `download_benchmarks.py`, `smoke_patram.py`, `model_manifest.py`, `gpu/setup_server.sh`, custom-set and Hindi tools |
 | `app/demo.py` | Gradio demo |
@@ -79,7 +80,8 @@ Set `answer.image_token_estimate` in `configs/base.yaml` to the measured image t
 | Data | Manifests with dataset revisions, seeds, splits, question IDs and file hashes in `data/manifests/`. Downloads are hash-checked. |
 | Configuration | One YAML file per experiment; each variant changes only the keys it names. The full resolved config and its hash are saved with every run. |
 | Each run | `results/<experiment>/<variant>/run.json`: git commit and uncommitted changes, packages, GPU and driver, vLLM version, model revision and manifest hashes. `configs/final.yaml` refuses to run from uncommitted code. |
-| Re-running | Parse and answer caches; `--offline` rebuilds every table from caches without a GPU, and `--rescore` re-scores saved predictions. |
+| Re-running | Parse and answer caches; `--offline` rebuilds every table from caches without a GPU, and `--rescore` re-scores saved predictions. `scripts/cache_archive.py pack` writes the caches for the pinned revision to one deterministic archive with its SHA-256; `unpack` checks the hash before extracting. |
+| Parsing | Concurrent requests with retries on transient errors; failed pages are never cached and are retried on the next run. Outputs that hit the token limit are flagged as truncated. Greedy outputs can differ slightly between vLLM batch compositions, so experiments read the cache rather than re-parsing. |
 | Secrets | `HF_TOKEN` from the environment only. `.env` is ignored by git. |
 
 ## Usage
@@ -89,8 +91,14 @@ Set `answer.image_token_estimate` in `configs/base.yaml` to the measured image t
 patram-ref ask --pdfs path/to/pdfs "What was the total expenditure in 2024-25?"
 patram-ref ask --pdfs path/to/pdfs --lang hi "2024-25 में कुल व्यय कितना था?"
 
-# Parse a collection once per format (fills the cache)
-python scripts/parse_corpus.py --pdfs data/pdfs/custom --set parse.format=html
+# Bulk-parse the evaluation corpus (configs/parse_plan.yaml), resumable
+python scripts/bulk_parse.py --dry-run          # pages, cached, to do, time estimate
+python scripts/bulk_parse.py --job e1 --max-docs 2   # canary first
+python scripts/bulk_parse.py --job e1           # E1: Markdown, HTML and JSON on its sets
+python scripts/bulk_parse.py --job markdown     # everything else in Markdown
+
+# Parse any folder of PDFs (fills the same cache)
+python scripts/parse_corpus.py --pdfs path/to/pdfs --set parse.format=html
 
 # Run an experiment: one table, every variant, bootstrap 95% CIs, paired differences
 python scripts/run_eval.py --config configs/experiments/e1_format.yaml

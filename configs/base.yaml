@@ -10,12 +10,15 @@ model:
   max_new_tokens: 8192
   temperature: 0.0          # greedy, as the model card recommends
   timeout_s: 600
+  retries: 3                # connection errors, timeouts, 429 and 5xx; backoff 5 s, doubling
+  retry_backoff_s: 5
 
 parse:
   reader: patram            # patram | pymupdf | docling
   format: markdown          # markdown | html | json
   mode: whole_page          # whole_page | element_crop | tile_2x2
   dpi: 144
+  concurrency: 8            # requests in flight while parsing; vLLM batches them
 
 chunk:
   strategy: fixed           # fixed | page | element

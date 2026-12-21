@@ -1,0 +1,157 @@
+"""Bulk-parse the corpus with Patram into the parse cache, following configs/parse_plan.yaml.
+
+    python scripts/bulk_parse.py --dry-run                  # pages, cached, to do, time estimate
+    python scripts/bulk_parse.py --job e1                   # E1: three formats on its sets
+    python scripts/bulk_parse.py --job markdown --format html   # re-parse in the E1 winner
+    python scripts/bulk_parse.py --job e1 --max-docs 2      # canary run on a few documents
+
+Re-running is safe: cached pages are skipped and failed pages are retried. For every job and
+format it writes results/parse/<job>/<format>/report.json: parse statistics overall and per
+set (failures, truncated outputs, invalid JSON, latency percentiles, tokens), throughput,
+the failed and truncated pages, and the provenance record (commit, packages, GPU, vLLM
+version, model revision). The command exits with status 2 if any page failed, so a re-run
+is needed.
+
+Requests run concurrently (parse.concurrency), and vLLM batches them. Greedy outputs can
+differ slightly between batch compositions, so a page parsed again may not match its cached
+text exactly; the cache, not a re-parse, is what the experiments use.
+"""
+
+import argparse
+import json
+import sys
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+
+from patram_ref.benchmarks import load_benchmark  # noqa: E402
+from patram_ref.cache import ParseCache  # noqa: E402
+from patram_ref.config import deep_merge, load_config  # noqa: E402
+from patram_ref.ingest import page_refs  # noqa: E402
+from patram_ref.patram import PatramClient  # noqa: E402
+from patram_ref.provenance import collect, server_info  # noqa: E402
+from patram_ref.readers import _prompt_id, parse_stats, parse_with_patram  # noqa: E402
+
+OUT = ROOT / "results" / "parse"
+
+
+def set_docs(cfg: dict, s: dict) -> dict[str, Path]:
+    c = deep_merge(cfg, {"data": {"benchmark": s["benchmark"], "split": s["split"], "pooled": True,
+                                  "query_lang": None, "paired_only": False, "categories": None, "limit": None}})
+    _, docs = load_benchmark(c)
+    return docs
+
+
+def job_docs(cfg: dict, job: dict, max_docs: int | None) -> tuple[dict[str, Path], dict[str, str]]:
+    docs, set_of = {}, {}
+    for s in job["sets"]:
+        name = f"{s['benchmark']}/{s['split']}"
+        found = set_docs(cfg, s)
+        for d in sorted(found)[:max_docs] if max_docs else sorted(found):
+            docs[d] = found[d]
+            set_of.setdefault(d, name)
+    return docs, set_of
+
+
+def cached_count(cfg: dict, docs: dict[str, Path], fmt: str) -> tuple[int, int]:
+    mode = cfg["parse"]["mode"]
+    cache = ParseCache(cfg["paths"]["cache"], "patram", cfg["model"].get("revision"))
+    prompt = f"{fmt}|{mode}|" + _prompt_id(fmt, mode)
+    refs = [r for d, p in docs.items() for r in page_refs(p, d)]
+    return len(refs), sum(cache.path(r, fmt, mode, prompt).exists() for r in refs)
+
+
+def throughput_estimate(fmt: str) -> tuple[float | None, str]:
+    """Pages per hour from earlier reports at this format, else from the smoke test."""
+    rates = []
+    for rep in OUT.glob(f"*/{fmt}/report.json"):
+        r = json.loads(rep.read_text(encoding="utf-8"))
+        if r.get("pages_per_hour"):
+            rates.append(r["pages_per_hour"])
+    if rates:
+        return max(rates), "measured in an earlier run"
+    smoke = ROOT / "results" / "env" / "smoke.json"
+    if smoke.exists():
+        lat = json.loads(smoke.read_text(encoding="utf-8"))["checks"].get("parse_formats", {}).get(fmt, {}).get("latency_s")
+        if lat:
+            return 3600 / lat, "smoke test, one request at a time (concurrency will be faster)"
+    return None, "no measurement yet: run the smoke test"
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--plan", default=str(ROOT / "configs" / "parse_plan.yaml"))
+    ap.add_argument("--job", action="append", help="run only these jobs (default: all, in plan order)")
+    ap.add_argument("--format", action="append", help="override the job's formats")
+    ap.add_argument("--dry-run", action="store_true", help="count pages and cached pages; no model calls")
+    ap.add_argument("--max-docs", type=int, help="only the first N documents of each set (canary run)")
+    ap.add_argument("--concurrency", type=int, help="override parse.concurrency")
+    ap.add_argument("--url", help="override model.server_url")
+    a = ap.parse_args()
+
+    cfg = load_config(a.plan)
+    if a.concurrency:
+        cfg["parse"]["concurrency"] = a.concurrency
+    if a.url:
+        cfg["model"]["server_url"] = a.url
+    jobs = [j for j in cfg["jobs"] if not a.job or j["name"] in a.job]
+    if a.job and len(jobs) != len(a.job):
+        sys.exit(f"unknown job; the plan has {[j['name'] for j in cfg['jobs']]}")
+
+    print(f"{'job':10} {'format':9} {'docs':>5} {'pages':>6} {'cached':>7} {'to do':>6}  estimate")
+    work = []
+    for job in jobs:
+        docs, set_of = job_docs(cfg, job, a.max_docs)
+        for fmt in a.format or job["formats"]:
+            pages, cached = cached_count(cfg, docs, fmt)
+            rate, src = throughput_estimate(fmt)
+            est = f"{(pages - cached) / rate:.1f} h ({src})" if rate else src
+            print(f"{job['name']:10} {fmt:9} {len(docs):>5} {pages:>6} {cached:>7} {pages - cached:>6}  {est}")
+            work.append((job, fmt, docs, set_of))
+    if a.dry_run:
+        return 0
+
+    if not cfg["model"].get("revision"):
+        sys.exit("model.revision is not pinned")
+    served = server_info(cfg["model"]).get("models") or []
+    if cfg["model"]["served_name"] not in served:
+        sys.exit(f"server at {cfg['model']['server_url']} does not serve {cfg['model']['served_name']!r} "
+                 f"(serves {served}); start it with scripts/gpu/setup_server.sh")
+
+    client = PatramClient(cfg["model"])
+    any_failed = False
+    for job, fmt, docs, set_of in work:
+        c = deep_merge(cfg, {"parse": {"format": fmt}})
+        _, cached_before = cached_count(c, docs, fmt)
+        t0 = time.time()
+        pages = parse_with_patram(docs, c, client)
+        wall = time.time() - t0
+        parsed_now = sum(1 for p in pages if p.ok) - cached_before
+        failed = [p for p in pages if not p.ok]
+        any_failed |= bool(failed)
+        report = {
+            "job": job["name"], "format": fmt, "mode": c["parse"]["mode"], "dpi": c["parse"]["dpi"],
+            "concurrency": c["parse"]["concurrency"], "max_docs": a.max_docs,
+            "stats": parse_stats(pages),
+            "by_set": {s: parse_stats([p for p in pages if set_of[p.ref.doc_id] == s])
+                       for s in sorted(set(set_of.values()))},
+            "pages_cached_before": cached_before, "pages_parsed_now": parsed_now, "wall_s": round(wall, 1),
+            "pages_per_hour": round(parsed_now / wall * 3600, 1) if parsed_now > 0 and wall > 0 else None,
+            "failed": [{"doc_id": p.ref.doc_id, "page_index": p.ref.page_index, "error": p.error} for p in failed],
+            "truncated": [{"doc_id": p.ref.doc_id, "page_index": p.ref.page_index} for p in pages if p.ok and p.truncated],
+            "env": collect(c),
+        }
+        out = OUT / job["name"] / fmt / "report.json"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(json.dumps(report, indent=2, ensure_ascii=False, default=str), encoding="utf-8")
+        s = report["stats"]
+        print(f"[{job['name']}/{fmt}] {s['pages']} pages: {s['parse_failures']} failed, {s['truncated']} truncated"
+              + (f", {s['json_invalid']} invalid JSON" if "json_invalid" in s else "")
+              + f"; {report['pages_per_hour'] or '-'} pages/h -> {out}")
+    return 2 if any_failed else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
