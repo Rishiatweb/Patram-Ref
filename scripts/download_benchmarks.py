@@ -1,7 +1,8 @@
-"""Fetch the benchmark subsets named in data/manifests/*_subset.json.
+"""Fetch the benchmark subsets named in data/manifests/*_subset.json, and the custom set's
+PDFs listed in data/manifests/documents.csv.
 
     pip install -e .[benchmarks]
-    python scripts/download_benchmarks.py                       # fetch both subsets
+    python scripts/download_benchmarks.py                       # fetch everything
     python scripts/download_benchmarks.py --only mmlongbench    # one benchmark
 
 Maintainers only: ``--reselect`` draws a new subset and overwrites the committed manifest.
@@ -14,13 +15,13 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from patram_ref.benchmarks import mmlongbench, mp_docvqa  # noqa: E402
+from patram_ref.benchmarks import custom, mmlongbench, mp_docvqa  # noqa: E402
 from patram_ref.benchmarks.common import manifest_path  # noqa: E402
 
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--only", choices=["mmlongbench", "mp_docvqa"], action="append")
+    ap.add_argument("--only", choices=["custom", "mmlongbench", "mp_docvqa"], action="append")
     ap.add_argument("--reselect", action="store_true", help="draw a new subset and overwrite the manifest")
     ap.add_argument("--seed", type=int, default=13)
     ap.add_argument("--mmlb-dev-pages", type=int, default=700)
@@ -30,7 +31,11 @@ def main() -> None:
     ap.add_argument("--mp-max-shards", type=int, default=4)
     ap.add_argument("--keep-shards", action="store_true", help="keep downloaded MP-DocVQA parquet shards")
     a = ap.parse_args()
-    targets = a.only or ["mmlongbench", "mp_docvqa"]
+    targets = a.only or ["custom", "mmlongbench", "mp_docvqa"]
+
+    failed = []
+    if "custom" in targets:
+        failed += [f"custom/{d}" for d in custom.fetch()]
 
     if "mmlongbench" in targets:
         if a.reselect or not manifest_path("mmlongbench").exists():
@@ -40,6 +45,8 @@ def main() -> None:
         if a.reselect or not manifest_path("mp_docvqa").exists():
             print("selecting:", mp_docvqa.select(a.seed, a.mp_dev_questions, a.mp_test_questions, a.mp_max_shards))
         mp_docvqa.fetch(keep_shards=a.keep_shards)
+    if failed:
+        sys.exit("could not fetch: " + ", ".join(failed))
 
 
 if __name__ == "__main__":

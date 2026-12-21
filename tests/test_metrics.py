@@ -56,3 +56,14 @@ def test_paired_bootstrap_detects_clear_gain():
     b = [1.0] * 40 + [0.0] * 10
     r = M.paired_bootstrap(a, b, n=500, seed=0)
     assert r["diff"] == 0.8 and r["lo"] > 0 and r["p"] < 0.01
+
+
+def test_any_mode_treats_gold_pages_as_alternatives():
+    pages = [("b", 7), ("a", 1)]
+    gold = [("a", 1), ("c", 2)]
+    assert M.evidence_recall_at_k(pages, gold, 2) == 0.5
+    assert M.evidence_recall_at_k(pages, gold, 2, mode="any") == 1.0
+    assert M.evidence_recall_at_k(pages, gold, 1, mode="any") == 0.0
+    assert M.complete_evidence_at_k(pages, gold, 2, mode="any") == 1.0
+    assert M.citation_page_scores([("a", 1)], gold, mode="any")["citation_recall"] == 1.0
+    assert M.citation_page_scores([("a", 1)], gold)["citation_recall"] == 0.5

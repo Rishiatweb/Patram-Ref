@@ -66,29 +66,44 @@ def ranked_pages(retrieved: list[dict]) -> list[tuple[str, int]]:
     return list(seen)
 
 
-def evidence_recall_at_k(pages: list[tuple[str, int]], gold: Iterable[tuple[str, int]], k: int) -> float | None:
+def evidence_recall_at_k(
+    pages: list[tuple[str, int]], gold: Iterable[tuple[str, int]], k: int, mode: str = "all"
+) -> float | None:
+    """Share of gold pages in the top k. With ``mode="any"`` the gold pages are alternatives
+    (the same fact repeated in several places), so finding any one counts as 1."""
     gold = set(gold)
     if not gold:
         return None
-    return len(gold & set(pages[:k])) / len(gold)
+    hit = gold & set(pages[:k])
+    if mode == "any":
+        return float(bool(hit))
+    return len(hit) / len(gold)
 
 
-def complete_evidence_at_k(pages: list[tuple[str, int]], gold: Iterable[tuple[str, int]], k: int) -> float | None:
+def complete_evidence_at_k(
+    pages: list[tuple[str, int]], gold: Iterable[tuple[str, int]], k: int, mode: str = "all"
+) -> float | None:
     gold = set(gold)
     if not gold:
         return None
+    if mode == "any":
+        return float(bool(gold & set(pages[:k])))
     return float(gold <= set(pages[:k]))
 
 
-def citation_page_scores(cited: Iterable[tuple[str, int]], gold: Iterable[tuple[str, int]]) -> dict[str, float | None]:
+def citation_page_scores(
+    cited: Iterable[tuple[str, int]], gold: Iterable[tuple[str, int]], mode: str = "all"
+) -> dict[str, float | None]:
     """Page-level proxy. Whether a cited page truly *supports* the answer is judged separately
-    (eval/judge.py + a hand-checked sample)."""
+    (eval/judge.py + a hand-checked sample). With ``mode="any"``, citing one of the
+    alternative gold pages gives full recall."""
     cited, gold = set(cited), set(gold)
     if not gold:
         return {"citation_precision": None, "citation_recall": None}
+    hit = cited & gold
     return {
-        "citation_precision": len(cited & gold) / len(cited) if cited else 0.0,
-        "citation_recall": len(cited & gold) / len(gold),
+        "citation_precision": len(hit) / len(cited) if cited else 0.0,
+        "citation_recall": float(bool(hit)) if mode == "any" else len(hit) / len(gold),
     }
 
 

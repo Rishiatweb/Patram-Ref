@@ -15,7 +15,15 @@ def score_one(q: Question, p: Prediction, cfg: dict[str, Any]) -> dict[str, Any]
     pages = M.ranked_pages(p.retrieved)
     packed = set(p.meta.get("packed", []))
     context_pages = M.ranked_pages([r for r in p.retrieved if r["chunk_id"] in packed]) if packed else []
-    evidence_in_context = (set(gold) <= set(context_pages)) if gold else None
+    # "all": every gold page is needed (multi-page questions, benchmarks). "any": the gold
+    # pages are alternatives holding the same fact (custom set, see data/manifests/SCHEMA.md).
+    mode = q.meta.get("evidence_mode", "all")
+    if not gold:
+        evidence_in_context = None
+    elif mode == "any":
+        evidence_in_context = bool(set(gold) & set(context_pages))
+    else:
+        evidence_in_context = set(gold) <= set(context_pages)
 
     row: dict[str, Any] = {
         "qid": q.qid, "category": q.category, "lang": q.lang, "pair_id": q.pair_id,
@@ -31,10 +39,10 @@ def score_one(q: Question, p: Prediction, cfg: dict[str, Any]) -> dict[str, Any]
     else:
         row["anls"] = row["em"] = float(p.abstained)
     for k in ks:
-        row[f"recall@{k}"] = M.evidence_recall_at_k(pages, gold, k)
-        row[f"complete@{k}"] = M.complete_evidence_at_k(pages, gold, k)
+        row[f"recall@{k}"] = M.evidence_recall_at_k(pages, gold, k, mode)
+        row[f"complete@{k}"] = M.complete_evidence_at_k(pages, gold, k, mode)
     if q.answerable and not p.abstained:
-        row.update(M.citation_page_scores([c.key for c in p.citations], gold))
+        row.update(M.citation_page_scores([c.key for c in p.citations], gold, mode))
     return row
 
 
