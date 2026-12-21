@@ -42,7 +42,7 @@ pytest                                       # runs without a GPU
 python scripts/download_benchmarks.py        # custom set PDFs + fixed MMLongBench-Doc and MP-DocVQA subsets
 ```
 
-The benchmark subsets, their sources and licences are described in [data/manifests/benchmarks.md](data/manifests/benchmarks.md). The custom set has 53 questions over 17 public Government of India documents (Budget 2026-27, Economic Survey 2025-26, PLFS bulletins); see [data/manifests/SCHEMA.md](data/manifests/SCHEMA.md).
+The benchmark subsets, their sources and licences are described in [data/manifests/benchmarks.md](data/manifests/benchmarks.md). The custom set has 53 questions over 17 public Government of India documents (Budget 2026-27, Economic Survey 2025-26, PLFS bulletins). Every custom question and 100 benchmark questions also have a Hindi version, machine-drafted and awaiting review by a Hindi reader; see [data/manifests/SCHEMA.md](data/manifests/SCHEMA.md).
 
 ### Serve Patram 1.5
 

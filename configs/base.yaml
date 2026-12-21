@@ -44,6 +44,7 @@ data:
   benchmark: custom         # custom | mp_docvqa | mmlongbench
   split: dev
   query_lang: en
+  paired_only: false        # true: keep only questions that also have a Hindi version (E5)
   categories: null          # e.g. [table, chart]
   pooled: false             # true: search the whole collection, not just the question's document
   limit: null

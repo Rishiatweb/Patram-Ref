@@ -1,7 +1,10 @@
 # E5: the same questions in English, in Hindi searched directly, and in Hindi translated first.
+# Only questions with both versions are kept, so the three variants score the same pairs.
 # Compare with paired results by pair_id.
 extends: ../base.yaml
 name: e5_hindi
+data:
+  paired_only: true
 variants:
   english: {data: {query_lang: en}}
   hindi_direct: {data: {query_lang: hi}}

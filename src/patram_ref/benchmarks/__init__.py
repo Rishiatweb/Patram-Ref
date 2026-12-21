@@ -8,6 +8,7 @@ from typing import Any
 
 from ..records import Question
 from . import custom, mmlongbench, mp_docvqa
+from .hindi import add_hindi
 
 LOADERS = {
     "custom": custom.load,
@@ -19,8 +20,13 @@ LOADERS = {
 def load_benchmark(cfg: dict[str, Any]) -> tuple[list[Question], dict[str, Path]]:
     dcfg = cfg["data"]
     questions, docs = LOADERS[dcfg["benchmark"]](cfg)
+    if dcfg["benchmark"] != "custom":  # the custom set keeps its Hindi rows in its own file
+        questions = add_hindi(questions, dcfg["benchmark"])
     questions = [q for q in questions if q.split == dcfg.get("split", q.split)]
     split_docs = {d for q in questions for d in q.doc_ids}  # pooled scope: the whole split
+    if dcfg.get("paired_only"):  # only questions that have both an English and a Hindi version
+        hindi = {q.pair_id for q in questions if q.lang == "hi"}
+        questions = [q for q in questions if q.pair_id in hindi]
     if dcfg.get("query_lang"):
         questions = [q for q in questions if q.lang == dcfg["query_lang"]]
     if dcfg.get("categories"):
