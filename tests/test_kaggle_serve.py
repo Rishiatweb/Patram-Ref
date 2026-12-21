@@ -99,7 +99,8 @@ def test_token_never_in_plan(model, tmp_path):
 
 @pytest.mark.skipif(shutil.which("bash") is None or sys.platform == "win32",
                     reason="needs bash with a POSIX PATH")
-def test_record_launcher_captures_docker_run(model):
+def test_record_launcher_captures_docker_run(model, monkeypatch):
+    monkeypatch.setenv("USER", "kaggle")
     calls = ks.record_launcher(model / "vllm_patch" / "launch_vllm.sh", model, 8000)
     run = next(c for c in calls if c[0] == "run")
     assert run == run_argv(model)
