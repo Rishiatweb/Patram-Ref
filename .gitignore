@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+
+# Documents and model output are large or licence-restricted; manifests are committed instead.
+data/pdfs/
+data/benchmarks/
+data/cache/
+data/translations/
+
+# Per-run scratch; final results/*.jsonl and summaries are committed deliberately.
+results/_scratch/
+
+.env

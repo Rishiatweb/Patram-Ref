@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "patram-ref"
+version = "0.1.0"
+description = "Patram-Ref: answers from across many documents, each with its source page, or \"not found\". Built on Patram 1.5."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+dependencies = [
+  "pymupdf>=1.24",
+  "pillow>=10",
+  "pyyaml>=6",
+  "requests>=2.31",
+  "numpy>=1.26",
+  "rank-bm25>=0.2.2",
+  "tqdm>=4.66",
+]
+
+[project.optional-dependencies]
+# Dense retrieval (bge-m3) and reranker (bge-reranker-v2-m3).
+retrieval = ["FlagEmbedding>=1.2", "torch>=2.3"]
+# Serving Patram 1.5 locally. The model repo ships its own vLLM patch; see README.
+serve = ["vllm", "transformers==4.57.6", "torch"]
+# Comparison reader (E6).
+baselines = ["docling>=2.0"]
+# Hindi -> English query translation (E5).
+translate = ["IndicTransToolkit", "transformers", "torch"]
+demo = ["gradio>=4"]
+dev = ["pytest>=8"]
+
+[project.scripts]
+patram-ref = "patram_ref.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+filterwarnings = ["ignore::DeprecationWarning:importlib._bootstrap"]

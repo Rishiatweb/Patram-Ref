@@ -1,0 +1,59 @@
+# Defaults shared by every experiment. Experiment files extend this and change only what
+# they test. Paths are relative to the repository root.
+name: base
+
+model:
+  id: bharatgenai/Patram1.5-7B
+  revision: null            # TODO day 1: pin the commit sha; it is part of every cache key
+  server_url: http://localhost:8000/v1
+  served_name: Patram1.5-7B # name vLLM serves the model under
+  max_new_tokens: 8192
+  temperature: 0.0          # greedy, as the model card recommends
+  timeout_s: 600
+
+parse:
+  reader: patram            # patram | pymupdf | docling
+  format: markdown          # markdown | html | json
+  mode: whole_page          # whole_page | element_crop | tile_2x2
+  dpi: 144
+
+chunk:
+  strategy: fixed           # fixed | page | element
+  max_tokens: 512
+  overlap_tokens: 64
+  element_keep: [title, caption, headers]
+
+retrieve:
+  method: hybrid            # bm25 | dense | hybrid
+  dense_model: BAAI/bge-m3
+  rrf_k: 60
+  candidates: 50
+  reranker: null            # null | BAAI/bge-reranker-v2-m3
+
+answer:
+  context_budget_tokens: 8000  # evidence text only; page images come on top
+  use_page_images: true
+  max_page_images: 3
+  image_token_estimate: 2500  # TODO day 1: measure real image tokens per page
+  max_answer_tokens: 512
+  abstain: true
+  answer_lang: en           # answers in English, scored against English gold answers
+  query_translation: null   # null | indictrans2
+
+data:
+  benchmark: custom         # custom | mp_docvqa | mmlongbench
+  split: dev
+  query_lang: en
+  categories: null          # e.g. [table, chart]
+  pooled: false             # true: search the whole collection, not just the question's document
+  limit: null
+  seed: 13
+
+paths:
+  pdfs: data/pdfs
+  cache: data/cache
+  results: results
+
+eval:
+  recall_k: [1, 3, 5, 10]
+  bootstrap_samples: 2000

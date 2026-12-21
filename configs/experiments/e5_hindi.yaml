@@ -1,0 +1,8 @@
+# E5: the same questions in English, in Hindi searched directly, and in Hindi translated first.
+# Compare with paired results by pair_id.
+extends: ../base.yaml
+name: e5_hindi
+variants:
+  english: {data: {query_lang: en}}
+  hindi_direct: {data: {query_lang: hi}}
+  hindi_translated: {data: {query_lang: hi}, answer: {query_translation: indictrans2}}

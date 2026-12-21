@@ -1,0 +1,109 @@
+"""Client for Patram 1.5 served through vLLM's OpenAI-compatible API.
+
+Start the server with the patch shipped in the model repo (see README):
+    bash ./Patram1.5-7B/vllm_patch/launch_vllm.sh <gpu> 8000 ./Patram1.5-7B
+
+Prompts for parsing come from the model card examples. The element and answer prompts are
+our own and must be checked on real pages on day 1 (TODO).
+"""
+
+from __future__ import annotations
+
+import base64
+import io
+import re
+import time
+from typing import Any
+
+import requests
+from PIL import Image
+
+PARSE_PROMPTS = {
+    "markdown": "Parse this document to Markdown.",
+    "html": "Parse this document page to HTML code.",
+    "json": "Parse this document to JSON.",
+}
+
+# E3 element-region parsing; {element} is "tables", "charts", ... TODO: verify wording on real pages.
+ELEMENT_PROMPT = "Give me every {element} on this page as {fmt_name}, including its title, headers, units and caption."
+FORMAT_NAMES = {"markdown": "Markdown", "html": "HTML", "json": "JSON"}
+
+ANSWER_PROMPT_ABSTAIN = """Answer the question using only the evidence below. Each evidence block starts with a source tag such as [S1]. {image_note}
+
+{evidence}
+
+Question: {question}
+
+Reply in exactly this format:
+ANSWER: <short answer in {answer_lang}, or NOT FOUND if the evidence does not contain the answer>
+SOURCES: <comma-separated source tags that support the answer, e.g. S1, S3; leave empty if NOT FOUND>"""
+
+ANSWER_PROMPT_FORCED = """Answer the question using the evidence below. Each evidence block starts with a source tag such as [S1]. {image_note} Always give your best answer.
+
+{evidence}
+
+Question: {question}
+
+Reply in exactly this format:
+ANSWER: <short answer in {answer_lang}>
+SOURCES: <comma-separated source tags that support the answer, e.g. S1, S3>"""
+
+LANG_NAMES = {"en": "English", "hi": "Hindi"}
+
+_ANSWER_RE = re.compile(r"ANSWER:\s*(.*?)\s*(?:\n\s*SOURCES:|$)", re.S | re.I)
+_SOURCES_RE = re.compile(r"SOURCES:\s*(.*)", re.S | re.I)
+_TAG_RE = re.compile(r"S(\d+)", re.I)
+_NOT_FOUND_RE = re.compile(r"^\W*not\s+found\W*$", re.I)
+
+
+def parse_answer(text: str) -> tuple[str | None, list[int]]:
+    """Return (answer or None for not found, 1-based source tag numbers)."""
+    m = _ANSWER_RE.search(text)
+    answer = (m.group(1) if m else text).strip()
+    s = _SOURCES_RE.search(text)
+    tags = [int(t) for t in _TAG_RE.findall(s.group(1))] if s else []
+    if not answer or _NOT_FOUND_RE.match(answer):
+        return None, []
+    return answer, list(dict.fromkeys(tags))
+
+
+def _data_url(image: Image.Image) -> str:
+    buf = io.BytesIO()
+    image.convert("RGB").save(buf, format="PNG")
+    return "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode()
+
+
+class PatramClient:
+    def __init__(self, model_cfg: dict[str, Any]):
+        self.base_url = model_cfg["server_url"].rstrip("/")
+        self.model = model_cfg.get("served_name") or model_cfg["id"]
+        self.revision = model_cfg.get("revision")
+        self.max_new_tokens = int(model_cfg.get("max_new_tokens", 8192))
+        self.temperature = float(model_cfg.get("temperature", 0.0))
+        self.timeout = float(model_cfg.get("timeout_s", 600))
+
+    def chat(self, images: list[Image.Image], text: str, max_tokens: int | None = None) -> dict[str, Any]:
+        content: list[dict[str, Any]] = [
+            {"type": "image_url", "image_url": {"url": _data_url(im)}} for im in images
+        ]
+        content.append({"type": "text", "text": text})
+        payload = {
+            "model": self.model,
+            "messages": [{"role": "user", "content": content}],
+            "temperature": self.temperature,
+            "max_tokens": max_tokens or self.max_new_tokens,
+        }
+        t0 = time.perf_counter()
+        r = requests.post(f"{self.base_url}/chat/completions", json=payload, timeout=self.timeout)
+        r.raise_for_status()
+        data = r.json()
+        return {
+            "text": data["choices"][0]["message"]["content"] or "",
+            "usage": data.get("usage", {}),
+            "latency_s": time.perf_counter() - t0,
+        }
+
+    def parse_prompt(self, fmt: str, mode: str, element: str | None = None) -> str:
+        if mode == "element_crop":
+            return ELEMENT_PROMPT.format(element=element or "tables and charts", fmt_name=FORMAT_NAMES[fmt])
+        return PARSE_PROMPTS[fmt]

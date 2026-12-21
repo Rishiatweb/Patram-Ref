@@ -1,0 +1,9 @@
+# E1: Markdown vs HTML vs JSON. Whole-page parsing, fixed-size chunks, same budget.
+extends: ../base.yaml
+name: e1_format
+data: {benchmark: mp_docvqa, split: dev}
+chunk: {strategy: fixed}
+variants:
+  markdown: {parse: {format: markdown}}
+  html: {parse: {format: html}}
+  json: {parse: {format: json}}

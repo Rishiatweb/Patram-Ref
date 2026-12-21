@@ -1,0 +1,14 @@
+# E7: component ablations. Each variant changes one component of the frozen system (★ = final).
+extends: ../final.yaml
+name: e7_components
+variants:
+  final: {}                                                         # ★ reference
+  e7a_text_only: {answer: {use_page_images: false}}
+  e7b_bm25_only: {retrieve: {method: bm25}}
+  e7b_dense_only: {retrieve: {method: dense}}
+  e7c_reranker: {retrieve: {reranker: BAAI/bge-reranker-v2-m3}}
+  e7d_budget_2k: {answer: {context_budget_tokens: 2000}}
+  e7d_budget_4k: {answer: {context_budget_tokens: 4000}}
+  e7d_budget_16k: {answer: {context_budget_tokens: 16000}}       # final uses 8k
+  e7e_no_headers: {chunk: {element_keep: [title, caption]}}
+  e7e_no_title_caption: {chunk: {element_keep: [headers]}}

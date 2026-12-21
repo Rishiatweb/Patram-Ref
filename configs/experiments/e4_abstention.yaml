@@ -1,0 +1,7 @@
+# E4: Patram abstention prompt vs a prompt that forces an answer.
+extends: ../base.yaml
+name: e4_abstention
+data: {benchmark: mmlongbench}
+variants:
+  abstain: {answer: {abstain: true}}
+  forced: {answer: {abstain: false}}

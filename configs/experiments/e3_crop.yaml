@@ -1,0 +1,10 @@
+# E3: whole page vs element-region parsing vs fixed 2x2 tiles, on table and chart questions.
+# Crops never use gold evidence.
+extends: ../base.yaml
+name: e3_crop
+data: {categories: [table, chart]}
+chunk: {strategy: element}   # TODO: E2 winner
+variants:
+  whole_page: {parse: {mode: whole_page}}
+  element_crop: {parse: {mode: element_crop}}
+  tile_2x2: {parse: {mode: tile_2x2}}

@@ -1,0 +1,8 @@
+# E6: Patram vs other readers with identical chunking, retrieval and answering.
+extends: ../final.yaml
+name: e6_readers
+variants:
+  patram: {}
+  docling: {parse: {reader: docling, format: markdown}}
+  pymupdf: {parse: {reader: pymupdf, format: text}}
+  # docling_native (Docling's own HybridChunker) is a separate full-pipeline comparison: TODO

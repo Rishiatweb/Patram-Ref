@@ -1,0 +1,7 @@
+# Frozen system. Fill in the E1-E5 winners on development data, then do not change it before
+# the single test-set run.
+extends: base.yaml
+name: final
+parse: {format: markdown, mode: whole_page}   # TODO: E1 / E3 winners
+chunk: {strategy: element}                    # TODO: E2 winner
+data: {split: test}
