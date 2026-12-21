@@ -105,6 +105,7 @@ When a session ends, the server and anything outside `/kaggle/working` are gone.
 | Re-running | Parse and answer caches; `--offline` rebuilds every table from caches without a GPU, and `--rescore` re-scores saved predictions. `scripts/cache_archive.py pack` writes the caches for the pinned revision to one deterministic archive with its SHA-256; `unpack` checks the hash before extracting. |
 | Parsing | Concurrent requests with retries on transient errors; failed pages are never cached and are retried on the next run. Outputs that hit the token limit are flagged as truncated. Greedy outputs can differ slightly between vLLM batch compositions, so experiments read the cache rather than re-parsing. |
 | Docling (E6) | Version pinned in `configs/base.yaml` (`parse.docling`) and `requirements/constraints.txt`; a different installed version refuses to parse. Version and options (OCR on, RapidOCR, TableFormer accurate) are the cache key, and the Docling cache is in the archive. |
+| Judge | Model and revision pinned in `configs/base.yaml` (`judge`); the number rule and rubric are in code (`PROMPT_VERSION`). Verdicts cached by model, prompt and inputs, and included in the cache archive. |
 | Secrets | `HF_TOKEN` from the environment only. `.env` is ignored by git. |
 
 ## Usage
@@ -134,6 +135,26 @@ python scripts/run_eval.py --config configs/final.yaml --offline   # parse and a
 python scripts/run_eval.py --config configs/final.yaml --rescore   # re-score saved predictions
 ```
 
+## Judging free-form answers (custom set)
+
+Benchmarks keep their own metrics (ANLS for MP-DocVQA, the published protocol for MMLongBench-Doc). Custom-set answers are judged by `src/patram_ref/eval/judge.py`, in three steps:
+
+1. **Exact:** the normalized answer equals a gold alternative, numbers included: correct.
+2. **Number rule:** if no gold alternative's numbers all appear in the answer, it is incorrect, with no model call. Numbers are read with scale words (lakh, crore, lakh crore, million, billion), Indian digit grouping, Devanagari digits and number words. An answer may round the gold number only if it keeps three significant figures: "53.47 lakh crore" passes for "₹53,47,315 crore"; "8%" fails for "8.05%".
+3. **Judge model:** Qwen2.5-7B-Instruct (Apache-2.0, a different model family from Patram's decoder), pinned in `configs/base.yaml`, greedy decoding, a fixed rubric (units and scale, direction words, every part of a multi-part question, no hedging).
+
+The same model checks whether each cited page supports the answer (`citation_support`), reading the page as Patram parsed it in Markdown, or its PDF text layer if no parse is cached, so every reader is checked against the same text. Hindi questions are judged with their English pair's text. Every verdict is cached, so `--offline` reproduces judged scores.
+
+On Kaggle, Patram and the judge take turns on the two T4s: predict with Patram, then stop it and serve the judge, then re-score:
+
+```bash
+vllm serve Qwen/Qwen2.5-7B-Instruct --revision a09a35458c702b33eeacc393d103063234e8bc28 \
+  --served-model-name judge --port 8001 --dtype float16 --tensor-parallel-size 2 --max-model-len 8192
+python scripts/run_eval.py --config configs/final.yaml --rescore       # adds judge_correct, citation_support
+```
+
+Agreement with people: `python scripts/judge_agreement.py sample --run results/<experiment>/<variant> --n 50` writes `data/manifests/judge_labels.csv` without the judge's verdicts; a person fills the `label` column; `python scripts/judge_agreement.py report` gives agreement, Cohen's kappa and every disagreement in `results/judge/agreement.json`.
+
 ## Experiments
 
 | Config | Question |
@@ -152,7 +173,6 @@ python scripts/run_eval.py --config configs/final.yaml --rescore   # re-score sa
 Each stub is marked `TODO` in the code:
 
 - IndicTrans2 query translation
-- LLM judge
 - Gradio demo
 - Real tokenizer and measured image-token cost (`tokens.py`, `answer.image_token_estimate`)
 - Prompt wording to check on real pages: element prompt, answer prompt, and the shape of Patram's JSON output
