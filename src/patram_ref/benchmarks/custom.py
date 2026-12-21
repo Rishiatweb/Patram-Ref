@@ -1,13 +1,18 @@
-"""Custom set: public Indian government / RBI reports.
+"""Custom set: public Government of India documents (Union Budget 2026-27, Economic Survey
+2025-26, MoSPI PLFS bulletins). See data/manifests/SCHEMA.md.
 
-Files (see data/manifests/SCHEMA.md):
-  data/manifests/documents.csv           doc_id,title,source_url,licence,split,local_path
+Files:
+  data/manifests/documents.csv           doc_id, title, publisher, source_url, licence, split,
+                                         local_path, pages, sha256
   data/manifests/custom_questions.jsonl  one Question per line (English and Hindi rows)
+
+PDFs are not committed; ``fetch`` downloads each from its source URL and checks its SHA-256.
 """
 
 from __future__ import annotations
 
 import csv
+import hashlib
 import json
 from pathlib import Path
 from typing import Any
@@ -15,18 +20,41 @@ from typing import Any
 from ..records import Question
 
 MANIFESTS = Path("data/manifests")
+DOCS_CSV = MANIFESTS / "documents.csv"
+QUESTIONS = MANIFESTS / "custom_questions.jsonl"
+
+
+def read_documents() -> list[dict[str, str]]:
+    with DOCS_CSV.open(encoding="utf-8") as f:
+        return list(csv.DictReader(f))
+
+
+def fetch(pdf_root: Path = Path("data/pdfs")) -> None:
+    import requests
+
+    for row in read_documents():
+        out = pdf_root / row["local_path"]
+        if out.exists() and hashlib.sha256(out.read_bytes()).hexdigest() == row["sha256"]:
+            continue
+        r = requests.get(row["source_url"], timeout=180)
+        r.raise_for_status()
+        if hashlib.sha256(r.content).hexdigest() != row["sha256"]:
+            raise RuntimeError(
+                f"{row['doc_id']}: the file at {row['source_url']} has changed since the set was built "
+                "(SHA-256 differs). Do not substitute it; report it so the question set can be re-checked."
+            )
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_bytes(r.content)
+        print("fetched", row["doc_id"])
 
 
 def load(cfg: dict[str, Any]) -> tuple[list[Question], dict[str, Path]]:
-    docs_csv = MANIFESTS / "documents.csv"
-    q_jsonl = MANIFESTS / "custom_questions.jsonl"
-    if not docs_csv.exists() or not q_jsonl.exists():
-        raise FileNotFoundError(f"custom set needs {docs_csv} and {q_jsonl} (see *.example files)")
+    if not DOCS_CSV.exists() or not QUESTIONS.exists():
+        raise FileNotFoundError(f"custom set needs {DOCS_CSV} and {QUESTIONS}")
     pdf_root = Path(cfg["paths"]["pdfs"])
-    with docs_csv.open(encoding="utf-8") as f:
-        docs = {row["doc_id"]: pdf_root / row["local_path"] for row in csv.DictReader(f)}
+    docs = {row["doc_id"]: pdf_root / row["local_path"] for row in read_documents()}
     questions = []
-    with q_jsonl.open(encoding="utf-8") as f:
+    with QUESTIONS.open(encoding="utf-8") as f:
         for line in f:
             if line.strip():
                 d = json.loads(line)

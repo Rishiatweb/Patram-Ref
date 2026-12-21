@@ -39,10 +39,10 @@ PDFs → page images (doc_id, 0-based page_index, printed page_label)
 ```bash
 pip install -e .[retrieval,benchmarks,dev]   # add [baselines], [translate], [demo] as needed
 pytest                                       # runs without a GPU
-python scripts/download_benchmarks.py        # fixed MMLongBench-Doc and MP-DocVQA subsets (about 0.6 GB)
+python scripts/download_benchmarks.py        # custom set PDFs + fixed MMLongBench-Doc and MP-DocVQA subsets
 ```
 
-The benchmark subsets, their sources and licences are described in [data/manifests/benchmarks.md](data/manifests/benchmarks.md).
+The benchmark subsets, their sources and licences are described in [data/manifests/benchmarks.md](data/manifests/benchmarks.md). The custom set has 53 questions over 17 public Government of India documents (Budget 2026-27, Economic Survey 2025-26, PLFS bulletins); see [data/manifests/SCHEMA.md](data/manifests/SCHEMA.md).
 
 ### Serve Patram 1.5
 
