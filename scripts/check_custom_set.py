@@ -2,6 +2,8 @@
 
 - every document exists and matches its SHA-256 in documents.csv
 - every evidence page exists, and each question's documents are in its split
+- every Hindi row has an English row with the same pair_id, and the two agree on
+  everything except qid, question, lang and meta.translation
 - for each answerable question, some accepted answer (or its number) appears in the text
   layer of an evidence page; questions where it does not (charts, image-only text) are
   listed for visual checking, which the question's meta note records
@@ -44,6 +46,30 @@ def main() -> int:
     ids = [q["qid"] for q in qs]
     if len(ids) != len(set(ids)):
         errors.append("duplicate qids")
+    by_pair: dict[str, list[dict]] = {}
+    for q in qs:
+        by_pair.setdefault(q["pair_id"], []).append(q)
+    same = ["answers", "answerable", "evidence", "doc_ids", "category", "split", "source"]
+    for pid, group in by_pair.items():
+        langs = sorted(q["lang"] for q in group)
+        if langs not in (["en"], ["en", "hi"]):
+            errors.append(f"{pid}: languages {langs}, expected one English row and at most one Hindi row")
+            continue
+        if len(group) == 2:
+            en, hi = sorted(group, key=lambda q: q["lang"])
+            if hi["qid"] != en["qid"] + "-hi":
+                errors.append(f"{pid}: Hindi qid {hi['qid']} should be {en['qid']}-hi")
+            diff = [k for k in same if en.get(k) != hi.get(k)]
+            meta_en = {k: v for k, v in en["meta"].items() if k != "translation"}
+            meta_hi = {k: v for k, v in hi["meta"].items() if k != "translation"}
+            if meta_en != meta_hi:
+                diff.append("meta")
+            if diff:
+                errors.append(f"{hi['qid']}: differs from {en['qid']} in {diff}")
+            if not re.search(r"[\u0900-\u097F]", hi["question"]):
+                errors.append(f"{hi['qid']}: question has no Devanagari")
+            if "translation" not in hi["meta"]:
+                errors.append(f"{hi['qid']}: meta.translation missing")
     for q in qs:
         for d in q["doc_ids"]:
             if d not in docs:
@@ -58,7 +84,7 @@ def main() -> int:
                 pages.append(texts[e["doc_id"]][e["page_index"]])
             else:
                 errors.append(f"{q['qid']}: page {e['page_index']} out of range for {e['doc_id']}")
-        if not q["answerable"] or not pages:
+        if not q["answerable"] or not pages or q["lang"] != "en":  # Hindi rows share the answer
             continue
         found = False
         for a in q["answers"]:
@@ -68,7 +94,8 @@ def main() -> int:
                     found = True
         if not found:
             visual.append(f"{q['qid']} [{q['category']}] {q['meta'].get('note', '(no note)')}")
-    print(f"{len(qs)} questions, {len(docs)} documents")
+    n_hi = sum(q["lang"] == "hi" for q in qs)
+    print(f"{len(qs) - n_hi} English and {n_hi} Hindi questions, {len(docs)} documents")
     print(f"answer not in text layer (needs visual check): {len(visual)}")
     for v in visual:
         print("  ", v)

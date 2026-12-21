@@ -10,7 +10,7 @@ PDFs and benchmark files are not committed (`data/pdfs/`, `data/benchmarks/` are
 - Economic Survey 2025-26: the infographics deck and chapters 1, 2, 4, 5, 7, 12 and 14
 - MoSPI Periodic Labour Force Survey (PLFS): the July-September 2026 quarterly bulletin and its press note, the October 2026 monthly bulletin, and the March and June 2026 monthly press notes
 
-There are 53 questions:
+There are 53 English questions, each with a Hindi version (see [Hindi questions](#hindi-questions)):
 
 | Split | Documents | Questions | text | table | chart | multi-page | unanswerable |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -44,7 +44,7 @@ One question per line, with the fields of `patram_ref.records.Question`:
 
 | Field | Meaning |
 | --- | --- |
-| `qid` | `c…` for test and `d…` for dev. Hindi rows add `-hi` (issue #14) |
+| `qid` | `c…` for test and `d…` for dev. Hindi rows add `-hi` |
 | `question` | Question text |
 | `answers` | Accepted answers; `[]` when the question is unanswerable |
 | `answerable` | `false` when the answer is absent from the whole collection |
@@ -56,6 +56,7 @@ One question per line, with the fields of `patram_ref.records.Question`:
 | `split` | The split of its documents. Both versions of a pair share it |
 | `meta.evidence_mode` | `any`: the listed pages are alternatives, because the same fact appears in several places, and finding one counts. `all`: every listed page is needed (multi-page questions). Benchmarks use `all` |
 | `meta.note` | How the answer was checked, e.g. "Checked visually" for chart answers |
+| `meta.translation` | Hindi rows only: how the question was translated and whether a Hindi reader has reviewed it |
 
 ### How the questions were checked
 
@@ -63,3 +64,25 @@ One question per line, with the fields of `patram_ref.records.Question`:
 - Chart answers, and answers whose page text extracts in a misleading order, were checked on the rendered page.
 - `scripts/check_custom_set.py` confirms each answer string occurs in the text layer of an evidence page. For short numbers ("15", "8") this match is loose, so the visual checks are what back the chart answers.
 - Unanswerable questions were checked against the full text of all 17 documents. For example, "Chandrayaan" and "FY28" appear nowhere. Sikkim appears only in unrelated Economic Survey tables, never in the PLFS data.
+
+## Hindi questions
+
+Every custom question and 100 benchmark questions have a Hindi version. A Hindi question keeps its English pair's answers, evidence, category and split; only the question text and `lang` change. Answers stay in English (`answer.answer_lang: en`), because the documents are in English and the gold answers are English strings.
+
+- **Custom set:** the Hindi row follows its English row in `custom_questions.jsonl`, with qid `<qid>-hi` and the same `pair_id`.
+- **Benchmarks:** `hindi_benchmark_questions.jsonl` lists the translated questions by their English qid, with the English text they were translated from (`question_en`). The loader adds the Hindi copy (`<qid>-hi`) and gives both the pair_id `p-<qid>`. It refuses to load if the benchmark's English text no longer matches `question_en`.
+- **Benchmark selection** (`scripts/select_hindi_benchmark.py`, seed 13): from each benchmark, 10 dev and 40 test questions. Within a split, categories take turns and documents are spread out, so small MMLongBench-Doc categories (chart, unanswerable) are represented. MP-DocVQA has no categories.
+- **E5** sets `data.paired_only: true`, so the English and Hindi variants score exactly the same pairs.
+
+### How they were translated
+
+The Hindi questions are machine drafts written by an LLM (Claude Opus 5.5, recorded in `meta.translation`), not by a native speaker. The drafts follow these conventions:
+
+- Standard Hindi in Devanagari, worded as a Hindi-speaking user would type the question.
+- Kept in Latin script, as Indian users commonly write them: document titles as printed on the document (Budget at a Glance, Economic Survey, PLFS Quarterly Bulletin), acronyms (GST, GDP, CWS, FY26), names of people, companies and products, labels quoted from the document, and answer-format instructions such as `YYYY-MM` or `["A","B"]`.
+- Established Government of India Hindi terms for budget and labour statistics: बजट अनुमान, संशोधित अनुमान, राजकोषीय घाटा, श्रम बल भागीदारी दर, बेरोज़गारी दर.
+- Meaning unchanged, with no added hints. Typos in benchmark questions are not reproduced.
+
+Because acronyms and titles stay in Latin script, the Hindi questions are code-mixed. That is realistic, but it gives lexical retrieval (BM25) some English tokens to match. A fully Devanagari variant is not tested.
+
+`meta.translation.human_review` is `pending` until a Hindi reader checks the pair. `scripts/hindi_review_sheet.py export` writes all pairs to a CSV for review, and `apply` writes the verdicts back, keeping the machine draft of any corrected question. The write-up reports how many pairs were human-reviewed.
