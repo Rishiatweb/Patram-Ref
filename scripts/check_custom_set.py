@@ -46,18 +46,24 @@ def main() -> int:
         errors.append("duplicate qids")
     for q in qs:
         for d in q["doc_ids"]:
-            if docs[d]["split"] != q["split"]:
+            if d not in docs:
+                errors.append(f"{q['qid']}: unknown document {d}")
+            elif docs[d]["split"] != q["split"]:
                 errors.append(f"{q['qid']}: document {d} is in split {docs[d]['split']}, question in {q['split']}")
+        pages = []
         for e in q["evidence"]:
-            if e["doc_id"] in texts and not 0 <= e["page_index"] < len(texts[e["doc_id"]]):
+            if e["doc_id"] not in texts:
+                continue  # missing or unknown document, reported above
+            if 0 <= e["page_index"] < len(texts[e["doc_id"]]):
+                pages.append(texts[e["doc_id"]][e["page_index"]])
+            else:
                 errors.append(f"{q['qid']}: page {e['page_index']} out of range for {e['doc_id']}")
-        if not q["answerable"] or not q["evidence"]:
+        if not q["answerable"] or not pages:
             continue
         found = False
         for a in q["answers"]:
             keys = {norm(a)} | {norm(n) for n in re.findall(r"\d[\d,]*\.?\d*", a)}
-            for e in q["evidence"]:
-                page = texts.get(e["doc_id"], [""] * (e["page_index"] + 1))[e["page_index"]]
+            for page in pages:
                 if any(k and k in page for k in keys):
                     found = True
         if not found:

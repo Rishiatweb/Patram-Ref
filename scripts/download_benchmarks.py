@@ -33,8 +33,9 @@ def main() -> None:
     a = ap.parse_args()
     targets = a.only or ["custom", "mmlongbench", "mp_docvqa"]
 
+    failed = []
     if "custom" in targets:
-        custom.fetch()
+        failed += [f"custom/{d}" for d in custom.fetch()]
 
     if "mmlongbench" in targets:
         if a.reselect or not manifest_path("mmlongbench").exists():
@@ -44,6 +45,8 @@ def main() -> None:
         if a.reselect or not manifest_path("mp_docvqa").exists():
             print("selecting:", mp_docvqa.select(a.seed, a.mp_dev_questions, a.mp_test_questions, a.mp_max_shards))
         mp_docvqa.fetch(keep_shards=a.keep_shards)
+    if failed:
+        sys.exit("could not fetch: " + ", ".join(failed))
 
 
 if __name__ == "__main__":

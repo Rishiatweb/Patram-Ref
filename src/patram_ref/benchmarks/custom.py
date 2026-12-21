@@ -29,23 +29,34 @@ def read_documents() -> list[dict[str, str]]:
         return list(csv.DictReader(f))
 
 
-def fetch(pdf_root: Path = Path("data/pdfs")) -> None:
+def fetch(pdf_root: Path = Path("data/pdfs")) -> list[str]:
+    """Download every document, verifying its SHA-256. Returns the doc_ids that failed (a
+    changed file is not saved: report it so the questions can be re-checked)."""
     import requests
 
+    failed = []
     for row in read_documents():
         out = pdf_root / row["local_path"]
         if out.exists() and hashlib.sha256(out.read_bytes()).hexdigest() == row["sha256"]:
             continue
-        r = requests.get(row["source_url"], timeout=180)
-        r.raise_for_status()
+        try:
+            r = requests.get(row["source_url"], timeout=180)
+            r.raise_for_status()
+        except requests.RequestException as e:
+            print(f"FAILED {row['doc_id']}: {e}")
+            failed.append(row["doc_id"])
+            continue
         if hashlib.sha256(r.content).hexdigest() != row["sha256"]:
-            raise RuntimeError(
-                f"{row['doc_id']}: the file at {row['source_url']} has changed since the set was built "
-                "(SHA-256 differs). Do not substitute it; report it so the question set can be re-checked."
+            print(
+                f"FAILED {row['doc_id']}: the file at {row['source_url']} has changed since the set "
+                "was built (SHA-256 differs); not saved"
             )
+            failed.append(row["doc_id"])
+            continue
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_bytes(r.content)
         print("fetched", row["doc_id"])
+    return failed
 
 
 def load(cfg: dict[str, Any]) -> tuple[list[Question], dict[str, Path]]:
