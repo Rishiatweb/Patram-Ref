@@ -1,8 +1,46 @@
-"""Download public benchmark subsets into data/benchmarks/ (not committed).
+"""Fetch the benchmark subsets named in data/manifests/*_subset.json.
 
-TODO(day 1): MP-DocVQA (val) and MMLongBench-Doc. Check each licence first and record it in
-data/manifests/benchmarks.md. Write the selected question IDs and seeds to data/manifests/
-so subsets are reproducible.
+    pip install -e .[benchmarks]
+    python scripts/download_benchmarks.py                       # fetch both subsets
+    python scripts/download_benchmarks.py --only mmlongbench    # one benchmark
+
+Maintainers only: ``--reselect`` draws a new subset and overwrites the committed manifest.
+Do not reselect after experiments have started; the subset must stay fixed.
 """
 
-raise SystemExit("not implemented yet: see docstring")
+import argparse
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+
+from patram_ref.benchmarks import mmlongbench, mp_docvqa  # noqa: E402
+from patram_ref.benchmarks.common import manifest_path  # noqa: E402
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--only", choices=["mmlongbench", "mp_docvqa"], action="append")
+    ap.add_argument("--reselect", action="store_true", help="draw a new subset and overwrite the manifest")
+    ap.add_argument("--seed", type=int, default=13)
+    ap.add_argument("--mmlb-dev-pages", type=int, default=700)
+    ap.add_argument("--mmlb-test-pages", type=int, default=2800)
+    ap.add_argument("--mp-dev-questions", type=int, default=50)
+    ap.add_argument("--mp-test-questions", type=int, default=250)
+    ap.add_argument("--mp-max-shards", type=int, default=4)
+    ap.add_argument("--keep-shards", action="store_true", help="keep downloaded MP-DocVQA parquet shards")
+    a = ap.parse_args()
+    targets = a.only or ["mmlongbench", "mp_docvqa"]
+
+    if "mmlongbench" in targets:
+        if a.reselect or not manifest_path("mmlongbench").exists():
+            print("selecting:", mmlongbench.select(a.seed, a.mmlb_dev_pages, a.mmlb_test_pages))
+        mmlongbench.fetch()
+    if "mp_docvqa" in targets:
+        if a.reselect or not manifest_path("mp_docvqa").exists():
+            print("selecting:", mp_docvqa.select(a.seed, a.mp_dev_questions, a.mp_test_questions, a.mp_max_shards))
+        mp_docvqa.fetch(keep_shards=a.keep_shards)
+
+
+if __name__ == "__main__":
+    main()

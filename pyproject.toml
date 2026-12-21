@@ -20,6 +20,8 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+# Downloading and selecting benchmark subsets.
+benchmarks = ["huggingface_hub>=0.30", "pyarrow>=15"]
 # Dense retrieval (bge-m3) and reranker (bge-reranker-v2-m3).
 retrieval = ["FlagEmbedding>=1.2", "torch>=2.3"]
 # Serving Patram 1.5 locally. The model repo ships its own vLLM patch; see README.
