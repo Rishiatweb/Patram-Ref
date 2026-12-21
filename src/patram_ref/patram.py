@@ -3,8 +3,10 @@
 Start the server with the patch shipped in the model repo (see README):
     bash ./Patram1.5-7B/vllm_patch/launch_vllm.sh <gpu> 8000 ./Patram1.5-7B
 
-Prompts for parsing come from the model card examples. The element and answer prompts are
-our own and must be checked on real pages on day 1 (TODO).
+The parse prompts follow the formats the model card lists (Markdown, HTML, JSON); their exact
+wording is our own until checked against the model repo's examples/vllm_examples.py, which
+is gated (TODO day 1: compare once the model is downloaded). The element and answer prompts
+are our own and must be checked on real pages.
 """
 
 from __future__ import annotations
@@ -73,6 +75,13 @@ def _data_url(image: Image.Image) -> str:
     return "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode()
 
 
+RETRY_STATUS = {429, 500, 502, 503, 504}
+
+
+class _Transient(Exception):
+    pass
+
+
 class PatramClient:
     def __init__(self, model_cfg: dict[str, Any]):
         self.base_url = model_cfg["server_url"].rstrip("/")
@@ -81,6 +90,8 @@ class PatramClient:
         self.max_new_tokens = int(model_cfg.get("max_new_tokens", 8192))
         self.temperature = float(model_cfg.get("temperature", 0.0))
         self.timeout = float(model_cfg.get("timeout_s", 600))
+        self.retries = int(model_cfg.get("retries", 3))
+        self.backoff_s = float(model_cfg.get("retry_backoff_s", 5))
 
     def chat(self, images: list[Image.Image], text: str, max_tokens: int | None = None) -> dict[str, Any]:
         content: list[dict[str, Any]] = [
@@ -94,13 +105,29 @@ class PatramClient:
             "max_tokens": max_tokens or self.max_new_tokens,
         }
         t0 = time.perf_counter()
-        r = requests.post(f"{self.base_url}/chat/completions", json=payload, timeout=self.timeout)
-        r.raise_for_status()
+        attempt = 0
+        while True:
+            attempt += 1
+            try:
+                r = requests.post(f"{self.base_url}/chat/completions", json=payload, timeout=self.timeout)
+                if r.status_code in RETRY_STATUS and attempt <= self.retries:
+                    raise _Transient(f"HTTP {r.status_code}")
+                r.raise_for_status()
+                break
+            except (requests.ConnectionError, requests.Timeout, _Transient):
+                # Server restarting, overloaded or a dropped connection: wait and retry.
+                # Other HTTP errors (e.g. 400, prompt too long) are not retried.
+                if attempt > self.retries:
+                    raise
+                time.sleep(self.backoff_s * 2 ** (attempt - 1))
         data = r.json()
+        choice = data["choices"][0]
         return {
-            "text": data["choices"][0]["message"]["content"] or "",
+            "text": choice["message"]["content"] or "",
             "usage": data.get("usage", {}),
+            "finish_reason": choice.get("finish_reason"),
             "latency_s": time.perf_counter() - t0,
+            "attempts": attempt,
         }
 
     def parse_prompt(self, fmt: str, mode: str, element: str | None = None) -> str:

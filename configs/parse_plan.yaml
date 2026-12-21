@@ -1,0 +1,23 @@
+# Bulk parsing plan (issue #9), run by scripts/bulk_parse.py. Jobs run in this order. Each
+# job parses every page of every document in its sets (the whole split, as the pooled
+# setting needs) in each listed format, into the parse cache. Re-running skips cached pages
+# and retries failed ones. Model, DPI, mode and concurrency come from base.yaml.
+extends: base.yaml
+name: parse_plan
+jobs:
+  - name: e1
+    why: E1 compares formats on dev data (needed first, on 24 Dec). The MP-DocVQA test split
+      is cheap, so it is parsed in all three formats too, for the format table on test data.
+    sets:
+      - {benchmark: mp_docvqa, split: dev}
+      - {benchmark: custom, split: dev}
+      - {benchmark: mp_docvqa, split: test}
+    formats: [markdown, html, json]
+  - name: markdown
+    why: Everything else, in Markdown only (compute budget). If E1 picks HTML or JSON,
+      re-run this job with --format <winner>.
+    sets:
+      - {benchmark: custom, split: test}
+      - {benchmark: mmlongbench, split: dev}
+      - {benchmark: mmlongbench, split: test}
+    formats: [markdown]

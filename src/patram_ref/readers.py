@@ -7,8 +7,9 @@ Patram output is cached; with ``from_cache=True`` a missing page is an error, no
 from __future__ import annotations
 
 import time
+from concurrent.futures import FIRST_COMPLETED, Future, ThreadPoolExecutor, as_completed, wait
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 
 import fitz
 from tqdm import tqdm
@@ -23,58 +24,92 @@ class MissingCacheError(RuntimeError):
     pass
 
 
-def _patram_page(client: PatramClient, pdf: Path, ref: PageRef, fmt: str, mode: str, dpi: int) -> tuple[str, int, float]:
-    image = render_page(str(pdf), ref.page_index, dpi)
+def _calls_for(client: PatramClient, image, fmt: str, mode: str) -> list[tuple[Any, str]]:
+    """(image, prompt) pairs one page needs in this mode."""
+    whole = client.parse_prompt(fmt, "whole_page")
     if mode == "whole_page":
-        r = client.chat([image], client.parse_prompt(fmt, mode))
-        return r["text"], r["usage"].get("completion_tokens", 0), r["latency_s"]
+        return [(image, whole)]
     if mode == "tile_2x2":
-        texts, toks, lat = [], 0, 0.0
-        for tile in tile_2x2(image):
-            r = client.chat([tile], client.parse_prompt(fmt, "whole_page"))
-            texts.append(r["text"])
-            toks += r["usage"].get("completion_tokens", 0)
-            lat += r["latency_s"]
-        return "\n\n".join(texts), toks, lat
+        return [(tile, whole) for tile in tile_2x2(image)]
     if mode == "element_crop":
         # Whole-page parse plus a dedicated element parse of tables and charts. The added
         # element text is what E3 measures; cost includes both calls.
         # TODO(day 3): decide whether element output should replace, not supplement, the
         # page's table/chart regions.
-        a = client.chat([image], client.parse_prompt(fmt, "whole_page"))
-        b = client.chat([image], client.parse_prompt(fmt, "element_crop"))
-        return (
-            a["text"] + "\n\n" + b["text"],
-            a["usage"].get("completion_tokens", 0) + b["usage"].get("completion_tokens", 0),
-            a["latency_s"] + b["latency_s"],
-        )
+        return [(image, whole), (image, client.parse_prompt(fmt, "element_crop"))]
     raise ValueError(f"unknown parse mode {mode!r}")
 
 
+def _run_calls(client: PatramClient, calls: list[tuple[Any, str]]) -> dict[str, Any]:
+    texts, out_toks, in_toks, lat, attempts, finish = [], 0, 0, 0.0, 0, None
+    for image, prompt in calls:
+        r = client.chat([image], prompt)
+        texts.append(r["text"])
+        out_toks += r["usage"].get("completion_tokens", 0) or 0
+        in_toks += r["usage"].get("prompt_tokens", 0) or 0
+        lat += r["latency_s"]
+        attempts += r.get("attempts", 1)
+        if finish != "length":  # any truncated call marks the page truncated
+            finish = r.get("finish_reason")
+    return {"raw": "\n\n".join(texts), "output_tokens": out_toks, "prompt_tokens": in_toks,
+            "latency_s": lat, "attempts": attempts, "finish_reason": finish}
+
+
 def parse_with_patram(
-    doc_paths: dict[str, Path], cfg: dict[str, Any], client: PatramClient | None, from_cache: bool = False
+    doc_paths: dict[str, Path], cfg: dict[str, Any], client: PatramClient | None, from_cache: bool = False,
+    on_page: Callable[[ParsedPage], None] | None = None,
 ) -> list[ParsedPage]:
+    """Parse every page, from the cache where possible.
+
+    Up to ``parse.concurrency`` requests are in flight at once, so vLLM can batch them.
+    Pages are rendered in this thread (PyMuPDF is not thread-safe); only the HTTP calls run
+    in the pool. Results come back in (doc_id, page_index) order whatever the completion
+    order. Failures are returned with ok=False and not cached, so a re-run retries them.
+    """
     pcfg, fmt, mode = cfg["parse"], cfg["parse"]["format"], cfg["parse"]["mode"]
+    dpi, workers = int(pcfg.get("dpi", 144)), max(1, int(pcfg.get("concurrency", 1)))
     cache = ParseCache(cfg["paths"]["cache"], "patram", cfg["model"].get("revision"))
     prompt_id = f"{fmt}|{mode}|" + (client.parse_prompt(fmt, mode) if client else _prompt_id(fmt, mode))
-    pages: list[ParsedPage] = []
-    for doc_id, pdf in tqdm(sorted(doc_paths.items()), desc=f"patram {fmt}/{mode}"):
-        for ref in page_refs(pdf, doc_id):
-            hit = cache.get(ref, fmt, mode, prompt_id)
-            if hit is not None:
-                pages.append(hit)
-                continue
-            if from_cache or client is None:
-                raise MissingCacheError(f"no cached Patram output for {ref.cite()} ({fmt}/{mode})")
-            try:
-                raw, toks, lat = _patram_page(client, pdf, ref, fmt, mode, int(pcfg.get("dpi", 144)))
-                page = ParsedPage(ref, "patram", fmt, mode, raw, prompt=prompt_id,
-                                  model_revision=client.revision, latency_s=lat, output_tokens=toks)
-                cache.put(page)
-            except Exception as e:  # failures are recorded, not cached, so a re-run retries them
-                page = ParsedPage(ref, "patram", fmt, mode, "", ok=False, error=repr(e), prompt=prompt_id)
-            pages.append(page)
-    return pages
+    refs = [(doc_id, pdf, ref) for doc_id, pdf in sorted(doc_paths.items()) for ref in page_refs(pdf, doc_id)]
+    done: dict[tuple[str, int], ParsedPage] = {}
+    todo = []
+    for doc_id, pdf, ref in refs:
+        hit = cache.get(ref, fmt, mode, prompt_id)
+        if hit is not None:
+            done[ref.key] = hit
+        elif from_cache or client is None:
+            raise MissingCacheError(f"no cached Patram output for {ref.cite()} ({fmt}/{mode})")
+        else:
+            todo.append((pdf, ref))
+
+    def finish(ref: PageRef, fut: Future) -> None:
+        try:
+            r = fut.result()
+            page = ParsedPage(ref, "patram", fmt, mode, r.pop("raw"), prompt=prompt_id,
+                              model_revision=client.revision, **r)
+            cache.put(page)
+        except Exception as e:  # noqa: BLE001 - recorded per page, never cached
+            page = ParsedPage(ref, "patram", fmt, mode, "", ok=False, error=repr(e), prompt=prompt_id)
+        done[ref.key] = page
+        if on_page:
+            on_page(page)
+
+    if todo:
+        bar = tqdm(total=len(todo), desc=f"patram {fmt}/{mode} ({len(done)} cached)")
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            pending: dict[Future, PageRef] = {}
+            for pdf, ref in todo:
+                calls = _calls_for(client, render_page(str(pdf), ref.page_index, dpi), fmt, mode)
+                pending[pool.submit(_run_calls, client, calls)] = ref
+                while len(pending) >= 2 * workers:  # bound the rendered images held in memory
+                    for fut in wait(pending, return_when=FIRST_COMPLETED).done:
+                        finish(pending.pop(fut), fut)
+                        bar.update()
+            for fut in as_completed(list(pending)):
+                finish(pending.pop(fut), fut)
+                bar.update()
+        bar.close()
+    return [done[ref.key] for _, _, ref in refs]
 
 
 def _prompt_id(fmt: str, mode: str) -> str:
@@ -122,12 +157,22 @@ def parse_stats(pages: list[ParsedPage]) -> dict[str, Any]:
 
     n = len(pages)
     ok = [p for p in pages if p.ok]
-    lat = [p.latency_s for p in ok if p.latency_s is not None]
+    lat = sorted(p.latency_s for p in ok if p.latency_s is not None)
+
+    def pct(q: float) -> float | None:
+        return round(lat[min(len(lat) - 1, int(q * len(lat)))], 2) if lat else None
+
     stats = {
         "pages": n,
         "parse_failures": n - len(ok),
-        "mean_latency_s": sum(lat) / len(lat) if lat else None,
+        "truncated": sum(p.truncated for p in ok),  # output hit max_new_tokens
+        "empty": sum(not p.raw.strip() for p in ok),
+        "retried": sum((p.attempts or 1) > 1 for p in ok),
+        "mean_latency_s": round(sum(lat) / len(lat), 2) if lat else None,
+        "p50_latency_s": pct(0.5),
+        "p95_latency_s": pct(0.95),
         "mean_output_tokens": (sum(p.output_tokens or 0 for p in ok) / len(ok)) if ok else None,
+        "mean_prompt_tokens": (sum(p.prompt_tokens or 0 for p in ok) / len(ok)) if ok else None,
     }
     if ok and ok[0].format == "json":
         stats["json_invalid"] = sum(not json_is_valid(p.raw) for p in ok)
