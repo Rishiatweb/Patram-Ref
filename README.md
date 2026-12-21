@@ -82,6 +82,7 @@ Set `answer.image_token_estimate` in `configs/base.yaml` to the measured image t
 | Each run | `results/<experiment>/<variant>/run.json`: git commit and uncommitted changes, packages, GPU and driver, vLLM version, model revision and manifest hashes. `configs/final.yaml` refuses to run from uncommitted code. |
 | Re-running | Parse and answer caches; `--offline` rebuilds every table from caches without a GPU, and `--rescore` re-scores saved predictions. `scripts/cache_archive.py pack` writes the caches for the pinned revision to one deterministic archive with its SHA-256; `unpack` checks the hash before extracting. |
 | Parsing | Concurrent requests with retries on transient errors; failed pages are never cached and are retried on the next run. Outputs that hit the token limit are flagged as truncated. Greedy outputs can differ slightly between vLLM batch compositions, so experiments read the cache rather than re-parsing. |
+| Docling (E6) | Version pinned in `configs/base.yaml` (`parse.docling`) and `requirements/constraints.txt`; a different installed version refuses to parse. Version and options (OCR on, RapidOCR, TableFormer accurate) are the cache key, and the Docling cache is in the archive. |
 | Secrets | `HF_TOKEN` from the environment only. `.env` is ignored by git. |
 
 ## Usage
@@ -96,6 +97,7 @@ python scripts/bulk_parse.py --dry-run          # pages, cached, to do, time est
 python scripts/bulk_parse.py --job e1 --max-docs 2   # canary first
 python scripts/bulk_parse.py --job e1           # E1: Markdown, HTML and JSON on its sets
 python scripts/bulk_parse.py --job markdown     # everything else in Markdown
+python scripts/bulk_parse.py --reader docling   # Docling (E6) on the same sets, CPU is fine
 
 # Parse any folder of PDFs (fills the same cache)
 python scripts/parse_corpus.py --pdfs path/to/pdfs --set parse.format=html
@@ -127,7 +129,6 @@ python scripts/run_eval.py --config configs/final.yaml --rescore   # re-score sa
 
 Each stub is marked `TODO` in the code:
 
-- Docling reader
 - IndicTrans2 query translation
 - LLM judge
 - Gradio demo

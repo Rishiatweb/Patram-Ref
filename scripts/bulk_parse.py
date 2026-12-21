@@ -4,6 +4,7 @@
     python scripts/bulk_parse.py --job e1                   # E1: three formats on its sets
     python scripts/bulk_parse.py --job markdown --format html   # re-parse in the E1 winner
     python scripts/bulk_parse.py --job e1 --max-docs 2      # canary run on a few documents
+    python scripts/bulk_parse.py --reader docling           # E6 comparison reader, CPU is fine
 
 Re-running is safe: cached pages are skipped and failed pages are retried. For every job and
 format it writes results/parse/<job>/<format>/report.json: parse statistics overall and per
@@ -15,6 +16,9 @@ is needed.
 Requests run concurrently (parse.concurrency), and vLLM batches them. Greedy outputs can
 differ slightly between batch compositions, so a page parsed again may not match its cached
 text exactly; the cache, not a re-parse, is what the experiments use.
+
+With ``--reader docling`` every job runs in Markdown only (Docling's output), no server is
+needed, and reports go to results/parse/<job>/docling/report.json.
 """
 
 import argparse
@@ -32,7 +36,7 @@ from patram_ref.config import deep_merge, load_config  # noqa: E402
 from patram_ref.ingest import page_refs  # noqa: E402
 from patram_ref.patram import PatramClient  # noqa: E402
 from patram_ref.provenance import collect, server_info  # noqa: E402
-from patram_ref.readers import _prompt_id, parse_stats, parse_with_patram  # noqa: E402
+from patram_ref.readers import _prompt_id, docling_cache, parse_stats, parse_with_docling, parse_with_patram  # noqa: E402
 
 OUT = ROOT / "results" / "parse"
 
@@ -55,23 +59,28 @@ def job_docs(cfg: dict, job: dict, max_docs: int | None) -> tuple[dict[str, Path
     return docs, set_of
 
 
-def cached_count(cfg: dict, docs: dict[str, Path], fmt: str) -> tuple[int, int]:
-    mode = cfg["parse"]["mode"]
-    cache = ParseCache(cfg["paths"]["cache"], "patram", cfg["model"].get("revision"))
-    prompt = f"{fmt}|{mode}|" + _prompt_id(fmt, mode)
+def cached_count(cfg: dict, docs: dict[str, Path], fmt: str, reader: str = "patram") -> tuple[int, int]:
+    if reader == "docling":
+        (cache, prompt), mode = docling_cache(cfg), "whole_page"
+    else:
+        mode = cfg["parse"]["mode"]
+        cache = ParseCache(cfg["paths"]["cache"], "patram", cfg["model"].get("revision"))
+        prompt = f"{fmt}|{mode}|" + _prompt_id(fmt, mode)
     refs = [r for d, p in docs.items() for r in page_refs(p, d)]
     return len(refs), sum(cache.path(r, fmt, mode, prompt).exists() for r in refs)
 
 
-def throughput_estimate(fmt: str) -> tuple[float | None, str]:
+def throughput_estimate(fmt: str, reader: str = "patram") -> tuple[float | None, str]:
     """Pages per hour from earlier reports at this format, else from the smoke test."""
     rates = []
-    for rep in OUT.glob(f"*/{fmt}/report.json"):
+    for rep in OUT.glob(f"*/{'docling' if reader == 'docling' else fmt}/report.json"):
         r = json.loads(rep.read_text(encoding="utf-8"))
         if r.get("pages_per_hour"):
             rates.append(r["pages_per_hour"])
     if rates:
         return max(rates), "measured in an earlier run"
+    if reader == "docling":
+        return None, "no measurement yet: run a canary with --max-docs"
     smoke = ROOT / "results" / "env" / "smoke.json"
     if smoke.exists():
         lat = json.loads(smoke.read_text(encoding="utf-8"))["checks"].get("parse_formats", {}).get(fmt, {}).get("latency_s")
@@ -89,7 +98,11 @@ def main() -> int:
     ap.add_argument("--max-docs", type=int, help="only the first N documents of each set (canary run)")
     ap.add_argument("--concurrency", type=int, help="override parse.concurrency")
     ap.add_argument("--url", help="override model.server_url")
+    ap.add_argument("--reader", choices=["patram", "docling"], default="patram")
     a = ap.parse_args()
+    docling = a.reader == "docling"
+    if docling and a.format and a.format != ["markdown"]:
+        sys.exit("Docling output is Markdown only")
 
     cfg = load_config(a.plan)
     if a.concurrency:
@@ -104,15 +117,17 @@ def main() -> int:
     work = []
     for job in jobs:
         docs, set_of = job_docs(cfg, job, a.max_docs)
-        for fmt in a.format or job["formats"]:
-            pages, cached = cached_count(cfg, docs, fmt)
-            rate, src = throughput_estimate(fmt)
+        for fmt in ["markdown"] if docling else (a.format or job["formats"]):
+            pages, cached = cached_count(cfg, docs, fmt, a.reader)
+            rate, src = throughput_estimate(fmt, a.reader)
             est = f"{(pages - cached) / rate:.1f} h ({src})" if rate else src
             print(f"{job['name']:10} {fmt:9} {len(docs):>5} {pages:>6} {cached:>7} {pages - cached:>6}  {est}")
             work.append((job, fmt, docs, set_of))
     if a.dry_run:
         return 0
 
+    if docling:
+        return run_jobs(cfg, work, a, lambda docs, c: parse_with_docling(docs, c))
     if not cfg["model"].get("revision"):
         sys.exit("model.revision is not pinned")
     served = server_info(cfg["model"]).get("models") or []
@@ -121,19 +136,24 @@ def main() -> int:
                  f"(serves {served}); start it with scripts/gpu/setup_server.sh")
 
     client = PatramClient(cfg["model"])
+    return run_jobs(cfg, work, a, lambda docs, c: parse_with_patram(docs, c, client))
+
+
+def run_jobs(cfg: dict, work: list, a: argparse.Namespace, parse) -> int:
     any_failed = False
     for job, fmt, docs, set_of in work:
         c = deep_merge(cfg, {"parse": {"format": fmt}})
-        _, cached_before = cached_count(c, docs, fmt)
+        _, cached_before = cached_count(c, docs, fmt, a.reader)
         t0 = time.time()
-        pages = parse_with_patram(docs, c, client)
+        pages = parse(docs, c)
         wall = time.time() - t0
         parsed_now = sum(1 for p in pages if p.ok) - cached_before
         failed = [p for p in pages if not p.ok]
         any_failed |= bool(failed)
         report = {
-            "job": job["name"], "format": fmt, "mode": c["parse"]["mode"], "dpi": c["parse"]["dpi"],
-            "concurrency": c["parse"]["concurrency"], "max_docs": a.max_docs,
+            "job": job["name"], "reader": a.reader, "format": fmt, "max_docs": a.max_docs,
+            **({"docling": c["parse"]["docling"]} if a.reader == "docling" else
+               {"mode": c["parse"]["mode"], "dpi": c["parse"]["dpi"], "concurrency": c["parse"]["concurrency"]}),
             "stats": parse_stats(pages),
             "by_set": {s: parse_stats([p for p in pages if set_of[p.ref.doc_id] == s])
                        for s in sorted(set(set_of.values()))},
@@ -143,7 +163,7 @@ def main() -> int:
             "truncated": [{"doc_id": p.ref.doc_id, "page_index": p.ref.page_index} for p in pages if p.ok and p.truncated],
             "env": collect(c),
         }
-        out = OUT / job["name"] / fmt / "report.json"
+        out = OUT / job["name"] / ("docling" if a.reader == "docling" else fmt) / "report.json"
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(json.dumps(report, indent=2, ensure_ascii=False, default=str), encoding="utf-8")
         s = report["stats"]

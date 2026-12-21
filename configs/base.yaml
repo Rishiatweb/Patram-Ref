@@ -19,6 +19,11 @@ parse:
   mode: whole_page          # whole_page | element_crop | tile_2x2
   dpi: 144
   concurrency: 8            # requests in flight while parsing; vLLM batches them
+  docling:                  # comparison reader (E6). Version and options are part of its cache key
+    version: 2.159.1        # = requirements/constraints.txt; a different install refuses to parse
+    ocr: true               # MP-DocVQA pages are scans; born-digital pages use their text layer
+    ocr_engine: rapidocr    # rapidocr (installed with docling) | easyocr
+    table_mode: accurate    # TableFormer: accurate | fast
 
 chunk:
   strategy: fixed           # fixed | page | element
