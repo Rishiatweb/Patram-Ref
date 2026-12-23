@@ -36,6 +36,11 @@ ROOT = Path(__file__).resolve().parents[1]
     ("Copper, at 30%", ["Copper, 32%"], "incorrect"),
     ("Infrastructure Risk Guarantee Fund (IRGF)", ["Infrastructure Risk Guarantee Fund"], None),
     ("₹53,47,315 crore and 24 paise", ["₹53,47,315 crore; 24 paise"], None),
+    # written forms: "Rs." and "Rs" right before the digits, hyphenated and plural scales, "cr"
+    ("Rs.53.47 lakh-crore", ["₹53,47,315 crore"], None),
+    ("Rs53,47,315 cr", ["₹53,47,315 crore"], None),
+    ("₹53,47,315 crores in FY27", ["₹53,47,315 crore"], None),
+    ("₹2,18,613 crore credits", ["₹2,18,613 crore"], None),
     ("₹53,47,315 crore", ["₹53,47,315 crore; 24 paise"], "incorrect"),  # second part missing
 ])
 def test_rule(pred, golds, expected):
@@ -140,3 +145,20 @@ def test_agreement_report(tmp_path):
     assert o["n"] == 4 and o["agreement"] == 0.75 and r["unlabelled"] == 1
     assert abs(o["kappa"] - 0.5) < 1e-9
     assert [d["qid"] for d in r["answer"]["disagreements"]] == ["q3"]
+
+
+def test_offline_without_cached_verdicts_skips_judging(tmp_path, monkeypatch):
+    from patram_ref import runner
+
+    cfg = _cfg(tmp_path)
+    qs, preds = [_q("x", pair=None)], [Prediction("x", "4.63 per cent in 2024-25", [], [])]  # needs the model
+    rows = [{"qid": "x"}]
+    runner._judge(rows, qs, preds, {}, cfg, offline=True, vname="v", out_dir=tmp_path)
+    assert rows == [{"qid": "x"}] and not (tmp_path / "judge.json").exists()
+
+    # Only rules needed (no model call): judged offline, and the judge is recorded.
+    preds = [Prediction("x", "4.63%", [], [])]
+    runner._judge(rows, qs, preds, {}, cfg, offline=True, vname="v", out_dir=tmp_path)
+    assert rows[0]["judge_method"] == "rule:exact"
+    rec = json.loads((tmp_path / "judge.json").read_text(encoding="utf-8"))
+    assert rec["revision"] == cfg["judge"]["revision"] and rec["model_calls"] == 0

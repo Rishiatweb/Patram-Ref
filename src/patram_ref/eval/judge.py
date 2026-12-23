@@ -79,11 +79,16 @@ _WORDS = {w: i for i, w in enumerate(
     "sixteen seventeen eighteen nineteen twenty".split())}
 _ORDINALS = {w: i + 1 for i, w in enumerate(
     "first second third fourth fifth sixth seventh eighth ninth tenth".split())}
-_SCALES = [("lakh crore", 10 ** 12), ("lakh crores", 10 ** 12), ("trillion", 10 ** 12), ("crores", 10 ** 7),
-           ("crore", 10 ** 7), ("billion", 10 ** 9), ("bn", 10 ** 9), ("lakhs", 10 ** 5), ("lakh", 10 ** 5),
-           ("million", 10 ** 6), ("mn", 10 ** 6), ("thousand", 10 ** 3)]
-_NUM = re.compile(r"(?<![\w.])(\d{1,3}(?:,\d{2,3})+(?:\.\d+)?|\d+(?:\.\d+)?)(?:st|nd|rd|th)?"
-                  r"(?:\s*(" + "|".join(s for s, _ in _SCALES) + r")\b)?", re.I)
+# Scale words, longest first. "lakh crore" before "lakh" and "crore".
+_SCALES = [(r"lakh[\s-]*crores?", 10 ** 12), (r"trillion", 10 ** 12), (r"billion|bn", 10 ** 9),
+           (r"crores?|cr", 10 ** 7), (r"million|mn", 10 ** 6), (r"lakhs?|lacs?", 10 ** 5), (r"thousand", 10 ** 3)]
+# A number may follow letters or a dot ("Rs.53", "FY26"), never another digit or a decimal point.
+_NUM = re.compile(r"(?<!\d)(?<!\d\.)(\d{1,3}(?:,\d{2,3})+(?:\.\d+)?|\d+(?:\.\d+)?)(?:st|nd|rd|th)?"
+                  r"(?:\s*(" + "|".join(f"(?:{p})" for p, _ in _SCALES) + r")\b)?", re.I)
+
+
+def _scale(word: str) -> int:
+    return next(v for p, v in _SCALES if re.fullmatch(p, word, re.I))
 
 
 @dataclass(frozen=True)
@@ -101,7 +106,7 @@ def numbers(text: str) -> list[Num]:
     out = []
     for m in _NUM.finditer(t):
         digits = m.group(1).replace(",", "")
-        scale = dict(_SCALES)[m.group(2).lower()] if m.group(2) else 1
+        scale = _scale(m.group(2)) if m.group(2) else 1
         try:
             d = Decimal(digits)
         except InvalidOperation:
