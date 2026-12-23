@@ -35,12 +35,15 @@ class System:
 
     def ask(self, question: str, lang: str = "en", doc_ids: list[str] | None = None, qid: str = "adhoc") -> Prediction:
         acfg = self.cfg["answer"]
-        query = translate_query(question, lang, acfg.get("query_translation"))
+        query, cost = translate_query(question, lang, acfg.get("query_translation"), self.cfg, self.offline)
         retrieved = self.retriever.search(query, doc_ids=doc_ids)
         pred = answer_question(qid, query, retrieved, self.client, acfg, self._page_image,
                                self.answer_cache, allow_calls=not self.offline)
         if query != question:
             pred.meta["translated_query"] = query
+        # Translation is part of the query's cost: its measured latency counts, cached or not.
+        pred.latency_s += cost.get("translation_latency_s", 0.0)
+        pred.meta.update(cost)
         return pred
 
     def answer(self, q: Question) -> Prediction:

@@ -46,7 +46,7 @@ answer:
   max_answer_tokens: 512
   abstain: true
   answer_lang: en           # answers in English, scored against English gold answers
-  query_translation: null   # null | indictrans2
+  query_translation: null   # null | indictrans2 (model in `translate`)
 
 data:
   benchmark: custom         # custom | mp_docvqa | mmlongbench
@@ -62,7 +62,16 @@ paths:
   pdfs: data/pdfs
   benchmarks: data/benchmarks
   cache: data/cache
+  translations: data/translations   # committed: E5 reproduces without the model
   results: results
+
+translate:                  # E5 query translation (src/patram_ref/translate.py)
+  id: ai4bharat/indictrans2-indic-en-1B   # MIT; gated (automatic approval): needs HF_TOKEN
+  revision: ac3daf0ecd37be3b6957764a9179ab2b07fa9d6a
+  num_beams: 5              # the model card's decoding; deterministic
+  max_length: 256
+  use_cache: true
+  device: null              # null: cuda if available, else cpu
 
 judge:                      # free-form answers and citation support (src/patram_ref/eval/judge.py)
   enabled: true             # skipped with a warning if the server is down; add later with --rescore

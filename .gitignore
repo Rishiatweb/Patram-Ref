@@ -9,7 +9,6 @@ venv/
 data/pdfs/
 data/benchmarks/
 data/cache/
-data/translations/
 
 # Per-run scratch; final results/*.jsonl and summaries are committed deliberately.
 results/_scratch/
