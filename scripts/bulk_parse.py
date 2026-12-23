@@ -5,6 +5,7 @@
     python scripts/bulk_parse.py --job markdown --format html   # re-parse in the E1 winner
     python scripts/bulk_parse.py --job e1 --max-docs 2      # canary run on a few documents
     python scripts/bulk_parse.py --reader docling           # E6 comparison reader, CPU is fine
+    python scripts/bulk_parse.py --reader docling --job markdown --set mmlongbench/test   # one set
 
 Re-running is safe: cached pages are skipped and failed pages are retried. For every job and
 format it writes results/parse/<job>/<format>/report.json: parse statistics overall and per
@@ -48,10 +49,13 @@ def set_docs(cfg: dict, s: dict) -> dict[str, Path]:
     return docs
 
 
-def job_docs(cfg: dict, job: dict, max_docs: int | None) -> tuple[dict[str, Path], dict[str, str]]:
+def job_docs(cfg: dict, job: dict, max_docs: int | None,
+             only: list[str] | None = None) -> tuple[dict[str, Path], dict[str, str]]:
     docs, set_of = {}, {}
     for s in job["sets"]:
         name = f"{s['benchmark']}/{s['split']}"
+        if only and name not in only:
+            continue
         found = set_docs(cfg, s)
         for d in sorted(found)[:max_docs] if max_docs else sorted(found):
             docs[d] = found[d]
@@ -99,6 +103,8 @@ def main() -> int:
     ap.add_argument("--concurrency", type=int, help="override parse.concurrency")
     ap.add_argument("--url", help="override model.server_url")
     ap.add_argument("--reader", choices=["patram", "docling"], default="patram")
+    ap.add_argument("--set", action="append", help="only these sets of the job, e.g. mmlongbench/test; "
+                    "lets separate machines share a job (reports get the set in their name)")
     a = ap.parse_args()
     docling = a.reader == "docling"
     if docling and a.format and a.format != ["markdown"]:
@@ -112,11 +118,17 @@ def main() -> int:
     jobs = [j for j in cfg["jobs"] if not a.job or j["name"] in a.job]
     if a.job and len(jobs) != len(a.job):
         sys.exit(f"unknown job; the plan has {[j['name'] for j in cfg['jobs']]}")
+    if a.set:
+        known = {f"{s['benchmark']}/{s['split']}" for j in jobs for s in j["sets"]}
+        if set(a.set) - known:
+            sys.exit(f"unknown set {sorted(set(a.set) - known)}; these jobs have {sorted(known)}")
 
     print(f"{'job':10} {'format':9} {'docs':>5} {'pages':>6} {'cached':>7} {'to do':>6}  estimate")
     work = []
     for job in jobs:
-        docs, set_of = job_docs(cfg, job, a.max_docs)
+        docs, set_of = job_docs(cfg, job, a.max_docs, a.set)
+        if not docs:
+            continue
         for fmt in ["markdown"] if docling else (a.format or job["formats"]):
             pages, cached = cached_count(cfg, docs, fmt, a.reader)
             rate, src = throughput_estimate(fmt, a.reader)
@@ -163,7 +175,8 @@ def run_jobs(cfg: dict, work: list, a: argparse.Namespace, parse) -> int:
             "truncated": [{"doc_id": p.ref.doc_id, "page_index": p.ref.page_index} for p in pages if p.ok and p.truncated],
             "env": collect(c),
         }
-        out = OUT / job["name"] / ("docling" if a.reader == "docling" else fmt) / "report.json"
+        name = "report.json" if not a.set else "report-" + "+".join(sorted(a.set)).replace("/", "-") + ".json"
+        out = OUT / job["name"] / ("docling" if a.reader == "docling" else fmt) / name
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(json.dumps(report, indent=2, ensure_ascii=False, default=str), encoding="utf-8")
         s = report["stats"]

@@ -92,6 +92,32 @@ Notebook settings: Accelerator **GPU T4 x2**, Internet **on**, and a secret name
 
 When a session ends, the server and anything outside `/kaggle/working` are gone. In a new session, unpack the archive (`python scripts/cache_archive.py unpack <archive>`) and re-run the same cells: every step skips what is already done, and `bulk_parse.py` parses only the pages not in the cache.
 
+#### Docling on Kaggle (CPU notebooks)
+
+Docling runs on CPU, at about 200 pages an hour on a laptop. The `e1` job (406 pages) runs locally; the `markdown` job's 3,908 pages go to Kaggle CPU notebooks, which run alongside the GPU notebook without using its GPU hours. `--set` splits the job across notebooks:
+
+| Notebook | `--set` | Pages |
+| --- | --- | --- |
+| A | `custom/test` and `mmlongbench/dev` | 421 + 692 |
+| B | `mmlongbench/test` | 2,795 (two runs) |
+
+Notebook settings: Accelerator **None**, Internet **on**. No Hugging Face token is needed. Run it with **Save Version > Save & Run All**: the run continues in the background, and `/kaggle/working` is kept as the notebook's output. `timeout` stops parsing before Kaggle's 12-hour limit, so the archive is always written:
+
+```bash
+!git clone https://github.com/Rishiatweb/Patram-Ref
+%cd Patram-Ref
+!pip install -q -e ".[benchmarks]" "docling==2.159.1"
+!python scripts/download_benchmarks.py --only custom --only mmlongbench
+# Resuming? Add the previous run's output as an input, then unpack its archive:
+# !python scripts/cache_archive.py unpack /kaggle/input/<previous-output>/Patram-Ref/dist/patram-cache-<rev>.tar.gz
+!timeout 11h python scripts/bulk_parse.py --reader docling --job markdown --set mmlongbench/test
+!python scripts/cache_archive.py pack
+```
+
+For notebook A, use `--set custom/test --set mmlongbench/dev`. Each run writes `results/parse/markdown/docling/report-<set>.json`.
+
+To bring the results back, download each notebook's `dist/` archive and report, run `python scripts/cache_archive.py unpack <archive>` for each archive, and commit the reports. Then `python scripts/bulk_parse.py --reader docling --dry-run` should show nothing left to do.
+
 ## Reproducibility
 
 | What | How it is fixed |
