@@ -5,13 +5,16 @@
     python scripts/bulk_parse.py --job markdown --format html   # re-parse in the E1 winner
     python scripts/bulk_parse.py --job e1 --max-docs 2      # canary run on a few documents
     python scripts/bulk_parse.py --reader docling           # E6 comparison reader, CPU is fine
+    python scripts/bulk_parse.py --reader docling --job markdown --set mmlongbench/test   # one set
+    python scripts/bulk_parse.py --reader docling --job markdown --max-hours 10   # time budget
 
 Re-running is safe: cached pages are skipped and failed pages are retried. For every job and
 format it writes results/parse/<job>/<format>/report.json: parse statistics overall and per
 set (failures, truncated outputs, invalid JSON, latency percentiles, tokens), throughput,
 the failed and truncated pages, and the provenance record (commit, packages, GPU, vLLM
 version, model revision). The command exits with status 2 if any page failed, so a re-run
-is needed.
+is needed. With --max-hours it starts no new document after the budget, writes the reports
+for what it did, and exits with status 3 if documents were left (2 if any page failed).
 
 Requests run concurrently (parse.concurrency), and vLLM batches them. Greedy outputs can
 differ slightly between batch compositions, so a page parsed again may not match its cached
@@ -48,10 +51,13 @@ def set_docs(cfg: dict, s: dict) -> dict[str, Path]:
     return docs
 
 
-def job_docs(cfg: dict, job: dict, max_docs: int | None) -> tuple[dict[str, Path], dict[str, str]]:
+def job_docs(cfg: dict, job: dict, max_docs: int | None,
+             only: list[str] | None = None) -> tuple[dict[str, Path], dict[str, str]]:
     docs, set_of = {}, {}
     for s in job["sets"]:
         name = f"{s['benchmark']}/{s['split']}"
+        if only and name not in only:
+            continue
         found = set_docs(cfg, s)
         for d in sorted(found)[:max_docs] if max_docs else sorted(found):
             docs[d] = found[d]
@@ -73,7 +79,7 @@ def cached_count(cfg: dict, docs: dict[str, Path], fmt: str, reader: str = "patr
 def throughput_estimate(fmt: str, reader: str = "patram") -> tuple[float | None, str]:
     """Pages per hour from earlier reports at this format, else from the smoke test."""
     rates = []
-    for rep in OUT.glob(f"*/{'docling' if reader == 'docling' else fmt}/report.json"):
+    for rep in OUT.glob(f"*/{'docling' if reader == 'docling' else fmt}/report*.json"):
         r = json.loads(rep.read_text(encoding="utf-8"))
         if r.get("pages_per_hour"):
             rates.append(r["pages_per_hour"])
@@ -99,6 +105,10 @@ def main() -> int:
     ap.add_argument("--concurrency", type=int, help="override parse.concurrency")
     ap.add_argument("--url", help="override model.server_url")
     ap.add_argument("--reader", choices=["patram", "docling"], default="patram")
+    ap.add_argument("--max-hours", type=float, help="start no new document after this many hours, then "
+                    "write the reports (for time-limited sessions; documents run one at a time)")
+    ap.add_argument("--set", action="append", help="only these sets of the job, e.g. mmlongbench/test; "
+                    "lets separate machines share a job (reports get the set in their name)")
     a = ap.parse_args()
     docling = a.reader == "docling"
     if docling and a.format and a.format != ["markdown"]:
@@ -112,11 +122,17 @@ def main() -> int:
     jobs = [j for j in cfg["jobs"] if not a.job or j["name"] in a.job]
     if a.job and len(jobs) != len(a.job):
         sys.exit(f"unknown job; the plan has {[j['name'] for j in cfg['jobs']]}")
+    if a.set:
+        known = {f"{s['benchmark']}/{s['split']}" for j in jobs for s in j["sets"]}
+        if set(a.set) - known:
+            sys.exit(f"unknown set {sorted(set(a.set) - known)}; these jobs have {sorted(known)}")
 
     print(f"{'job':10} {'format':9} {'docs':>5} {'pages':>6} {'cached':>7} {'to do':>6}  estimate")
     work = []
     for job in jobs:
-        docs, set_of = job_docs(cfg, job, a.max_docs)
+        docs, set_of = job_docs(cfg, job, a.max_docs, a.set)
+        if not docs:
+            continue
         for fmt in ["markdown"] if docling else (a.format or job["formats"]):
             pages, cached = cached_count(cfg, docs, fmt, a.reader)
             rate, src = throughput_estimate(fmt, a.reader)
@@ -140,18 +156,35 @@ def main() -> int:
 
 
 def run_jobs(cfg: dict, work: list, a: argparse.Namespace, parse) -> int:
-    any_failed = False
+    any_failed = any_left = False
+    deadline = time.time() + a.max_hours * 3600 if getattr(a, "max_hours", None) else None
     for job, fmt, docs, set_of in work:
         c = deep_merge(cfg, {"parse": {"format": fmt}})
-        _, cached_before = cached_count(c, docs, fmt, a.reader)
         t0 = time.time()
-        pages = parse(docs, c)
+        if deadline is None:
+            _, cached_before = cached_count(c, docs, fmt, a.reader)
+            pages, done = parse(docs, c), docs
+        else:
+            pages, done, cached_before = [], {}, 0
+            for d in sorted(docs):
+                if time.time() >= deadline:
+                    break
+                one = {d: docs[d]}
+                cached_before += cached_count(c, one, fmt, a.reader)[1]
+                pages += parse(one, c)
+                done[d] = docs[d]
         wall = time.time() - t0
+        left = len(docs) - len(done)
+        any_left |= left > 0
+        if not done:
+            print(f"[{job['name']}/{fmt}] not started: time budget used up")
+            continue
         parsed_now = sum(1 for p in pages if p.ok) - cached_before
         failed = [p for p in pages if not p.ok]
         any_failed |= bool(failed)
         report = {
             "job": job["name"], "reader": a.reader, "format": fmt, "max_docs": a.max_docs,
+            "sets": a.set, "max_hours": getattr(a, "max_hours", None), "docs_done": len(done), "docs_left": left,
             **({"docling": c["parse"]["docling"]} if a.reader == "docling" else
                {"mode": c["parse"]["mode"], "dpi": c["parse"]["dpi"], "concurrency": c["parse"]["concurrency"]}),
             "stats": parse_stats(pages),
@@ -163,14 +196,16 @@ def run_jobs(cfg: dict, work: list, a: argparse.Namespace, parse) -> int:
             "truncated": [{"doc_id": p.ref.doc_id, "page_index": p.ref.page_index} for p in pages if p.ok and p.truncated],
             "env": collect(c),
         }
-        out = OUT / job["name"] / ("docling" if a.reader == "docling" else fmt) / "report.json"
+        name = "report.json" if not a.set else "report-" + "+".join(sorted(a.set)).replace("/", "-") + ".json"
+        out = OUT / job["name"] / ("docling" if a.reader == "docling" else fmt) / name
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(json.dumps(report, indent=2, ensure_ascii=False, default=str), encoding="utf-8")
         s = report["stats"]
         print(f"[{job['name']}/{fmt}] {s['pages']} pages: {s['parse_failures']} failed, {s['truncated']} truncated"
               + (f", {s['json_invalid']} invalid JSON" if "json_invalid" in s else "")
-              + f"; {report['pages_per_hour'] or '-'} pages/h -> {out}")
-    return 2 if any_failed else 0
+              + f"; {report['pages_per_hour'] or '-'} pages/h"
+              + (f"; {left} documents left (time budget)" if left else "") + f" -> {out}")
+    return 2 if any_failed else 3 if any_left else 0
 
 
 if __name__ == "__main__":

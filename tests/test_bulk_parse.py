@@ -121,7 +121,7 @@ def test_bulk_parse_script_writes_reports(tmp_path, monkeypatch):
     bp = _load_script()
     pdf = _pdf(tmp_path / "d.pdf")
     monkeypatch.setattr(bp, "OUT", tmp_path / "parse")
-    monkeypatch.setattr(bp, "job_docs", lambda cfg, job, max_docs: ({"d": pdf}, {"d": "custom/dev"}))
+    monkeypatch.setattr(bp, "job_docs", lambda cfg, job, max_docs, only=None: ({"d": pdf}, {"d": "custom/dev"}))
     monkeypatch.setattr(bp, "server_info", lambda m: {"models": [m["served_name"]]})
     monkeypatch.setattr(bp, "collect", lambda cfg: {"stub": True})
     plan = tmp_path / "plan.yaml"
@@ -142,6 +142,76 @@ def test_bulk_parse_script_writes_reports(tmp_path, monkeypatch):
     assert bp.main() == 0  # the re-run parses only the failed page
     rep = json.loads((tmp_path / "parse" / "e1" / "markdown" / "report.json").read_text(encoding="utf-8"))
     assert rep["pages_cached_before"] == 9 and rep["pages_parsed_now"] == 1
+
+
+def test_set_filter_and_report_name(tmp_path, monkeypatch):
+    bp = _load_script()
+    sets = {"custom/test": {"c": Path("c.pdf")}, "mmlongbench/test": {"m1": Path("m1.pdf"), "m2": Path("m2.pdf")}}
+    monkeypatch.setattr(bp, "set_docs", lambda cfg, s: sets[f"{s['benchmark']}/{s['split']}"])
+    job = {"sets": [{"benchmark": "custom", "split": "test"}, {"benchmark": "mmlongbench", "split": "test"}]}
+    docs, set_of = bp.job_docs({}, job, None, ["mmlongbench/test"])
+    assert sorted(docs) == ["m1", "m2"] and set(set_of.values()) == {"mmlongbench/test"}
+    assert sorted(bp.job_docs({}, job, 1)[0]) == ["c", "m1"]
+
+    pdf = _pdf(tmp_path / "d.pdf")
+    monkeypatch.setattr(bp, "OUT", tmp_path / "parse")
+    monkeypatch.setattr(bp, "job_docs", lambda cfg, job, max_docs, only=None: ({"d": pdf}, {"d": "custom/test"}))
+    monkeypatch.setattr(bp, "server_info", lambda m: {"models": [m["served_name"]]})
+    monkeypatch.setattr(bp, "collect", lambda cfg: {"stub": True})
+    plan = tmp_path / "plan.yaml"
+    plan.write_text(
+        f"extends: {(ROOT / 'configs' / 'base.yaml').as_posix()}\n"
+        f"parse: {{dpi: 72, concurrency: 2}}\n"
+        f"paths: {{cache: '{(tmp_path / 'cache').as_posix()}'}}\n"
+        "jobs:\n  - {name: markdown, sets: [{benchmark: custom, split: test}], formats: [markdown]}\n",
+        encoding="utf-8")
+    _use(monkeypatch, Fake())
+    monkeypatch.setattr(sys, "argv", ["bulk_parse.py", "--plan", str(plan), "--set", "custom/test"])
+    assert bp.main() == 0
+    assert (tmp_path / "parse" / "markdown" / "markdown" / "report-custom-test.json").exists()
+    monkeypatch.setattr(sys, "argv", ["bulk_parse.py", "--plan", str(plan), "--set", "custom/dev"])
+    with pytest.raises(SystemExit, match="unknown set"):
+        bp.main()
+
+
+def test_max_hours_stops_between_documents_and_reports(tmp_path, monkeypatch):
+    bp = _load_script()
+    pdfs = {"a": _pdf(tmp_path / "a.pdf"), "b": _pdf(tmp_path / "b.pdf")}
+    clock = [0.0]
+    real_parse = bp.parse_with_patram
+
+    calls = []
+
+    def parse_then_jump(docs, cfg, client):  # the first document "takes" two hours
+        out = real_parse(docs, cfg, client)
+        calls.append(list(docs))
+        if len(calls) == 1:
+            clock[0] += 7200
+        return out
+
+    monkeypatch.setattr(bp.time, "time", lambda: clock[0])
+    monkeypatch.setattr(bp, "parse_with_patram", parse_then_jump)
+    monkeypatch.setattr(bp, "OUT", tmp_path / "parse")
+    monkeypatch.setattr(bp, "job_docs", lambda cfg, job, max_docs, only=None: (pdfs, {"a": "custom/dev", "b": "custom/dev"}))
+    monkeypatch.setattr(bp, "server_info", lambda m: {"models": [m["served_name"]]})
+    monkeypatch.setattr(bp, "collect", lambda cfg: {"stub": True})
+    plan = tmp_path / "plan.yaml"
+    plan.write_text(
+        f"extends: {(ROOT / 'configs' / 'base.yaml').as_posix()}\n"
+        f"parse: {{dpi: 72, concurrency: 2}}\n"
+        f"paths: {{cache: '{(tmp_path / 'cache').as_posix()}'}}\n"
+        "jobs:\n  - {name: e1, sets: [], formats: [markdown]}\n", encoding="utf-8")
+    _use(monkeypatch, Fake())
+    monkeypatch.setattr(sys, "argv", ["bulk_parse.py", "--plan", str(plan), "--max-hours", "1"])
+    assert bp.main() == 3  # documents left
+    rep = json.loads((tmp_path / "parse" / "e1" / "markdown" / "report.json").read_text(encoding="utf-8"))
+    assert rep["docs_done"] == 1 and rep["docs_left"] == 1 and rep["stats"]["pages"] == 10
+    assert rep["pages_parsed_now"] == 10 and rep["pages_per_hour"] == 5.0
+
+    assert bp.main() == 0  # the next session finishes: a is cached, b is parsed
+    rep = json.loads((tmp_path / "parse" / "e1" / "markdown" / "report.json").read_text(encoding="utf-8"))
+    assert rep["docs_left"] == 0 and rep["pages_cached_before"] == 10 and rep["pages_parsed_now"] == 10
+    assert calls == [["a"], ["a"], ["b"]]
 
 
 def test_cache_archive_is_deterministic_and_checked(tmp_path, monkeypatch):
