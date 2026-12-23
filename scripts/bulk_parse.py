@@ -182,9 +182,11 @@ def run_jobs(cfg: dict, work: list, a: argparse.Namespace, parse) -> int:
         parsed_now = sum(1 for p in pages if p.ok) - cached_before
         failed = [p for p in pages if not p.ok]
         any_failed |= bool(failed)
+        # Only this job's sets: one command can run several jobs on one time budget.
+        mine = sorted(s for s in (a.set or []) if s in {f"{x['benchmark']}/{x['split']}" for x in job["sets"]})
         report = {
             "job": job["name"], "reader": a.reader, "format": fmt, "max_docs": a.max_docs,
-            "sets": a.set, "max_hours": getattr(a, "max_hours", None), "docs_done": len(done), "docs_left": left,
+            "sets": mine or None, "max_hours": getattr(a, "max_hours", None), "docs_done": len(done), "docs_left": left,
             **({"docling": c["parse"]["docling"]} if a.reader == "docling" else
                {"mode": c["parse"]["mode"], "dpi": c["parse"]["dpi"], "concurrency": c["parse"]["concurrency"]}),
             "stats": parse_stats(pages),
@@ -196,7 +198,7 @@ def run_jobs(cfg: dict, work: list, a: argparse.Namespace, parse) -> int:
             "truncated": [{"doc_id": p.ref.doc_id, "page_index": p.ref.page_index} for p in pages if p.ok and p.truncated],
             "env": collect(c),
         }
-        name = "report.json" if not a.set else "report-" + "+".join(sorted(a.set)).replace("/", "-") + ".json"
+        name = "report.json" if not mine else "report-" + "+".join(mine).replace("/", "-") + ".json"
         out = OUT / job["name"] / ("docling" if a.reader == "docling" else fmt) / name
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(json.dumps(report, indent=2, ensure_ascii=False, default=str), encoding="utf-8")

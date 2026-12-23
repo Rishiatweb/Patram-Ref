@@ -174,6 +174,33 @@ def test_set_filter_and_report_name(tmp_path, monkeypatch):
         bp.main()
 
 
+def test_one_command_runs_several_jobs_with_each_report_named_by_its_own_sets(tmp_path, monkeypatch):
+    bp = _load_script()
+    pdf = _pdf(tmp_path / "d.pdf")
+    monkeypatch.setattr(bp, "OUT", tmp_path / "parse")
+    monkeypatch.setattr(bp, "set_docs", lambda cfg, s: {f"{s['benchmark']}-{s['split']}": pdf})
+    monkeypatch.setattr(bp, "server_info", lambda m: {"models": [m["served_name"]]})
+    monkeypatch.setattr(bp, "collect", lambda cfg: {"stub": True})
+    plan = tmp_path / "plan.yaml"
+    plan.write_text(
+        f"extends: {(ROOT / 'configs' / 'base.yaml').as_posix()}\n"
+        f"parse: {{dpi: 72, concurrency: 2}}\n"
+        f"paths: {{cache: '{(tmp_path / 'cache').as_posix()}'}}\n"
+        "jobs:\n"
+        "  - {name: e1, sets: [{benchmark: custom, split: dev}], formats: [markdown]}\n"
+        "  - {name: markdown, sets: [{benchmark: custom, split: test}, {benchmark: mmlongbench, split: test}],"
+        " formats: [markdown]}\n",
+        encoding="utf-8")
+    _use(monkeypatch, Fake())
+    monkeypatch.setattr(sys, "argv", ["bulk_parse.py", "--plan", str(plan), "--job", "e1", "--job", "markdown",
+                                      "--set", "custom/dev", "--set", "custom/test", "--max-hours", "1"])
+    assert bp.main() == 0
+    e1 = json.loads((tmp_path / "parse" / "e1" / "markdown" / "report-custom-dev.json").read_text(encoding="utf-8"))
+    md = json.loads((tmp_path / "parse" / "markdown" / "markdown" / "report-custom-test.json").read_text(encoding="utf-8"))
+    assert e1["sets"] == ["custom/dev"] and md["sets"] == ["custom/test"]
+    assert md["docs_done"] == 1 and md["docs_left"] == 0
+
+
 def test_max_hours_stops_between_documents_and_reports(tmp_path, monkeypatch):
     bp = _load_script()
     pdfs = {"a": _pdf(tmp_path / "a.pdf"), "b": _pdf(tmp_path / "b.pdf")}
