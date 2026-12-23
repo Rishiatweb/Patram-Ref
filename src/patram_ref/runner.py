@@ -70,6 +70,7 @@ def run(config: str, variants: list[str] | None, overrides: list[str], rescore: 
             json.dumps({"hash": config_hash(cfg), "config": cfg}, indent=2, default=str), encoding="utf-8"
         )
         rows = [score_one(q, p, cfg) for q, p in zip(questions, preds)]
+        _judge(rows, questions, preds, docs, cfg, offline, vname, out_dir)
         with (out_dir / "scores.jsonl").open("w", encoding="utf-8") as f:
             for r in rows:
                 f.write(json.dumps(r, ensure_ascii=False, default=str) + "\n")
@@ -83,6 +84,39 @@ def run(config: str, variants: list[str] | None, overrides: list[str], rescore: 
         print()
         print(paired_table(rows_by_variant, baseline=next(iter(rows_by_variant))))
     return summaries
+
+
+def _judge(rows, questions, preds, docs, cfg, offline: bool, vname: str, out_dir: Path) -> None:
+    """Judged scores for the custom set. Offline: cache only. Live: the judge server must be
+    up; if it is not, judging is skipped with a warning (on one GPU box, Patram and the judge
+    take turns: predict first, then --rescore with the judge server). Judging is all or
+    nothing: a run never reports judged scores for only some of its questions."""
+    if not cfg.get("judge", {}).get("enabled"):
+        return
+    sources = set(cfg["judge"].get("sources", []))
+    if not any(q.source in sources for q in questions):
+        return
+    from .eval.judge import PROMPT_VERSION, MissingJudgeError, judge_rows
+    from .provenance import server_info
+
+    if not offline and cfg["judge"]["served_name"] not in (server_info(cfg["judge"]).get("models") or []):
+        print(f"[{vname}] WARNING: judge server {cfg['judge']['server_url']} is not serving "
+              f"{cfg['judge']['served_name']!r}; judged scores skipped. Start it and re-run with --rescore.")
+        return
+    try:
+        judge = judge_rows(rows, questions, preds, docs, cfg, offline=offline)
+    except MissingJudgeError as e:
+        for r in rows:
+            for k in ("judge_correct", "judge_method", "judge_reason", "citation_verdicts", "citation_support"):
+                r.pop(k, None)
+        print(f"[{vname}] WARNING: judged scores skipped: {e}. Unpack the cache archive, or run without --offline.")
+        return
+    (out_dir / "judge.json").write_text(json.dumps({
+        "id": cfg["judge"]["id"], "revision": cfg["judge"]["revision"], "prompt_version": PROMPT_VERSION,
+        "model_calls": judge.calls, "offline": offline,
+        "server": None if offline else server_info(cfg["judge"])}, indent=2), encoding="utf-8")
+    unparsed = sum(1 for r in rows if r.get("judge_method") == "llm" and r.get("judge_correct") is None)
+    print(f"[{vname}] judge: {judge.calls} model calls" + (f", {unparsed} unparsed replies" if unparsed else ""))
 
 
 def main(argv: list[str] | None = None) -> None:

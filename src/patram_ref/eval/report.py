@@ -15,6 +15,7 @@ def _fmt(cell: dict | None) -> str:
 
 def comparison_table(summaries: dict[str, dict[str, Any]], primary: str = "anls", k: int = 5) -> str:
     cols = [primary, f"recall@{k}", "citation_recall"]
+    cols += [c for c in ("judge_correct", "citation_support") if any(c in s["overall"] for s in summaries.values())]
     header = ["variant", "n"] + cols + ["abstain_f1", "false_ans", "ctx_tok", "lat_s"]
     lines = [header]
     for name, s in summaries.items():

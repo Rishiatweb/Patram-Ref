@@ -59,7 +59,8 @@ def aggregate(rows: list[dict[str, Any]], cfg: dict[str, Any]) -> dict[str, Any]
     def block(rs: list[dict]) -> dict[str, Any]:
         out: dict[str, Any] = {"n": len(rs)}
         for key in ["anls", "em"] + [f"recall@{k}" for k in ks] + [f"complete@{k}" for k in ks] + [
-            "citation_precision", "citation_recall", "context_tokens", "latency_s"
+            "citation_precision", "citation_recall", "judge_correct", "citation_support",
+            "context_tokens", "latency_s"
         ]:
             vals = [r[key] for r in rs if r.get(key) is not None]
             if vals:
