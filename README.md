@@ -101,7 +101,7 @@ Docling runs on CPU, at about 200 pages an hour on a laptop. The `e1` job (406 p
 | A | `custom/test` and `mmlongbench/dev` | 421 + 692 |
 | B | `mmlongbench/test` | 2,795 (two runs) |
 
-Notebook settings: Accelerator **None**, Internet **on**. No Hugging Face token is needed. Run it with **Save Version > Save & Run All**: the run continues in the background, and `/kaggle/working` is kept as the notebook's output. `timeout` stops parsing before Kaggle's 12-hour limit, so the archive is always written:
+Notebook settings: Accelerator **None**, Internet **on**. No Hugging Face token is needed. Run it with **Save Version > Save & Run All**: the run continues in the background, and `/kaggle/working` is kept as the notebook's output. `--max-hours 10` starts no new document after 10 hours and writes the report, leaving time for the archive before Kaggle's 12-hour limit (`timeout` is a backstop):
 
 ```bash
 !git clone https://github.com/Rishiatweb/Patram-Ref
@@ -110,11 +110,11 @@ Notebook settings: Accelerator **None**, Internet **on**. No Hugging Face token 
 !python scripts/download_benchmarks.py --only custom --only mmlongbench
 # Resuming? Add the previous run's output as an input, then unpack its archive:
 # !python scripts/cache_archive.py unpack /kaggle/input/<previous-output>/Patram-Ref/dist/patram-cache-<rev>.tar.gz
-!timeout 11h python scripts/bulk_parse.py --reader docling --job markdown --set mmlongbench/test
+!timeout 11.5h python scripts/bulk_parse.py --reader docling --job markdown --set mmlongbench/test --max-hours 10
 !python scripts/cache_archive.py pack
 ```
 
-For notebook A, use `--set custom/test --set mmlongbench/dev`. Each run writes `results/parse/markdown/docling/report-<set>.json`.
+For notebook A, use `--set custom/test --set mmlongbench/dev`. Each run writes `results/parse/markdown/docling/report-<set>.json`, with `docs_left` above 0 if the budget ran out: run the notebook again from that output.
 
 To bring the results back, download each notebook's `dist/` archive and report, run `python scripts/cache_archive.py unpack <archive>` for each archive, and commit the reports. Then `python scripts/bulk_parse.py --reader docling --dry-run` should show nothing left to do.
 
