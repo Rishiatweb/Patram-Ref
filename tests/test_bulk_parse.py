@@ -78,6 +78,24 @@ def test_failures_are_reported_not_cached(tmp_path, monkeypatch):
     assert all(p.ok for p in pages) and fake.calls == 2  # only the two failed pages
 
 
+def test_render_failure_fails_one_page_only(tmp_path, monkeypatch):
+    from patram_ref import readers
+
+    real = readers.render_page
+
+    def render(pdf, i, dpi):
+        if i == 6:
+            raise MemoryError
+        return real(pdf, i, dpi)
+
+    monkeypatch.setattr(readers, "render_page", render)
+    _use(monkeypatch, Fake())
+    cfg = _cfg(tmp_path)
+    pages = parse_with_patram({"d": _pdf(tmp_path / "d.pdf")}, cfg, PatramClient(cfg["model"]))
+    assert [p.ref.page_index for p in pages if not p.ok] == [6]
+    assert len(list((tmp_path / "cache").rglob("*.json"))) == 9
+
+
 def test_client_retries_transient_errors(monkeypatch):
     attempts = []
 
