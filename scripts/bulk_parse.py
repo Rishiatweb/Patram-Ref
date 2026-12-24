@@ -36,6 +36,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from patram_ref.benchmarks import load_benchmark  # noqa: E402
 from patram_ref.cache import ParseCache  # noqa: E402
 from patram_ref.config import deep_merge, load_config  # noqa: E402
+from patram_ref.endpoint import cache_revision, public_url, resolve  # noqa: E402
 from patram_ref.ingest import page_refs  # noqa: E402
 from patram_ref.patram import PatramClient  # noqa: E402
 from patram_ref.provenance import collect, server_info  # noqa: E402
@@ -70,7 +71,7 @@ def cached_count(cfg: dict, docs: dict[str, Path], fmt: str, reader: str = "patr
         (cache, prompt), mode = docling_cache(cfg), "whole_page"
     else:
         mode = cfg["parse"]["mode"]
-        cache = ParseCache(cfg["paths"]["cache"], "patram", cfg["model"].get("revision"))
+        cache = ParseCache(cfg["paths"]["cache"], "patram", cache_revision(cfg["model"]))
         prompt = f"{fmt}|{mode}|" + _prompt_id(fmt, mode)
     refs = [r for d, p in docs.items() for r in page_refs(p, d)]
     return len(refs), sum(cache.path(r, fmt, mode, prompt).exists() for r in refs)
@@ -103,7 +104,8 @@ def main() -> int:
     ap.add_argument("--dry-run", action="store_true", help="count pages and cached pages; no model calls")
     ap.add_argument("--max-docs", type=int, help="only the first N documents of each set (canary run)")
     ap.add_argument("--concurrency", type=int, help="override parse.concurrency")
-    ap.add_argument("--url", help="override model.server_url")
+    ap.add_argument("--url", help="override model.server_url (local endpoint)")
+    ap.add_argument("--endpoint", help="model.endpoint: local (default) or bharatgen-api")
     ap.add_argument("--reader", choices=["patram", "docling"], default="patram")
     ap.add_argument("--max-hours", type=float, help="start no new document after this many hours, then "
                     "write the reports (for time-limited sessions; documents run one at a time)")
@@ -119,6 +121,11 @@ def main() -> int:
         cfg["parse"]["concurrency"] = a.concurrency
     if a.url:
         cfg["model"]["server_url"] = a.url
+    if a.endpoint:
+        cfg["model"]["endpoint"] = a.endpoint
+    if a.url and resolve(cfg["model"]).get("server_url_env"):
+        sys.exit(f"--url applies to the local endpoint; {cfg['model']['endpoint']!r} takes its URL from "
+                 f"${resolve(cfg['model'])['server_url_env']}")
     jobs = [j for j in cfg["jobs"] if not a.job or j["name"] in a.job]
     if a.job and len(jobs) != len(a.job):
         sys.exit(f"unknown job; the plan has {[j['name'] for j in cfg['jobs']]}")
@@ -146,12 +153,14 @@ def main() -> int:
         return run_jobs(cfg, work, a, lambda docs, c: parse_with_docling(docs, c))
     if not cfg["model"].get("revision"):
         sys.exit("model.revision is not pinned")
-    served = server_info(cfg["model"]).get("models") or []
-    if cfg["model"]["served_name"] not in served:
-        sys.exit(f"server at {cfg['model']['server_url']} does not serve {cfg['model']['served_name']!r} "
+    m = resolve(cfg["model"])
+    info = server_info(cfg["model"])
+    served = info.get("models") or []
+    if m["served_name"] not in served:
+        sys.exit(f"server at {public_url(m)} does not serve {m['served_name']!r} ({info.get('error', '')}) "
                  f"(serves {served}); start it with scripts/gpu/setup_server.sh")
 
-    client = PatramClient(cfg["model"])
+    client = PatramClient(cfg["model"], cfg["paths"]["cache"])
     return run_jobs(cfg, work, a, lambda docs, c: parse_with_patram(docs, c, client))
 
 

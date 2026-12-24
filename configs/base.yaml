@@ -12,6 +12,15 @@ model:
   timeout_s: 600
   retries: 3                # connection errors, timeouts, 429 and 5xx; backoff 5 s, doubling
   retry_backoff_s: 5
+  endpoint: local           # local | bharatgen-api; switch with --endpoint or --set model.endpoint=...
+  endpoints:                # keys here override the ones above (patram_ref/endpoint.py)
+    local: {}               # our own vLLM server: server_url and served_name above
+    bharatgen-api:          # BharatGen's hosted API (OpenAI-compatible, greedy output repeats exactly)
+      server_url_env: PATRAM_API_URL   # URL and key come from .env or the environment, never from here
+      api_key_env: PATRAM_API_KEY
+      served_name: patram1.5-7B
+      cache_tag: bharatgen-api         # its weights cannot be checked against revision: cached apart
+      budget_tokens: null              # cap on logged tokens (data/cache/api_usage/); e.g. --set model.endpoints.bharatgen-api.budget_tokens=15000000
 
 parse:
   reader: patram            # patram | pymupdf | docling

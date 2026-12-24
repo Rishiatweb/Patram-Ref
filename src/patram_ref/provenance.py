@@ -71,19 +71,38 @@ def gpus() -> list[dict[str, str]]:
 
 
 def server_info(model_cfg: dict[str, Any]) -> dict[str, Any]:
-    """What the vLLM server reports about itself. Never raises."""
+    """What the model server reports about itself. Never raises; never records a secret."""
     import requests
 
-    base = model_cfg["server_url"].rstrip("/")
-    info: dict[str, Any] = {"url": base}
+    from .endpoint import auth_headers, public_url, require_url, resolve
+
+    m = resolve(model_cfg)
+    info: dict[str, Any] = {"endpoint": m.get("endpoint"), "url": public_url(m)}
     try:
-        info["models"] = [m.get("id") for m in requests.get(f"{base}/models", timeout=10).json().get("data", [])]
-        root = base[: -len("/v1")] if base.endswith("/v1") else base
-        v = requests.get(f"{root}/version", timeout=10)
-        info["vllm_version"] = v.json().get("version") if v.ok else None
+        base, headers = require_url(m), auth_headers(m)
+        info["models"] = [x.get("id") for x in
+                          requests.get(f"{base}/models", headers=headers, timeout=10).json().get("data", [])]
+        if not m.get("api_key_env"):  # vLLM's own /version; a hosted API does not have one
+            root = base[: -len("/v1")] if base.endswith("/v1") else base
+            v = requests.get(f"{root}/version", timeout=10)
+            info["vllm_version"] = v.json().get("version") if v.ok else None
     except Exception as e:  # noqa: BLE001 - provenance must not break a run
-        info["error"] = f"{type(e).__name__}: {e}"
+        from .endpoint import redact
+
+        info["error"] = redact(f"{type(e).__name__}: {e}", m)
     return info
+
+
+def _served_name(model_cfg: dict[str, Any]) -> str | None:
+    from .endpoint import resolve
+
+    return resolve(model_cfg).get("served_name")
+
+
+def _cache_revision(model_cfg: dict[str, Any]) -> str | None:
+    from .endpoint import cache_revision
+
+    return cache_revision(model_cfg)
 
 
 def manifest_hashes() -> dict[str, str | None]:
@@ -104,7 +123,8 @@ def collect(cfg: dict[str, Any], offline: bool = False) -> dict[str, Any]:
         "packages": packages(),
         "gpus": gpus(),
         "model": {"id": cfg["model"]["id"], "revision": cfg["model"].get("revision"),
-                  "served_name": cfg["model"].get("served_name")},
+                  "endpoint": cfg["model"].get("endpoint"), "served_name": _served_name(cfg["model"]),
+                  "cache_revision": _cache_revision(cfg["model"])},
         "server": None if offline else server_info(cfg["model"]),
         "manifests": manifest_hashes(),
     }

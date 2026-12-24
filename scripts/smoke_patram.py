@@ -27,6 +27,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from patram_ref.config import load_config  # noqa: E402
+from patram_ref.endpoint import resolve  # noqa: E402
 from patram_ref.ingest import render_page  # noqa: E402
 from patram_ref.patram import PARSE_PROMPTS, PatramClient  # noqa: E402
 from patram_ref.provenance import collect  # noqa: E402
@@ -41,9 +42,13 @@ def main() -> int:
     ap.add_argument("--config", default=str(ROOT / "configs" / "base.yaml"))
     ap.add_argument("--out", default=str(ROOT / "results" / "env" / "smoke.json"))
     ap.add_argument("--url", help="server URL, overriding model.server_url (e.g. http://localhost:8001/v1)")
+    ap.add_argument("--endpoint", help="model.endpoint: local (default) or bharatgen-api")
     a = ap.parse_args()
-    cfg = load_config(a.config, {"model": {"server_url": a.url}} if a.url else None)
-    client = PatramClient(cfg["model"])
+    over = {"model": {**({"server_url": a.url} if a.url else {}), **({"endpoint": a.endpoint} if a.endpoint else {})}}
+    cfg = load_config(a.config, over if over["model"] else None)
+    if a.url and resolve(cfg["model"]).get("server_url_env"):
+        sys.exit("--url applies to the local endpoint; this endpoint takes its URL from the environment")
+    client = PatramClient(cfg["model"], cfg["paths"]["cache"])
     dpi = int(cfg["parse"]["dpi"])
     pdf = ROOT / cfg["paths"]["pdfs"] / "custom" / f"{DOC}.pdf"
     if not pdf.exists():
