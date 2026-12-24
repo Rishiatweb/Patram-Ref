@@ -83,12 +83,17 @@ def parse_with_patram(
         else:
             todo.append((pdf, ref))
 
+    def call_and_cache(ref: PageRef, calls: list[tuple[Any, str]]) -> ParsedPage:
+        # Cached in the worker, so a paid result is kept even if the main thread stops.
+        r = _run_calls(client, calls)
+        page = ParsedPage(ref, "patram", fmt, mode, r.pop("raw"), prompt=prompt_id,
+                          model_revision=client.revision, **r)
+        cache.put(page)
+        return page
+
     def finish(ref: PageRef, fut: Future) -> None:
         try:
-            r = fut.result()
-            page = ParsedPage(ref, "patram", fmt, mode, r.pop("raw"), prompt=prompt_id,
-                              model_revision=client.revision, **r)
-            cache.put(page)
+            page = fut.result()
         except Exception as e:  # noqa: BLE001 - recorded per page, never cached
             page = ParsedPage(ref, "patram", fmt, mode, "", ok=False, error=repr(e), prompt=prompt_id)
         done[ref.key] = page
@@ -100,9 +105,14 @@ def parse_with_patram(
         with ThreadPoolExecutor(max_workers=workers) as pool:
             pending: dict[Future, PageRef] = {}
             for pdf, ref in todo:
-                calls = _calls_for(client, render_page(str(pdf), ref.page_index, dpi), fmt, mode)
-                pending[pool.submit(_run_calls, client, calls)] = ref
-                while len(pending) >= 2 * workers:  # bound the rendered images held in memory
+                try:
+                    fut = pool.submit(call_and_cache, ref,
+                                      _calls_for(client, render_page(str(pdf), ref.page_index, dpi), fmt, mode))
+                except Exception as e:  # noqa: BLE001 - a page that cannot be rendered fails alone
+                    fut = Future()
+                    fut.set_exception(e)
+                pending[fut] = ref
+                while len(pending) >= workers + 2:  # bound the rendered images held in memory
                     for fut in wait(pending, return_when=FIRST_COMPLETED).done:
                         finish(pending.pop(fut), fut)
                         bar.update()

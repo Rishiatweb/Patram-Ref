@@ -21,6 +21,8 @@ model:
       served_name: patram1.5-7B
       cache_tag: bharatgen-api         # its weights cannot be checked against revision: cached apart
       budget_tokens: null              # cap on logged tokens (data/cache/api_usage/); e.g. --set model.endpoints.bharatgen-api.budget_tokens=15000000
+      credits_per_1m: {input: 30, output: 90}  # matches the dashboard to 4 decimals over 1,243 calls (24 Dec)
+      budget_credits: 9500             # stop here; each key has 10,000 credits. The log counts this machine's calls only
 
 parse:
   reader: patram            # patram | pymupdf | docling

@@ -28,7 +28,7 @@ def page_refs(pdf_path: str | Path, doc_id: str | None = None) -> list[PageRef]:
         return [PageRef(doc_id, i, page.get_label() or None) for i, page in enumerate(doc)]
 
 
-@lru_cache(maxsize=64)
+@lru_cache(maxsize=4)  # some MP-DocVQA scans take 110 MB each
 def render_page(pdf_path: str, page_index: int, dpi: int = 144) -> Image.Image:
     with fitz.open(pdf_path) as doc:
         pix = doc[page_index].get_pixmap(dpi=dpi)

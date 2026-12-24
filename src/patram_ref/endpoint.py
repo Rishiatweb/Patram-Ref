@@ -105,9 +105,10 @@ def redact(text: str, resolved: dict[str, Any]) -> str:
 
 
 class TokenBudget:
-    """Optional spending cap for a hosted endpoint (``budget_tokens``). Every call's token
+    """Optional spending caps for a hosted endpoint: ``budget_tokens``, and ``budget_credits``
+    at the rates in ``credits_per_1m`` (input and output cost differently). Every call's token
     usage is appended to ``<cache>/api_usage/<endpoint>.jsonl``; once the logged total
-    reaches the budget, further calls are refused before they are sent. Counts across runs."""
+    reaches a budget, further calls are refused before they are sent. Counts across runs."""
 
     _lock = threading.Lock()
 
@@ -115,22 +116,34 @@ class TokenBudget:
         self.budget = resolved.get("budget_tokens")
         self.path = (Path(cache_root) / "api_usage" / f"{resolved.get('endpoint')}.jsonl"
                      if cache_root and resolved.get("api_key_env") else None)
-        self.spent = 0
+        self.budget_credits = resolved.get("budget_credits")
+        self.rates = resolved.get("credits_per_1m") or {}
+        if self.budget_credits is not None and not self.rates:
+            raise ValueError("budget_credits needs credits_per_1m")
+        self.spent, self.credits = 0, 0.0
         if self.path and self.path.exists():
-            self.spent = sum(json.loads(line).get("total_tokens", 0)
-                             for line in self.path.read_text(encoding="utf-8").splitlines() if line.strip())
+            for line in self.path.read_text(encoding="utf-8").splitlines():
+                if line.strip():
+                    self._count(json.loads(line))
+
+    def _count(self, usage: dict[str, Any]) -> None:
+        self.spent += int(usage.get("total_tokens") or 0)
+        self.credits += ((usage.get("prompt_tokens") or 0) * self.rates.get("input", 0)
+                         + (usage.get("completion_tokens") or 0) * self.rates.get("output", 0)) / 1e6
 
     def check(self) -> None:
         if self.budget is not None and self.spent >= int(self.budget):
             raise BudgetExceededError(f"token budget used up: {self.spent} of {self.budget} "
                                       f"(log {self.path}); raise model.endpoints.<name>.budget_tokens to go on")
+        if self.budget_credits is not None and self.credits >= float(self.budget_credits):
+            raise BudgetExceededError(f"credit budget used up: {self.credits:.1f} of {self.budget_credits} (log {self.path})")
 
     def add(self, usage: dict[str, Any]) -> None:
         if not self.path:
             return
         total = int(usage.get("total_tokens") or 0)
         with self._lock:
-            self.spent += total
+            self._count(usage)
             self.path.parent.mkdir(parents=True, exist_ok=True)
             with self.path.open("a", encoding="utf-8") as f:
                 f.write(json.dumps({"prompt_tokens": usage.get("prompt_tokens"),

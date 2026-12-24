@@ -179,3 +179,15 @@ def test_env_file_with_a_bom(monkeypatch, tmp_path):
     f = tmp_path / ".env"
     f.write_bytes("FIRST=1\n".encode("utf-8-sig"))
     assert ep.env_value("FIRST", f) == "1"
+
+
+def test_credit_budget_counts_input_and_output_rates_across_runs(tmp_path):
+    cfg = {"endpoint": "e", "api_key_env": "K", "budget_credits": 2, "credits_per_1m": {"input": 30, "output": 90}}
+    b = ep.TokenBudget(cfg, tmp_path)
+    b.add({"prompt_tokens": 30_000, "completion_tokens": 10_000, "total_tokens": 40_000})
+    assert round(b.credits, 6) == 1.8
+    b.check()
+    b = ep.TokenBudget(cfg, tmp_path)  # a new run
+    b.add({"prompt_tokens": 10_000, "completion_tokens": 0, "total_tokens": 10_000})
+    with pytest.raises(ep.BudgetExceededError, match="credit budget"):
+        b.check()
