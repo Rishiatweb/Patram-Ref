@@ -10,10 +10,16 @@ from __future__ import annotations
 
 import datetime as _dt
 import json
+import os
 import random
 from collections import Counter
 from pathlib import Path
 from typing import Any, Iterable
+
+# Read when huggingface_hub is first imported (always lazily, below). For a file whose listed size is
+# wrong (one MMLongBench-Doc PDF), the Xet downloader stops with a RuntimeError or cuts the file short.
+# The HTTP one reports a failed consistency check, which hf_download handles.
+os.environ["HF_HUB_DISABLE_XET"] = "1"
 
 MANIFESTS = Path("data/manifests")
 
