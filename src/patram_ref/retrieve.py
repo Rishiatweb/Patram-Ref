@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import re
+from functools import lru_cache
 from pathlib import Path
 from typing import Any, Callable
 
@@ -39,13 +40,19 @@ class BM25Index:
         return np.asarray(self.bm25.get_scores(tokenize(query)), dtype=np.float32)
 
 
+@lru_cache(maxsize=1)
+def _embedder(model_name: str):
+    """The embedding model, loaded once per process and shared by every variant of a run."""
+    from FlagEmbedding import BGEM3FlagModel
+
+    return BGEM3FlagModel(model_name, use_fp16=True)
+
+
 class DenseIndex:
     """bge-m3 dense vectors; embeddings cached on disk by content hash."""
 
     def __init__(self, texts: list[str], model_name: str, cache_dir: str | Path | None = None):
-        from FlagEmbedding import BGEM3FlagModel
-
-        self.model = BGEM3FlagModel(model_name, use_fp16=True)
+        self.model = _embedder(model_name)
         key = hashlib.sha256((model_name + "\x1f".join(texts)).encode()).hexdigest()[:16]
         path = Path(cache_dir) / "embeddings" / f"{key}.npy" if cache_dir else None
         if path and path.exists():
