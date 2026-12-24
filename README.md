@@ -110,12 +110,12 @@ When a session ends, the server and anything outside `/kaggle/working` are gone.
 
 #### Docling on Kaggle (CPU notebooks)
 
-Docling runs on CPU, at about 200 pages an hour on a laptop. The `e1` job (406 pages) runs locally; the `markdown` job's 3,908 pages go to Kaggle CPU notebooks, which run alongside the GPU notebook without using its GPU hours. `--set` splits the job across notebooks:
+Docling runs on CPU, at about 200 pages an hour on a laptop. Both jobs, 4,314 pages, run on Kaggle CPU notebooks, which run alongside the GPU notebook without using its GPU hours. A 16 GB laptop running other work swaps on the large scanned MP-DocVQA files, so E1 runs there too. `--set` splits the jobs across notebooks:
 
-| Notebook | `--set` | Pages |
-| --- | --- | --- |
-| A | `custom/test` and `mmlongbench/dev` | 421 + 692 |
-| B | `mmlongbench/test` | 2,795 (two runs) |
+| Notebook | `--job` | `--set` | Pages |
+| --- | --- | --- | --- |
+| A | `e1`, then `markdown` | E1's three sets, then `custom/test` and `mmlongbench/dev` | 406, then 421 + 692 |
+| B | `markdown` | `mmlongbench/test` | 2,795 (two runs) |
 
 Notebook settings: Accelerator **None**, Internet **on**. No Hugging Face token is needed. Run it with **Save Version > Save & Run All**: the run continues in the background, and `/kaggle/working` is kept as the notebook's output. `--max-hours 10` starts no new document after 10 hours and writes the report, leaving time for the archive before Kaggle's 12-hour limit (`timeout` is a backstop):
 
@@ -130,7 +130,14 @@ Notebook settings: Accelerator **None**, Internet **on**. No Hugging Face token 
 !python scripts/cache_archive.py pack
 ```
 
-For notebook A, use `--set custom/test --set mmlongbench/dev`. Each run writes `results/parse/markdown/docling/report-<set>.json`, with `docs_left` above 0 if the budget ran out: run the notebook again from that output.
+For notebook A, download all three benchmarks (drop the `--only` flags) and replace the parse line with the one below. E1 comes first because the E1 results are needed first; both jobs share one 10-hour budget:
+
+```bash
+!timeout 11.5h python scripts/bulk_parse.py --reader docling --job e1 --job markdown \
+    --set mp_docvqa/dev --set custom/dev --set mp_docvqa/test --set custom/test --set mmlongbench/dev --max-hours 10
+```
+
+Each run writes one report per job, named by that job's sets (`results/parse/<job>/docling/report-<sets>.json`), with `docs_left` above 0 if the budget ran out: run the notebook again from that output.
 
 To bring the results back, download each notebook's `dist/` archive and report, run `python scripts/cache_archive.py unpack <archive>` for each archive, and commit the reports. Then `python scripts/bulk_parse.py --reader docling --dry-run` should show nothing left to do.
 
