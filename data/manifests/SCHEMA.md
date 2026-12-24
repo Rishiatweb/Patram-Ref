@@ -36,11 +36,11 @@ The Patram 1.5 model repository ships example images that include pages of *Budg
 | `doc_id` | Stable ID, also the PDF file stem |
 | `title`, `publisher` | Document title and issuing body |
 | `source_url` | Official URL the PDF is downloaded from |
-| `licence` | Terms. These are public Government of India documents; we do not redistribute them |
+| `licence` | Terms. These are public Government of India documents, committed unmodified in `data/pdfs/custom/` with their publisher and source URL, because official URLs move and files get replaced |
 | `split` | `dev` or `test` |
 | `local_path` | Path under `data/pdfs/` |
 | `pages` | Page count |
-| `sha256` | Hash of the file the questions were written against. Fetching fails if the file at `source_url` has changed |
+| `sha256` | Hash of the file the questions were written against. The committed copy matches it; fetching from `source_url` fails if the file there has changed |
 
 ### custom_questions.jsonl
 
