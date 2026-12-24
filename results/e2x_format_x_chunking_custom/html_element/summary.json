@@ -1,0 +1,540 @@
+{
+  "overall": {
+    "n": 11,
+    "anls": {
+      "mean": 0.8181818181818182,
+      "lo": 0.5454545454545454,
+      "hi": 1.0,
+      "n": 11
+    },
+    "em": {
+      "mean": 0.8181818181818182,
+      "lo": 0.5454545454545454,
+      "hi": 1.0,
+      "n": 11
+    },
+    "recall@1": {
+      "mean": 0.6666666666666666,
+      "lo": 0.3333333333333333,
+      "hi": 1.0,
+      "n": 9
+    },
+    "recall@3": {
+      "mean": 0.8888888888888888,
+      "lo": 0.6666666666666666,
+      "hi": 1.0,
+      "n": 9
+    },
+    "recall@5": {
+      "mean": 0.8888888888888888,
+      "lo": 0.6666666666666666,
+      "hi": 1.0,
+      "n": 9
+    },
+    "recall@10": {
+      "mean": 1.0,
+      "lo": 1.0,
+      "hi": 1.0,
+      "n": 9
+    },
+    "complete@1": {
+      "mean": 0.6666666666666666,
+      "lo": 0.3333333333333333,
+      "hi": 1.0,
+      "n": 9
+    },
+    "complete@3": {
+      "mean": 0.8888888888888888,
+      "lo": 0.6666666666666666,
+      "hi": 1.0,
+      "n": 9
+    },
+    "complete@5": {
+      "mean": 0.8888888888888888,
+      "lo": 0.6666666666666666,
+      "hi": 1.0,
+      "n": 9
+    },
+    "complete@10": {
+      "mean": 1.0,
+      "lo": 1.0,
+      "hi": 1.0,
+      "n": 9
+    },
+    "citation_precision": {
+      "mean": 0.45535714285714285,
+      "lo": 0.26785714285714285,
+      "hi": 0.6428571428571428,
+      "n": 8
+    },
+    "citation_recall": {
+      "mean": 0.875,
+      "lo": 0.625,
+      "hi": 1.0,
+      "n": 8
+    },
+    "context_tokens": {
+      "mean": 15721.90909090909,
+      "lo": 15336.445454545456,
+      "hi": 16098.025,
+      "n": 11
+    },
+    "latency_s": {
+      "mean": 7.502104754545226,
+      "lo": 6.528216524999942,
+      "hi": 8.787099881817992,
+      "n": 11
+    },
+    "abstention": {
+      "correct_abstain": 2,
+      "false_answer": 0,
+      "answered": 8,
+      "retrieval_miss": 0,
+      "false_abstain": 1,
+      "abstain_precision": 0.6666666666666666,
+      "abstain_recall": 1.0,
+      "abstain_f1": 0.8,
+      "false_answer_rate": 0.0,
+      "false_abstain_rate": 0.1111111111111111
+    }
+  },
+  "by_category": {
+    "chart": {
+      "n": 1,
+      "anls": {
+        "mean": 1.0,
+        "lo": 1.0,
+        "hi": 1.0,
+        "n": 1
+      },
+      "em": {
+        "mean": 1.0,
+        "lo": 1.0,
+        "hi": 1.0,
+        "n": 1
+      },
+      "recall@1": {
+        "mean": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "n": 1
+      },
+      "recall@3": {
+        "mean": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "n": 1
+      },
+      "recall@5": {
+        "mean": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "n": 1
+      },
+      "recall@10": {
+        "mean": 1.0,
+        "lo": 1.0,
+        "hi": 1.0,
+        "n": 1
+      },
+      "complete@1": {
+        "mean": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "n": 1
+      },
+      "complete@3": {
+        "mean": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "n": 1
+      },
+      "complete@5": {
+        "mean": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "n": 1
+      },
+      "complete@10": {
+        "mean": 1.0,
+        "lo": 1.0,
+        "hi": 1.0,
+        "n": 1
+      },
+      "citation_precision": {
+        "mean": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "n": 1
+      },
+      "citation_recall": {
+        "mean": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "n": 1
+      },
+      "context_tokens": {
+        "mean": 16174.0,
+        "lo": 16174.0,
+        "hi": 16174.0,
+        "n": 1
+      },
+      "latency_s": {
+        "mean": 6.9514366000003065,
+        "lo": 6.9514366000003065,
+        "hi": 6.9514366000003065,
+        "n": 1
+      },
+      "abstention": {
+        "correct_abstain": 0,
+        "false_answer": 0,
+        "answered": 1,
+        "retrieval_miss": 0,
+        "false_abstain": 0,
+        "abstain_precision": null,
+        "abstain_recall": null,
+        "abstain_f1": null,
+        "false_answer_rate": null,
+        "false_abstain_rate": 0.0
+      }
+    },
+    "table": {
+      "n": 2,
+      "anls": {
+        "mean": 1.0,
+        "lo": 1.0,
+        "hi": 1.0,
+        "n": 2
+      },
+      "em": {
+        "mean": 1.0,
+        "lo": 1.0,
+        "hi": 1.0,
+        "n": 2
+      },
+      "recall@1": {
+        "mean": 0.5,
+        "lo": 0.0,
+        "hi": 1.0,
+        "n": 2
+      },
+      "recall@3": {
+        "mean": 1.0,
+        "lo": 1.0,
+        "hi": 1.0,
+        "n": 2
+      },
+      "recall@5": {
+        "mean": 1.0,
+        "lo": 1.0,
+        "hi": 1.0,
+        "n": 2
+      },
+      "recall@10": {
+        "mean": 1.0,
+        "lo": 1.0,
+        "hi": 1.0,
+        "n": 2
+      },
+      "complete@1": {
+        "mean": 0.5,
+        "lo": 0.0,
+        "hi": 1.0,
+        "n": 2
+      },
+      "complete@3": {
+        "mean": 1.0,
+        "lo": 1.0,
+        "hi": 1.0,
+        "n": 2
+      },
+      "complete@5": {
+        "mean": 1.0,
+        "lo": 1.0,
+        "hi": 1.0,
+        "n": 2
+      },
+      "complete@10": {
+        "mean": 1.0,
+        "lo": 1.0,
+        "hi": 1.0,
+        "n": 2
+      },
+      "citation_precision": {
+        "mean": 0.75,
+        "lo": 0.5,
+        "hi": 1.0,
+        "n": 2
+      },
+      "citation_recall": {
+        "mean": 1.0,
+        "lo": 1.0,
+        "hi": 1.0,
+        "n": 2
+      },
+      "context_tokens": {
+        "mean": 16131.5,
+        "lo": 16118.0,
+        "hi": 16145.0,
+        "n": 2
+      },
+      "latency_s": {
+        "mean": 6.180358499999784,
+        "lo": 5.961952499999825,
+        "hi": 6.398764499999743,
+        "n": 2
+      },
+      "abstention": {
+        "correct_abstain": 0,
+        "false_answer": 0,
+        "answered": 2,
+        "retrieval_miss": 0,
+        "false_abstain": 0,
+        "abstain_precision": null,
+        "abstain_recall": null,
+        "abstain_f1": null,
+        "false_answer_rate": null,
+        "false_abstain_rate": 0.0
+      }
+    },
+    "text": {
+      "n": 6,
+      "anls": {
+        "mean": 0.6666666666666666,
+        "lo": 0.3333333333333333,
+        "hi": 1.0,
+        "n": 6
+      },
+      "em": {
+        "mean": 0.6666666666666666,
+        "lo": 0.3333333333333333,
+        "hi": 1.0,
+        "n": 6
+      },
+      "recall@1": {
+        "mean": 0.8333333333333334,
+        "lo": 0.5,
+        "hi": 1.0,
+        "n": 6
+      },
+      "recall@3": {
+        "mean": 1.0,
+        "lo": 1.0,
+        "hi": 1.0,
+        "n": 6
+      },
+      "recall@5": {
+        "mean": 1.0,
+        "lo": 1.0,
+        "hi": 1.0,
+        "n": 6
+      },
+      "recall@10": {
+        "mean": 1.0,
+        "lo": 1.0,
+        "hi": 1.0,
+        "n": 6
+      },
+      "complete@1": {
+        "mean": 0.8333333333333334,
+        "lo": 0.5,
+        "hi": 1.0,
+        "n": 6
+      },
+      "complete@3": {
+        "mean": 1.0,
+        "lo": 1.0,
+        "hi": 1.0,
+        "n": 6
+      },
+      "complete@5": {
+        "mean": 1.0,
+        "lo": 1.0,
+        "hi": 1.0,
+        "n": 6
+      },
+      "complete@10": {
+        "mean": 1.0,
+        "lo": 1.0,
+        "hi": 1.0,
+        "n": 6
+      },
+      "citation_precision": {
+        "mean": 0.42857142857142855,
+        "lo": 0.2857142857142857,
+        "hi": 0.5,
+        "n": 5
+      },
+      "citation_recall": {
+        "mean": 1.0,
+        "lo": 1.0,
+        "hi": 1.0,
+        "n": 5
+      },
+      "context_tokens": {
+        "mean": 15381.5,
+        "lo": 14910.833333333334,
+        "hi": 15873.545833333334,
+        "n": 6
+      },
+      "latency_s": {
+        "mean": 7.300895599999724,
+        "lo": 6.604505433332936,
+        "hi": 8.010015649999787,
+        "n": 6
+      },
+      "abstention": {
+        "correct_abstain": 0,
+        "false_answer": 0,
+        "answered": 5,
+        "retrieval_miss": 0,
+        "false_abstain": 1,
+        "abstain_precision": 0.0,
+        "abstain_recall": null,
+        "abstain_f1": null,
+        "false_answer_rate": null,
+        "false_abstain_rate": 0.16666666666666666
+      }
+    },
+    "unanswerable": {
+      "n": 2,
+      "anls": {
+        "mean": 1.0,
+        "lo": 1.0,
+        "hi": 1.0,
+        "n": 2
+      },
+      "em": {
+        "mean": 1.0,
+        "lo": 1.0,
+        "hi": 1.0,
+        "n": 2
+      },
+      "context_tokens": {
+        "mean": 16107.5,
+        "lo": 16048.0,
+        "hi": 16167.0,
+        "n": 2
+      },
+      "latency_s": {
+        "mean": 9.702812549999635,
+        "lo": 6.0773105999996915,
+        "hi": 13.328314499999578,
+        "n": 2
+      },
+      "abstention": {
+        "correct_abstain": 2,
+        "false_answer": 0,
+        "answered": 0,
+        "retrieval_miss": 0,
+        "false_abstain": 0,
+        "abstain_precision": 1.0,
+        "abstain_recall": 1.0,
+        "abstain_f1": 1.0,
+        "false_answer_rate": 0.0,
+        "false_abstain_rate": null
+      }
+    }
+  },
+  "by_lang": {
+    "en": {
+      "n": 11,
+      "anls": {
+        "mean": 0.8181818181818182,
+        "lo": 0.5454545454545454,
+        "hi": 1.0,
+        "n": 11
+      },
+      "em": {
+        "mean": 0.8181818181818182,
+        "lo": 0.5454545454545454,
+        "hi": 1.0,
+        "n": 11
+      },
+      "recall@1": {
+        "mean": 0.6666666666666666,
+        "lo": 0.3333333333333333,
+        "hi": 1.0,
+        "n": 9
+      },
+      "recall@3": {
+        "mean": 0.8888888888888888,
+        "lo": 0.6666666666666666,
+        "hi": 1.0,
+        "n": 9
+      },
+      "recall@5": {
+        "mean": 0.8888888888888888,
+        "lo": 0.6666666666666666,
+        "hi": 1.0,
+        "n": 9
+      },
+      "recall@10": {
+        "mean": 1.0,
+        "lo": 1.0,
+        "hi": 1.0,
+        "n": 9
+      },
+      "complete@1": {
+        "mean": 0.6666666666666666,
+        "lo": 0.3333333333333333,
+        "hi": 1.0,
+        "n": 9
+      },
+      "complete@3": {
+        "mean": 0.8888888888888888,
+        "lo": 0.6666666666666666,
+        "hi": 1.0,
+        "n": 9
+      },
+      "complete@5": {
+        "mean": 0.8888888888888888,
+        "lo": 0.6666666666666666,
+        "hi": 1.0,
+        "n": 9
+      },
+      "complete@10": {
+        "mean": 1.0,
+        "lo": 1.0,
+        "hi": 1.0,
+        "n": 9
+      },
+      "citation_precision": {
+        "mean": 0.45535714285714285,
+        "lo": 0.26785714285714285,
+        "hi": 0.6428571428571428,
+        "n": 8
+      },
+      "citation_recall": {
+        "mean": 0.875,
+        "lo": 0.625,
+        "hi": 1.0,
+        "n": 8
+      },
+      "context_tokens": {
+        "mean": 15721.90909090909,
+        "lo": 15336.445454545456,
+        "hi": 16098.025,
+        "n": 11
+      },
+      "latency_s": {
+        "mean": 7.502104754545226,
+        "lo": 6.528216524999942,
+        "hi": 8.787099881817992,
+        "n": 11
+      },
+      "abstention": {
+        "correct_abstain": 2,
+        "false_answer": 0,
+        "answered": 8,
+        "retrieval_miss": 0,
+        "false_abstain": 1,
+        "abstain_precision": 0.6666666666666666,
+        "abstain_recall": 1.0,
+        "abstain_f1": 0.8,
+        "false_answer_rate": 0.0,
+        "false_abstain_rate": 0.1111111111111111
+      }
+    }
+  }
+}
