@@ -7,6 +7,7 @@ from typing import Any
 
 from .answer import answer_question
 from .cache import AnswerCache
+from .endpoint import cache_revision
 from .chunk import chunk_pages
 from .ingest import render_page
 from .patram import PatramClient
@@ -24,7 +25,7 @@ class System:
         self.doc_paths = doc_paths
         self.offline = offline
         self.client = PatramClient(cfg["model"])  # in offline mode it is used only for cache keys
-        self.answer_cache = AnswerCache(cfg["paths"]["cache"], cfg["model"].get("revision"))
+        self.answer_cache = AnswerCache(cfg["paths"]["cache"], cache_revision(cfg["model"]))
         self.pages = parse_corpus(doc_paths, cfg, None if offline else self.client, from_cache=from_cache or offline)
         self.parse_stats = parse_stats(self.pages)
         self.chunks = chunk_pages(self.pages, cfg["chunk"])

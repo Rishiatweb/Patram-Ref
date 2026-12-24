@@ -47,6 +47,22 @@ python scripts/download_benchmarks.py        # custom set PDFs + fixed MMLongBen
 
 The benchmark subsets, their sources and licences are described in [data/manifests/benchmarks.md](data/manifests/benchmarks.md). The custom set has 53 questions over 17 public Government of India documents (Budget 2026-27, Economic Survey 2025-26, PLFS bulletins). Every custom question and 100 benchmark questions also have a Hindi version, machine-drafted and awaiting review by a Hindi reader; see [data/manifests/SCHEMA.md](data/manifests/SCHEMA.md).
 
+### BharatGen's hosted API (no GPU)
+
+BharatGen gives hackathon teams an OpenAI-compatible API for Patram 1.5. Put its base URL and your key in `.env` (ignored by git; see `.env.example`), then choose the endpoint on any command:
+
+```bash
+# .env
+PATRAM_API_URL=https://<your-endpoint>/v1
+PATRAM_API_KEY=...
+
+python scripts/smoke_patram.py --endpoint bharatgen-api            # same five checks as for a local server
+python scripts/bulk_parse.py --endpoint bharatgen-api --job e1      # parse through the API
+python scripts/run_eval.py --config configs/experiments/e1_format.yaml --set model.endpoint=bharatgen-api
+```
+
+The URL and key are read from the environment or `.env` and never written to a config, cache key, log or `run.json` (which records the URL as `$PATRAM_API_URL`). The API serves `patram1.5-7B`, but we cannot check its weights against the pinned revision, so its outputs are cached separately under `<revision>+bharatgen-api`; the cache archive includes both. On 24 Dec the API passed the smoke test (all three formats, identical output on repeat, 2,824 image tokens per page at 144 DPI, the table answer 4.63) and parsed about 1,850 to 3,600 pages an hour at concurrency 8. It reports a limit of 100 requests per team member; rate-limit errors (429) are retried with backoff.
+
 ### GPU setup: serve Patram 1.5
 
 Patram 1.5 in BF16 needs a Linux GPU with 24 GB or more (L4, A10, RTX 3090/4090, A100), Docker with the NVIDIA container toolkit, and a Hugging Face token with the model's access terms accepted.
@@ -132,7 +148,8 @@ To bring the results back, download each notebook's `dist/` archive and report, 
 | Parsing | Concurrent requests with retries on transient errors; failed pages are never cached and are retried on the next run. Outputs that hit the token limit are flagged as truncated. Greedy outputs can differ slightly between vLLM batch compositions, so experiments read the cache rather than re-parsing. |
 | Docling (E6) | Version pinned in `configs/base.yaml` (`parse.docling`) and `requirements/constraints.txt`; a different installed version refuses to parse. Version and options (OCR on, RapidOCR, TableFormer accurate) are the cache key, and the Docling cache is in the archive. |
 | Judge | Model and revision pinned in `configs/base.yaml` (`judge`); the number rule and rubric are in code (`PROMPT_VERSION`). Verdicts cached by model, prompt and inputs, and included in the cache archive. |
-| Secrets | `HF_TOKEN` from the environment only. `.env` is ignored by git. |
+| Secrets | `HF_TOKEN`, `PATRAM_API_KEY` and the API URL from the environment or `.env` only; `.env` is ignored by git, and `run.json` records the URL by variable name. |
+| Model endpoint | `model.endpoint` (`local` or `bharatgen-api`) is recorded in `run.json`. API outputs are cached under `<revision>+bharatgen-api`, apart from our own server's, because the API's weights cannot be checked against the pinned revision. |
 
 ## Usage
 

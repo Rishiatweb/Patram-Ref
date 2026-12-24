@@ -55,7 +55,8 @@ def sha256(path: Path) -> str:
 
 def pack() -> None:
     rev = revision()
-    roots = [CACHE / "patram" / rev, CACHE / "answers" / rev]
+    # The pinned revision, and the same revision through a tagged endpoint (rev+bharatgen-api).
+    roots = [d for top in ("patram", "answers") for d in sorted((CACHE / top).glob(f"{rev}*")) if d.is_dir()]
     if docling_version():
         roots.append(CACHE / "docling" / f"docling-{docling_version()}")
     if judge_revision():

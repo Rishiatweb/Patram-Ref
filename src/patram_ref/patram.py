@@ -20,6 +20,8 @@ from typing import Any
 import requests
 from PIL import Image
 
+from .endpoint import auth_headers, require_url, resolve
+
 PARSE_PROMPTS = {
     "markdown": "Parse this document to Markdown.",
     "html": "Parse this document page to HTML code.",
@@ -84,7 +86,9 @@ class _Transient(Exception):
 
 class PatramClient:
     def __init__(self, model_cfg: dict[str, Any]):
-        self.base_url = model_cfg["server_url"].rstrip("/")
+        model_cfg = resolve(model_cfg)
+        self._cfg = model_cfg
+        self.base_url = (model_cfg.get("server_url") or "").rstrip("/")
         self.model = model_cfg.get("served_name") or model_cfg["id"]
         self.revision = model_cfg.get("revision")
         self.max_new_tokens = int(model_cfg.get("max_new_tokens", 8192))
@@ -104,12 +108,13 @@ class PatramClient:
             "temperature": self.temperature,
             "max_tokens": max_tokens or self.max_new_tokens,
         }
+        url, headers = f"{require_url(self._cfg)}/chat/completions", auth_headers(self._cfg)
         t0 = time.perf_counter()
         attempt = 0
         while True:
             attempt += 1
             try:
-                r = requests.post(f"{self.base_url}/chat/completions", json=payload, timeout=self.timeout)
+                r = requests.post(url, json=payload, headers=headers, timeout=self.timeout)
                 if r.status_code in RETRY_STATUS and attempt <= self.retries:
                     raise _Transient(f"HTTP {r.status_code}")
                 r.raise_for_status()

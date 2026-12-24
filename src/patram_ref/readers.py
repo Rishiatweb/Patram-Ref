@@ -15,6 +15,7 @@ import fitz
 from tqdm import tqdm
 
 from .cache import ParseCache
+from .endpoint import cache_revision
 from .ingest import page_refs, render_page, tile_2x2
 from .patram import PatramClient
 from .records import PageRef, ParsedPage
@@ -68,7 +69,7 @@ def parse_with_patram(
     """
     pcfg, fmt, mode = cfg["parse"], cfg["parse"]["format"], cfg["parse"]["mode"]
     dpi, workers = int(pcfg.get("dpi", 144)), max(1, int(pcfg.get("concurrency", 1)))
-    cache = ParseCache(cfg["paths"]["cache"], "patram", cfg["model"].get("revision"))
+    cache = ParseCache(cfg["paths"]["cache"], "patram", cache_revision(cfg["model"]))
     prompt_id = f"{fmt}|{mode}|" + (client.parse_prompt(fmt, mode) if client else _prompt_id(fmt, mode))
     refs = [(doc_id, pdf, ref) for doc_id, pdf in sorted(doc_paths.items()) for ref in page_refs(pdf, doc_id)]
     done: dict[tuple[str, int], ParsedPage] = {}

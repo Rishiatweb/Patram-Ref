@@ -41,8 +41,10 @@ def main() -> int:
     ap.add_argument("--config", default=str(ROOT / "configs" / "base.yaml"))
     ap.add_argument("--out", default=str(ROOT / "results" / "env" / "smoke.json"))
     ap.add_argument("--url", help="server URL, overriding model.server_url (e.g. http://localhost:8001/v1)")
+    ap.add_argument("--endpoint", help="model.endpoint: local (default) or bharatgen-api")
     a = ap.parse_args()
-    cfg = load_config(a.config, {"model": {"server_url": a.url}} if a.url else None)
+    over = {"model": {**({"server_url": a.url} if a.url else {}), **({"endpoint": a.endpoint} if a.endpoint else {})}}
+    cfg = load_config(a.config, over if over["model"] else None)
     client = PatramClient(cfg["model"])
     dpi = int(cfg["parse"]["dpi"])
     pdf = ROOT / cfg["paths"]["pdfs"] / "custom" / f"{DOC}.pdf"
