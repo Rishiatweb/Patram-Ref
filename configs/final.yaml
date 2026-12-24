@@ -3,6 +3,6 @@
 extends: base.yaml
 name: final
 require_clean_git: true   # the test-set run must come from a commit, recorded in run.json
-parse: {format: markdown, mode: whole_page}   # TODO: E1 / E3 winners
+parse: {format: markdown, mode: whole_page}   # format: E1 winner (#12). mode: TODO E3 winner
 chunk: {strategy: element}                    # TODO: E2 winner
 data: {split: test}

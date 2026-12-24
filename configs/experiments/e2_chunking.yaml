@@ -1,7 +1,7 @@
 # E2: fixed vs page vs element-aware chunks. Format = E1 winner (set before running).
 extends: ../base.yaml
 name: e2_chunking
-parse: {format: markdown}   # TODO: E1 winner
+parse: {format: markdown}   # E1 winner (#12): answers tie, cheapest format to parse
 variants:
   fixed: {chunk: {strategy: fixed}}
   page: {chunk: {strategy: page}}
