@@ -1,5 +1,5 @@
 {
-  "hash": "5c675c703c10",
+  "hash": "444f53cf5cac",
   "config": {
     "name": "e1_format_custom",
     "model": {
@@ -20,7 +20,12 @@
           "api_key_env": "PATRAM_API_KEY",
           "served_name": "patram1.5-7B",
           "cache_tag": "bharatgen-api",
-          "budget_tokens": null
+          "budget_tokens": null,
+          "credits_per_1m": {
+            "input": 30,
+            "output": 90
+          },
+          "budget_credits": 9500
         }
       }
     },

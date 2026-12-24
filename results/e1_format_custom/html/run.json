@@ -1,5 +1,5 @@
 {
-  "created": "2026-12-24T12:11:58+00:00",
+  "created": "2026-12-24T18:08:56+00:00",
   "argv": [
     "scripts/run_eval.py",
     "--config",
@@ -13,9 +13,30 @@
     "data.benchmark=custom"
   ],
   "git": {
-    "commit": "7c328542fc850eaa4d39d5372a6f19ab25e18d52",
-    "dirty": false,
-    "changed_files": []
+    "commit": "70ca29076d9939e22eaf51b23e35037adfa30b79",
+    "dirty": true,
+    "changed_files": [
+      "M results/e1_format/html/config.json",
+      " M results/e1_format/html/predictions.jsonl",
+      " M results/e1_format/html/run.json",
+      " M results/e1_format/html/scores.jsonl",
+      " M results/e1_format/html/summary.json",
+      " M results/e1_format/json/config.json",
+      " M results/e1_format/json/predictions.jsonl",
+      " M results/e1_format/json/run.json",
+      " M results/e1_format/json/scores.jsonl",
+      " M results/e1_format/json/summary.json",
+      " M results/e1_format/markdown/config.json",
+      " M results/e1_format/markdown/predictions.jsonl",
+      " M results/e1_format/markdown/run.json",
+      " M results/e1_format/markdown/scores.jsonl",
+      " M results/e1_format/markdown/summary.json",
+      " M results/e1_format_custom/markdown/config.json",
+      " M results/e1_format_custom/markdown/predictions.jsonl",
+      " M results/e1_format_custom/markdown/run.json",
+      " M results/e1_format_custom/markdown/scores.jsonl",
+      " M results/e1_format_custom/markdown/summary.json"
+    ]
   },
   "python": "3.12.5",
   "platform": "Windows-11-10.0.26300-SP0",
