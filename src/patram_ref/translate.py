@@ -75,6 +75,7 @@ class Translator:
                     f"{len(todo)} quer{'y' if len(todo) == 1 else 'ies'} not in {self.path}; "
                     f"run scripts/translate_queries.py, e.g. for {todo[0]!r}")
             with self._lock:
+                self._load()  # loading is a one-off start-up cost, not part of a query's latency
                 t0 = time.perf_counter()
                 english = self._generate(todo, src_lang)
                 per = (time.perf_counter() - t0) / len(todo)
@@ -91,6 +92,12 @@ class Translator:
             hit = self.get(t, src_lang)
             out[i] = {"text": hit["en"], "latency_s": hit["latency_s"], "cached": t not in made}
         return out  # type: ignore[return-value]
+
+    def warm_up(self, src_lang: str) -> None:
+        """Load the model and run one untimed, uncached translation, so the first timed
+        query does not pay for CUDA start-up."""
+        self._load()
+        self._generate(["नमस्ते"], src_lang)
 
     # ------------------------------------------------------------ the model
 

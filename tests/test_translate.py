@@ -22,6 +22,7 @@ def fake(monkeypatch):
         return [f"EN({t})" for t in texts]
 
     monkeypatch.setattr(T.Translator, "_generate", generate)
+    monkeypatch.setattr(T.Translator, "_load", lambda self: None)
     T._TRANSLATORS.clear()
     return seen
 
@@ -72,3 +73,11 @@ def test_script_covers_every_hindi_question():
     qs = mod.hindi_questions()
     assert len(qs) == 153 and len({q["qid"] for q in qs}) == 153
     assert all(q["hi"] and q["en"] and q["hi"] != q["en"] for q in qs)
+
+
+def test_load_time_is_not_counted_in_query_latency(tmp_path, fake, monkeypatch):
+    import time
+
+    monkeypatch.setattr(T.Translator, "_load", lambda self: time.sleep(0.3))
+    tr = T.Translator(CFG["translate"], tmp_path)
+    assert tr.translate_batch(["क"], "hi")[0]["latency_s"] < 0.2

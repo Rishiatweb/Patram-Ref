@@ -54,7 +54,8 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--config", default=str(ROOT / "configs" / "base.yaml"))
     ap.add_argument("--check", action="store_true", help="offline: never load the model")
-    ap.add_argument("--batch", type=int, default=16)
+    ap.add_argument("--batch", type=int, default=1, help="questions per model call. Keep 1 for the committed "
+                    "run: E5 counts each entry's latency as one query's cost, and a user sends one at a time")
     a = ap.parse_args()
 
     cfg = load_config(a.config)
@@ -66,6 +67,8 @@ def main() -> int:
         print(f"ERROR: {len(missing)} not translated; run without --check (needs HF_TOKEN and the model)")
         return 1
     try:
+        if missing:
+            tr.warm_up("hi")
         for i in range(0, len(missing), a.batch):
             tr.translate_batch([q["hi"] for q in missing[i:i + a.batch]], "hi")
             print(f"  {min(i + a.batch, len(missing))}/{len(missing)}")
