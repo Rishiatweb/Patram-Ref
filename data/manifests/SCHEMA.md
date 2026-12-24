@@ -1,6 +1,6 @@
 # Data manifests
 
-PDFs and benchmark files are not committed (`data/pdfs/`, `data/benchmarks/` are ignored). The manifests here are committed, so anyone can rebuild exactly the same collection with `python scripts/download_benchmarks.py`, and `python scripts/check_custom_set.py` re-checks the custom set.
+Benchmark PDFs and files are not committed (`data/pdfs/`, `data/benchmarks/` are ignored); the only PDFs in the repository are the custom set's, in `data/pdfs/custom/`. The manifests here are committed, so anyone can rebuild exactly the same collection with `python scripts/download_benchmarks.py`, and `python scripts/check_custom_set.py` re-checks the custom set.
 
 ## Custom set
 
@@ -36,11 +36,19 @@ The Patram 1.5 model repository ships example images that include pages of *Budg
 | `doc_id` | Stable ID, also the PDF file stem |
 | `title`, `publisher` | Document title and issuing body |
 | `source_url` | Official URL the PDF is downloaded from |
-| `licence` | Terms. These are public Government of India documents, committed unmodified in `data/pdfs/custom/` with their publisher and source URL, because official URLs move and files get replaced |
+| `licence` | Terms. These are public Government of India documents, committed unmodified in `data/pdfs/custom/` with their publisher and source URL, because official URLs move and files get replaced. Reuse terms of each site are below |
 | `split` | `dev` or `test` |
 | `local_path` | Path under `data/pdfs/` |
 | `pages` | Page count |
 | `sha256` | Hash of the file the questions were written against. The committed copy matches it; fetching from `source_url` fails if the file there has changed |
+
+Reuse terms of the custom set's sources (read from search snapshots on 24 Dec 2026, because the sites block automated access; confirm on the page itself):
+
+| Site | Files | Terms | Policy |
+| --- | --- | --- | --- |
+| indiabudget.gov.in | 12 | No reproduction, in part or in full, without permission from the Ministry of Finance | [website policies](https://www.indiabudget.gov.in/website-policies.php) |
+| mospi.gov.in | 3 | Free reproduction after permission, requested by email | [copyright policy](https://mospi.gov.in/node/118) |
+| pib.gov.in | 2 | Free reproduction without prior approval, if accurate and with the source acknowledged | [copyright policy](https://pib.gov.in/Content/102_2_Copyright-Policy.aspx) |
 
 ### custom_questions.jsonl
 
