@@ -1,9 +1,13 @@
-# E2x: does the best format change with chunking? Top two E1 formats x fixed/element.
+# E2x: does the best format change with chunking? Formats x fixed/element.
+# All three formats, because E1 gave no clear second: JSON scored higher on MP-DocVQA, HTML on custom.
+# Custom dev set: add --set name=e2x_format_x_chunking_custom --set data.benchmark=custom
 extends: ../base.yaml
 name: e2x_format_x_chunking
-data: {split: dev}
+data: {benchmark: mp_docvqa, split: dev}
 variants:
   markdown_fixed: {parse: {format: markdown}, chunk: {strategy: fixed}}
   markdown_element: {parse: {format: markdown}, chunk: {strategy: element}}
-  html_fixed: {parse: {format: html}, chunk: {strategy: fixed}}      # TODO: second-best E1 format
+  html_fixed: {parse: {format: html}, chunk: {strategy: fixed}}
   html_element: {parse: {format: html}, chunk: {strategy: element}}
+  json_fixed: {parse: {format: json}, chunk: {strategy: fixed}}
+  json_element: {parse: {format: json}, chunk: {strategy: element}}

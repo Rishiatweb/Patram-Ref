@@ -1,6 +1,8 @@
-# E2: fixed vs page vs element-aware chunks. Format = E1 winner (set before running).
+# E2: fixed vs page vs element-aware chunks, on the E1 winner's format, same evidence budget.
+# Custom dev set: add --set name=e2_chunking_custom --set data.benchmark=custom
 extends: ../base.yaml
 name: e2_chunking
+data: {benchmark: mp_docvqa, split: dev}
 parse: {format: markdown}   # E1 winner (#12): answers tie, cheapest format to parse
 variants:
   fixed: {chunk: {strategy: fixed}}
