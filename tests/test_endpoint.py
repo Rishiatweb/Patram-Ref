@@ -97,3 +97,85 @@ def test_client_sends_the_key_and_provenance_never_records_it(monkeypatch, api_e
     assert rec["model"]["endpoint"] == "bharatgen-api" and rec["model"]["cache_revision"].endswith("+bharatgen-api")
     blob = json.dumps(rec)
     assert SECRET not in blob and "api.example.test" not in blob
+
+
+def test_failed_call_and_provenance_hide_the_private_host(monkeypatch, api_env):
+    import requests
+
+    def boom(url, **kw):
+        raise requests.ConnectionError(f"HTTPSConnectionPool(host='api.example.test', port=443): Max retries "
+                                       f"exceeded with url: {url}")
+
+    monkeypatch.setattr(requests, "post", boom)
+    monkeypatch.setattr(requests, "get", boom)
+    m = {**api_env["model"], "retries": 0}
+    with pytest.raises(ep.EndpointError) as err:
+        PatramClient(m).chat([], "hi")
+    assert "api.example.test" not in str(err.value) and "$PATRAM_API_URL" in str(err.value)
+    assert "ConnectionError" in str(err.value)
+    info = provenance.server_info(m)
+    assert "api.example.test" not in info["error"] and "$PATRAM_API_URL" in info["error"]
+
+
+def test_failed_page_in_bulk_parse_keeps_the_host_out(monkeypatch, api_env, tmp_path):
+    import requests
+    from PIL import Image
+
+    from patram_ref.readers import parse_with_patram
+
+    monkeypatch.setattr(requests, "post", lambda url, **kw: (_ for _ in ()).throw(
+        requests.ConnectionError("host='api.example.test' unreachable")))
+    import fitz
+
+    pdf = tmp_path / "d.pdf"
+    doc = fitz.open()
+    doc.new_page(width=200, height=200)
+    doc.save(pdf)
+    cfg = {**api_env, "model": {**api_env["model"], "retries": 0}, "paths": {**api_env["paths"], "cache": str(tmp_path)}}
+    cfg["parse"] = {**cfg["parse"], "dpi": 36, "concurrency": 1}
+    pages = parse_with_patram({"d": pdf}, cfg, PatramClient(cfg["model"]))
+    assert pages and not pages[0].ok and "api.example.test" not in pages[0].error
+    assert Image  # PIL import used by the reader
+
+
+def test_cited_page_text_finds_pages_parsed_through_the_api(api_env, tmp_path):
+    from patram_ref.cache import ParseCache
+    from patram_ref.eval.judge import cited_page_text
+    from patram_ref.readers import _prompt_id
+    from patram_ref.records import PageRef, ParsedPage
+
+    cfg = {**api_env, "paths": {**api_env["paths"], "cache": str(tmp_path)}}
+    ref = PageRef("d", 0)
+    pid = "markdown|whole_page|" + _prompt_id("markdown", "whole_page")
+    ParseCache(tmp_path, "patram", ep.cache_revision(cfg["model"])).put(
+        ParsedPage(ref, "patram", "markdown", "whole_page", "parsed text", ok=True, prompt=pid))
+    assert cited_page_text(ref, {}, cfg) == ("parsed text", "patram-markdown")
+
+
+def test_budget_refuses_calls_once_the_logged_tokens_reach_it(monkeypatch, api_env, tmp_path):
+    import requests
+
+    calls = []
+
+    def post(url, json=None, headers=None, timeout=None):
+        calls.append(1)
+        return _Resp({"choices": [{"message": {"content": "ok"}, "finish_reason": "stop"}],
+                      "usage": {"prompt_tokens": 60, "completion_tokens": 40, "total_tokens": 100}})
+
+    monkeypatch.setattr(requests, "post", post)
+    api_env["model"]["endpoints"]["bharatgen-api"]["budget_tokens"] = 150
+    client = PatramClient(api_env["model"], str(tmp_path))
+    client.chat([], "a")
+    client.chat([], "b")  # 100 < 150: sent
+    with pytest.raises(ep.BudgetExceededError):
+        client.chat([], "c")
+    assert len(calls) == 2
+    with pytest.raises(ep.BudgetExceededError):  # the log carries over to the next run
+        PatramClient(api_env["model"], str(tmp_path)).chat([], "d")
+
+
+def test_env_file_with_a_bom(monkeypatch, tmp_path):
+    monkeypatch.delenv("FIRST", raising=False)
+    f = tmp_path / ".env"
+    f.write_bytes("FIRST=1\n".encode("utf-8-sig"))
+    assert ep.env_value("FIRST", f) == "1"

@@ -229,7 +229,9 @@ def cited_page_text(ref, doc_paths: dict[str, Path], cfg: dict[str, Any]) -> tup
     from ..cache import ParseCache
     from ..readers import _prompt_id
 
-    cache = ParseCache(cfg["paths"]["cache"], "patram", cfg["model"].get("revision"))
+    from ..endpoint import cache_revision
+
+    cache = ParseCache(cfg["paths"]["cache"], "patram", cache_revision(cfg["model"]))
     hit = cache.get(ref, "markdown", "whole_page", "markdown|whole_page|" + _prompt_id("markdown", "whole_page"))
     if hit is not None and hit.ok:
         return hit.raw, "patram-markdown"

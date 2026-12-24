@@ -20,7 +20,7 @@ from typing import Any
 import requests
 from PIL import Image
 
-from .endpoint import auth_headers, require_url, resolve
+from .endpoint import EndpointError, MissingSecretError, TokenBudget, auth_headers, redact, require_url, resolve
 
 PARSE_PROMPTS = {
     "markdown": "Parse this document to Markdown.",
@@ -85,8 +85,9 @@ class _Transient(Exception):
 
 
 class PatramClient:
-    def __init__(self, model_cfg: dict[str, Any]):
+    def __init__(self, model_cfg: dict[str, Any], cache_root: str | None = None):
         model_cfg = resolve(model_cfg)
+        self.budget = TokenBudget(model_cfg, cache_root or model_cfg.get("usage_log_root"))
         self._cfg = model_cfg
         self.base_url = (model_cfg.get("server_url") or "").rstrip("/")
         self.model = model_cfg.get("served_name") or model_cfg["id"]
@@ -108,6 +109,26 @@ class PatramClient:
             "temperature": self.temperature,
             "max_tokens": max_tokens or self.max_new_tokens,
         }
+        self.budget.check()
+        try:
+            data, attempt, latency = self._post(payload)
+        except MissingSecretError:
+            raise
+        except Exception as e:
+            if self._cfg.get("server_url_env"):  # private URL: keep its host out of reports
+                raise EndpointError(redact(f"{type(e).__name__}: {e}", self._cfg)) from None
+            raise
+        self.budget.add(data.get("usage") or {})
+        choice = data["choices"][0]
+        return {
+            "text": choice["message"]["content"] or "",
+            "usage": data.get("usage", {}),
+            "finish_reason": choice.get("finish_reason"),
+            "latency_s": latency,
+            "attempts": attempt,
+        }
+
+    def _post(self, payload: dict[str, Any]) -> tuple[dict[str, Any], int, float]:
         url, headers = f"{require_url(self._cfg)}/chat/completions", auth_headers(self._cfg)
         t0 = time.perf_counter()
         attempt = 0
@@ -125,15 +146,7 @@ class PatramClient:
                 if attempt > self.retries:
                     raise
                 time.sleep(self.backoff_s * 2 ** (attempt - 1))
-        data = r.json()
-        choice = data["choices"][0]
-        return {
-            "text": choice["message"]["content"] or "",
-            "usage": data.get("usage", {}),
-            "finish_reason": choice.get("finish_reason"),
-            "latency_s": time.perf_counter() - t0,
-            "attempts": attempt,
-        }
+        return r.json(), attempt, time.perf_counter() - t0
 
     def parse_prompt(self, fmt: str, mode: str, element: str | None = None) -> str:
         if mode == "element_crop":

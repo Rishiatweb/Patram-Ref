@@ -20,6 +20,7 @@ model:
       api_key_env: PATRAM_API_KEY
       served_name: patram1.5-7B
       cache_tag: bharatgen-api         # its weights cannot be checked against revision: cached apart
+      budget_tokens: null              # cap on logged tokens (data/cache/api_usage/); e.g. --set model.endpoints.bharatgen-api.budget_tokens=15000000
 
 parse:
   reader: patram            # patram | pymupdf | docling

@@ -123,6 +123,9 @@ def main() -> int:
         cfg["model"]["server_url"] = a.url
     if a.endpoint:
         cfg["model"]["endpoint"] = a.endpoint
+    if a.url and resolve(cfg["model"]).get("server_url_env"):
+        sys.exit(f"--url applies to the local endpoint; {cfg['model']['endpoint']!r} takes its URL from "
+                 f"${resolve(cfg['model'])['server_url_env']}")
     jobs = [j for j in cfg["jobs"] if not a.job or j["name"] in a.job]
     if a.job and len(jobs) != len(a.job):
         sys.exit(f"unknown job; the plan has {[j['name'] for j in cfg['jobs']]}")
@@ -157,7 +160,7 @@ def main() -> int:
         sys.exit(f"server at {public_url(m)} does not serve {m['served_name']!r} ({info.get('error', '')}) "
                  f"(serves {served}); start it with scripts/gpu/setup_server.sh")
 
-    client = PatramClient(cfg["model"])
+    client = PatramClient(cfg["model"], cfg["paths"]["cache"])
     return run_jobs(cfg, work, a, lambda docs, c: parse_with_patram(docs, c, client))
 
 

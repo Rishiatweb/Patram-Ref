@@ -87,7 +87,9 @@ def server_info(model_cfg: dict[str, Any]) -> dict[str, Any]:
             v = requests.get(f"{root}/version", timeout=10)
             info["vllm_version"] = v.json().get("version") if v.ok else None
     except Exception as e:  # noqa: BLE001 - provenance must not break a run
-        info["error"] = f"{type(e).__name__}: {e}"
+        from .endpoint import redact
+
+        info["error"] = redact(f"{type(e).__name__}: {e}", m)
     return info
 
 

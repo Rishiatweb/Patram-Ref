@@ -39,7 +39,7 @@ def cmd_parse(args) -> None:
     from .readers import parse_corpus, parse_stats
 
     cfg = _cfg(args)
-    pages = parse_corpus(list_pdfs(args.pdfs), cfg, PatramClient(cfg["model"]))
+    pages = parse_corpus(list_pdfs(args.pdfs), cfg, PatramClient(cfg["model"], cfg["paths"]["cache"]))
     print(parse_stats(pages))
 
 

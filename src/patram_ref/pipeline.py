@@ -24,7 +24,7 @@ class System:
         self.cfg = cfg
         self.doc_paths = doc_paths
         self.offline = offline
-        self.client = PatramClient(cfg["model"])  # in offline mode it is used only for cache keys
+        self.client = PatramClient(cfg["model"], cfg["paths"]["cache"])  # in offline mode it is used only for cache keys
         self.answer_cache = AnswerCache(cfg["paths"]["cache"], cache_revision(cfg["model"]))
         self.pages = parse_corpus(doc_paths, cfg, None if offline else self.client, from_cache=from_cache or offline)
         self.parse_stats = parse_stats(self.pages)
