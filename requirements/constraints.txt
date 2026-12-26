@@ -5,3 +5,5 @@ torch==2.10.0
 transformers==4.57.6
 # Docling: the version is part of its parse-cache key (configs/base.yaml parse.docling.version).
 docling==2.159.1
+# FlagEmbedding needs datasets; older versions fail to import with pyarrow 21 and later.
+datasets>=2.20
