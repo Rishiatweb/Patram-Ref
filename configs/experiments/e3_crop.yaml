@@ -1,10 +1,13 @@
-# E3: whole page vs element-region parsing vs fixed 2x2 tiles, on table and chart questions.
-# Crops never use gold evidence.
+# E3: whole-page parsing vs whole page plus an element prompt for tables and charts, on table
+# and chart questions. The element output supplements the page text, it does not replace it, so
+# titles, units and footnotes outside a table are never lost. The prompt goes to every page:
+# gold evidence is never used to pick pages. The 2x2 tile variant was cut for time, as planned.
+# Custom dev set: add --set name=e3_crop_custom --set data.benchmark=custom
 extends: ../base.yaml
 name: e3_crop
-data: {categories: [table, chart]}
-chunk: {strategy: element}   # TODO: E2 winner
+data: {benchmark: mmlongbench, split: dev, categories: [table, chart]}
+parse: {format: markdown}    # E1 winner (#12)
+chunk: {strategy: fixed}     # TODO: E2 winner (#13)
 variants:
   whole_page: {parse: {mode: whole_page}}
   element_crop: {parse: {mode: element_crop}}
-  tile_2x2: {parse: {mode: tile_2x2}}
