@@ -82,7 +82,7 @@ translate:                  # E5 query translation (src/patram_ref/translate.py)
   revision: ac3daf0ecd37be3b6957764a9179ab2b07fa9d6a
   num_beams: 5              # the model card's decoding; deterministic
   max_length: 256
-  use_cache: true
+  use_cache: false          # the model code fails on the cache of transformers 4.57 ("NoneType ... shape"); same output, slower
   device: null              # null: cuda if available, else cpu
 
 judge:                      # free-form answers and citation support (src/patram_ref/eval/judge.py)
