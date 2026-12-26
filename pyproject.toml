@@ -23,7 +23,8 @@ dependencies = [
 # Downloading and selecting benchmark subsets.
 benchmarks = ["huggingface_hub>=0.30", "pyarrow>=15"]
 # Dense retrieval (bge-m3) and reranker (bge-reranker-v2-m3).
-retrieval = ["FlagEmbedding>=1.2", "torch>=2.3"]
+# FlagEmbedding 1.2 imports peft without declaring it.
+retrieval = ["FlagEmbedding>=1.2", "peft>=0.13", "torch>=2.3"]
 # Transformers fallback for Patram 1.5, at the versions its model card was tested with.
 # The main path is vLLM in the container started by the model's vllm_patch/launch_vllm.sh.
 serve = ["torch==2.10.0", "transformers==4.57.6", "accelerate", "einops", "torchvision"]

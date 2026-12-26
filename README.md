@@ -167,6 +167,10 @@ To bring the results back, download each notebook's `dist/` archive and report, 
 patram-ref ask --pdfs path/to/pdfs "What was the total expenditure in 2024-25?"
 patram-ref ask --pdfs path/to/pdfs --lang hi "2024-25 में कुल व्यय कितना था?"
 
+# Demo page: upload PDFs, ask in English or Hindi, see the answer with its source pages
+pip install -e .[demo,retrieval]
+python app/demo.py                              # opens on http://127.0.0.1:7860
+
 # Bulk-parse the evaluation corpus (configs/parse_plan.yaml), resumable
 python scripts/bulk_parse.py --dry-run          # pages, cached, to do, time estimate
 python scripts/bulk_parse.py --job e1 --max-docs 2   # canary first
@@ -228,7 +232,6 @@ Agreement with people: `python scripts/judge_agreement.py sample --run results/<
 
 Each stub is marked `TODO` in the code:
 
-- Gradio demo
 - Real tokenizer and measured image-token cost (`tokens.py`, `answer.image_token_estimate`)
 - Prompt wording to check on real pages: element prompt, answer prompt, and the shape of Patram's JSON output
 
