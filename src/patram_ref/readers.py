@@ -236,15 +236,16 @@ def parse_with_docling(
 
 
 def parse_corpus(
-    doc_paths: dict[str, Path], cfg: dict[str, Any], client: PatramClient | None, from_cache: bool = False
+    doc_paths: dict[str, Path], cfg: dict[str, Any], client: PatramClient | None, from_cache: bool = False,
+    on_page: Callable[[ParsedPage], None] | None = None,
 ) -> list[ParsedPage]:
     reader = cfg["parse"].get("reader", "patram")
     if reader == "patram":
-        return parse_with_patram(doc_paths, cfg, client, from_cache)
+        return parse_with_patram(doc_paths, cfg, client, from_cache, on_page)
     if reader == "pymupdf":
         return parse_with_pymupdf(doc_paths)
     if reader == "docling":
-        return parse_with_docling(doc_paths, cfg, from_cache=from_cache)
+        return parse_with_docling(doc_paths, cfg, from_cache=from_cache, on_page=on_page)
     raise ValueError(f"unknown reader {reader!r}")
 
 
