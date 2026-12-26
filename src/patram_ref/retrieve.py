@@ -77,8 +77,10 @@ class Retriever:
         self.cfg = cfg
         self.method = cfg["method"]
         texts = [to_index_text(c.text, c.meta.get("format", "markdown")) for c in chunks]
-        self.bm25 = BM25Index(texts) if self.method in ("bm25", "hybrid") else None
-        self.dense = DenseIndex(texts, cfg["dense_model"], cache_dir) if self.method in ("dense", "hybrid") else None
+        # No text at all (e.g. a text-layer reader on scanned pages): no index, search finds nothing.
+        self.bm25 = BM25Index(texts) if texts and self.method in ("bm25", "hybrid") else None
+        self.dense = (DenseIndex(texts, cfg["dense_model"], cache_dir)
+                      if texts and self.method in ("dense", "hybrid") else None)
         self.reranker = None
         if cfg.get("reranker"):
             from FlagEmbedding import FlagReranker

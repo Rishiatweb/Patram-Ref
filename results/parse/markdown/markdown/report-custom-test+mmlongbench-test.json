@@ -1,0 +1,268 @@
+{
+  "job": "markdown",
+  "reader": "patram",
+  "format": "markdown",
+  "max_docs": null,
+  "sets": [
+    "custom/test",
+    "mmlongbench/test"
+  ],
+  "max_hours": null,
+  "docs_done": 76,
+  "docs_left": 0,
+  "mode": "whole_page",
+  "dpi": 144,
+  "concurrency": 8,
+  "stats": {
+    "pages": 3216,
+    "parse_failures": 0,
+    "truncated": 34,
+    "empty": 0,
+    "retried": 33,
+    "mean_latency_s": 11.92,
+    "p50_latency_s": 9.04,
+    "p95_latency_s": 22.87,
+    "mean_output_tokens": 559.4051616915423,
+    "mean_prompt_tokens": 2738.3874378109454
+  },
+  "by_set": {
+    "custom/test": {
+      "pages": 421,
+      "parse_failures": 0,
+      "truncated": 6,
+      "empty": 0,
+      "retried": 6,
+      "mean_latency_s": 13.01,
+      "p50_latency_s": 9.78,
+      "p95_latency_s": 21.53,
+      "mean_output_tokens": 672.9572446555819,
+      "mean_prompt_tokens": 2836.555819477435
+    },
+    "mmlongbench/test": {
+      "pages": 2795,
+      "parse_failures": 0,
+      "truncated": 28,
+      "empty": 0,
+      "retried": 27,
+      "mean_latency_s": 11.75,
+      "p50_latency_s": 8.92,
+      "p95_latency_s": 23.11,
+      "mean_output_tokens": 542.301252236136,
+      "mean_prompt_tokens": 2723.600715563506
+    }
+  },
+  "pages_cached_before": 3213,
+  "pages_parsed_now": 3,
+  "wall_s": 97.9,
+  "pages_per_hour": 110.3,
+  "failed": [],
+  "truncated": [
+    {
+      "doc_id": "0e94b4197b10096b1f4c699701570fbf",
+      "page_index": 3
+    },
+    {
+      "doc_id": "0e94b4197b10096b1f4c699701570fbf",
+      "page_index": 5
+    },
+    {
+      "doc_id": "0e94b4197b10096b1f4c699701570fbf",
+      "page_index": 8
+    },
+    {
+      "doc_id": "2311.16502v3",
+      "page_index": 12
+    },
+    {
+      "doc_id": "2311.16502v3",
+      "page_index": 19
+    },
+    {
+      "doc_id": "Bergen-Brochure-en-2022-23",
+      "page_index": 44
+    },
+    {
+      "doc_id": "Bergen-Brochure-en-2022-23",
+      "page_index": 45
+    },
+    {
+      "doc_id": "Macbook_air",
+      "page_index": 65
+    },
+    {
+      "doc_id": "PG_2020.05.21_International-Cooperation-COVID_FINAL",
+      "page_index": 6
+    },
+    {
+      "doc_id": "chapter8-geneticscompatibilitymode-141214140247-conversion-gate02_95",
+      "page_index": 64
+    },
+    {
+      "doc_id": "csewt7zsecmmbzjufbyx-signature-24d91a254426c21c3079384270e1f138dc43a271cfe15d6d520d68205855b2a3-poli-150306115347-conversion-gate01_95",
+      "page_index": 52
+    },
+    {
+      "doc_id": "dr-vorapptchapter1emissionsources-121120210508-phpapp02_95",
+      "page_index": 140
+    },
+    {
+      "doc_id": "economic-survey-2025-26-ch01-state-of-economy",
+      "page_index": 30
+    },
+    {
+      "doc_id": "mmdetection-readthedocs-io-en-v2.18.0",
+      "page_index": 2
+    },
+    {
+      "doc_id": "mmdetection-readthedocs-io-en-v2.18.0",
+      "page_index": 3
+    },
+    {
+      "doc_id": "mmdetection-readthedocs-io-en-v2.18.0",
+      "page_index": 4
+    },
+    {
+      "doc_id": "mmdetection-readthedocs-io-en-v2.18.0",
+      "page_index": 5
+    },
+    {
+      "doc_id": "mmdetection-readthedocs-io-en-v2.18.0",
+      "page_index": 6
+    },
+    {
+      "doc_id": "mmdetection-readthedocs-io-en-v2.18.0",
+      "page_index": 138
+    },
+    {
+      "doc_id": "mmdetection-readthedocs-io-en-v2.18.0",
+      "page_index": 403
+    },
+    {
+      "doc_id": "plfs-quarterly-bulletin-jul-sep-2026",
+      "page_index": 5
+    },
+    {
+      "doc_id": "plfs-quarterly-bulletin-jul-sep-2026",
+      "page_index": 15
+    },
+    {
+      "doc_id": "plfs-quarterly-bulletin-jul-sep-2026",
+      "page_index": 20
+    },
+    {
+      "doc_id": "plfs-quarterly-bulletin-jul-sep-2026",
+      "page_index": 21
+    },
+    {
+      "doc_id": "plfs-quarterly-bulletin-jul-sep-2026",
+      "page_index": 22
+    },
+    {
+      "doc_id": "q1-2023-bilibili-inc-investor-presentation",
+      "page_index": 17
+    },
+    {
+      "doc_id": "san-francisco-11-contents",
+      "page_index": 9
+    },
+    {
+      "doc_id": "san-francisco-11-contents",
+      "page_index": 12
+    },
+    {
+      "doc_id": "san-francisco-11-contents",
+      "page_index": 13
+    },
+    {
+      "doc_id": "san-francisco-11-contents",
+      "page_index": 16
+    },
+    {
+      "doc_id": "san-francisco-11-contents",
+      "page_index": 23
+    },
+    {
+      "doc_id": "san-francisco-11-contents",
+      "page_index": 32
+    },
+    {
+      "doc_id": "san-francisco-11-contents",
+      "page_index": 33
+    },
+    {
+      "doc_id": "san-francisco-11-contents",
+      "page_index": 34
+    }
+  ],
+  "env": {
+    "created": "2026-12-26T14:15:16+00:00",
+    "argv": [
+      "scripts/bulk_parse.py",
+      "--job",
+      "markdown",
+      "--set",
+      "custom/test",
+      "--set",
+      "mmlongbench/test",
+      "--endpoint",
+      "bharatgen-api"
+    ],
+    "git": {
+      "commit": "40ecaf455bea775054e53193f801d4bb34ad22e4",
+      "dirty": true,
+      "changed_files": [
+        "M configs/base.yaml",
+        " M src/patram_ref/answer.py",
+        " M src/patram_ref/patram.py"
+      ]
+    },
+    "python": "3.12.5",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "packages": {
+      "patram-ref": null,
+      "pymupdf": "1.26.5",
+      "pillow": "11.1.0",
+      "numpy": "2.2.1",
+      "rank-bm25": "0.2.2",
+      "requests": "2.34.2",
+      "pyyaml": "6.0.2",
+      "FlagEmbedding": "1.2.11",
+      "torch": "2.6.0+cu124",
+      "transformers": "4.57.6",
+      "docling": "2.159.1",
+      "IndicTransToolkit": "1.1.1",
+      "huggingface_hub": "0.34.4",
+      "vllm": null
+    },
+    "gpus": [
+      {
+        "name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+        "memory": "6141 MiB",
+        "driver": "621.40",
+        "cuda_driver": null
+      }
+    ],
+    "model": {
+      "id": "bharatgenai/Patram1.5-7B",
+      "revision": "02bef1fe7f87ee19288aacca852a7314567e3d96",
+      "endpoint": "bharatgen-api",
+      "served_name": "patram1.5-7B",
+      "cache_revision": "02bef1fe7f87ee19288aacca852a7314567e3d96+bharatgen-api"
+    },
+    "server": {
+      "endpoint": "bharatgen-api",
+      "url": "$PATRAM_API_URL",
+      "models": [
+        "patram1.5-7B"
+      ]
+    },
+    "manifests": {
+      "model.json": "396b8ac448cd24ee1f29eaabffd3ba845117974f22bd18d9ecab87e271eac3cc",
+      "documents.csv": "4bfbefbbeac98113462f5a0418ef1ca7b4e8385a613e5461d7e11b54b106c85d",
+      "custom_questions.jsonl": "f137325770d6145d33347ea24f71ac597e9adcf511c78552baa05fc3b423d433",
+      "hindi_benchmark_questions.jsonl": "95ef5b6d246a8181791936b0cc06e8a50634c35c046adf2b4963115752b2450c",
+      "mmlongbench_subset.json": "f9cb5634fb559ee4845f1d2d875cabbddca76bebfdc35af2b62ef8e03bd115b9",
+      "mp_docvqa_subset.json": "a24fd13586faf7f2fa9a61c3d1c21cc1056c9bb61cadb921f56cb7ae45e9acce"
+    }
+  }
+}

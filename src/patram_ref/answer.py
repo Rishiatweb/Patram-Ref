@@ -12,7 +12,7 @@ from typing import Any, Callable
 from PIL import Image
 
 from .cache import AnswerCache
-from .patram import ANSWER_PROMPT_ABSTAIN, ANSWER_PROMPT_FORCED, LANG_NAMES, PatramClient, parse_answer
+from .patram import ANSWER_PROMPT_ABSTAIN, ANSWER_PROMPT_FORCED, ANSWER_PROMPT_STEPS, LANG_NAMES, PatramClient, parse_answer
 from .records import PageRef, Prediction, RetrievedChunk
 from .retrieve import pack_budget
 from .tokens import count_tokens
@@ -36,7 +36,12 @@ def build_prompt(
         image_note = " The attached images are the source pages, in order: " + "; ".join(
             f"image {n} = {ref.cite()} ({', '.join(tags_by_page[ref.key])})" for n, ref in enumerate(image_refs, 1)
         ) + "."
-    template = ANSWER_PROMPT_ABSTAIN if cfg.get("abstain", True) else ANSWER_PROMPT_FORCED
+    if cfg.get("reasoning") and not cfg.get("abstain", True):
+        raise ValueError("answer.reasoning has no forced-answer prompt")
+    if cfg.get("reasoning"):
+        template = ANSWER_PROMPT_STEPS
+    else:
+        template = ANSWER_PROMPT_ABSTAIN if cfg.get("abstain", True) else ANSWER_PROMPT_FORCED
     return template.format(
         evidence=evidence, question=question, image_note=image_note,
         answer_lang=LANG_NAMES.get(cfg.get("answer_lang", "en"), "English"),

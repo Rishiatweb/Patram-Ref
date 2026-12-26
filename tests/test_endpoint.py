@@ -191,3 +191,17 @@ def test_credit_budget_counts_input_and_output_rates_across_runs(tmp_path):
     b.add({"prompt_tokens": 10_000, "completion_tokens": 0, "total_tokens": 10_000})
     with pytest.raises(ep.BudgetExceededError, match="credit budget"):
         b.check()
+
+
+def test_proxy_errors_are_retried(monkeypatch, api_env):
+    replies = [520, 200]
+
+    def post(*a, **k):
+        r = _Resp({"choices": [{"message": {"content": "ok"}, "finish_reason": "stop"}], "usage": {}})
+        r.status_code = replies.pop(0)
+        return r
+
+    monkeypatch.setattr("patram_ref.patram.requests.post", post)
+    monkeypatch.setattr("patram_ref.patram.time.sleep", lambda s: None)
+    out = PatramClient(api_env["model"]).chat([], "hi")
+    assert out["text"] == "ok" and out["attempts"] == 2
