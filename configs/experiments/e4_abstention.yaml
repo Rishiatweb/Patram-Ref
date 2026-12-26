@@ -4,7 +4,7 @@ extends: ../base.yaml
 name: e4_abstention
 data: {benchmark: mmlongbench, split: dev}
 parse: {format: markdown}    # E1 winner (#12)
-chunk: {strategy: fixed}     # TODO: E2 winner (#13)
+chunk: {strategy: fixed}     # E2: no strategy beat fixed (#13)
 variants:
   abstain: {answer: {abstain: true}}
   forced: {answer: {abstain: false}}

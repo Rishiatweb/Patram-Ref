@@ -7,7 +7,7 @@ extends: ../base.yaml
 name: e3_crop
 data: {benchmark: mmlongbench, split: dev, categories: [table, chart]}
 parse: {format: markdown}    # E1 winner (#12)
-chunk: {strategy: fixed}     # TODO: E2 winner (#13)
+chunk: {strategy: fixed}     # E2: no strategy beat fixed (#13)
 variants:
   whole_page: {parse: {mode: whole_page}}
   element_crop: {parse: {mode: element_crop}}
