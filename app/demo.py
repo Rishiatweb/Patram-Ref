@@ -6,7 +6,9 @@
 
 The page is a thin layer over ``patram_ref.pipeline.System``, with the settings of
 ``configs/final.yaml``: every question searches all uploaded documents, and citations come
-from the retrieved evidence. Parsed pages and answers are cached like any other run.
+from the retrieved evidence. Uploaded documents' text and answers are cached in
+``data/cache/demo``, apart from the experiment caches, so ``scripts/cache_archive.py`` never
+packs them for publishing. Its API credits are therefore logged and capped separately too.
 
 It listens on this computer only. ``--share`` makes a public link: anyone who has it can
 upload files and spend your API credits.
@@ -36,6 +38,7 @@ from patram_ref.pipeline import System  # noqa: E402
 NOT_FOUND = "Not found in these documents."
 DEVANAGARI = re.compile(r"[\u0900-\u097F]")
 THUMB_DPI = 80
+DEMO_CACHE = Path("data") / "cache" / "demo"
 
 
 class UserError(ValueError):
@@ -66,6 +69,7 @@ def make_config(args: argparse.Namespace) -> dict[str, Any]:
     has_dense = importlib.util.find_spec("FlagEmbedding") is not None
     method = args.retriever or ("hybrid" if has_dense else "bm25")
     cfg = deep_merge(cfg, {"model": {"endpoint": endpoint}, "retrieve": {"method": method}, "data": {"pooled": True}})
+    cfg["paths"]["cache"] = str(ROOT / DEMO_CACHE)  # uploads can be private: keep them out of the published cache
     for o in args.set or []:
         cfg = deep_merge(cfg, parse_override(o))
     return cfg
@@ -165,7 +169,8 @@ def build_ui(cfg: dict[str, Any], max_pages: int):
         n = len(lib.system.pages)
         status = f"Ready: {n} page{'s' if n != 1 else ''} from {len(lib.names)} file{'s' if len(lib.names) != 1 else ''}."
         if lib.failed:
-            status += f" {len(lib.failed)} could not be read and will not be searched: " + "; ".join(lib.failed[:5])
+            status += f" {len(lib.failed)} could not be read and will not be searched: " + "; ".join(lib.failed[:5]) \
+                + ". Press Read documents to try them again."
         return lib, status, gr.update(interactive=True), *cleared()
 
     def cleared():
@@ -205,8 +210,9 @@ def build_ui(cfg: dict[str, Any], max_pages: int):
                                       max_lines=20)
         outputs = [out, sources, note, gallery, evidence]
         files.change(files_changed, None, [library, status, ask_btn, *outputs])
-        read_btn.click(read, files, [library, status, ask_btn, *outputs], concurrency_limit=1)
-        gr.on([ask_btn.click, question.submit], answer, [library, question, lang], outputs, concurrency_limit=1)
+        one_at_a_time = {"concurrency_limit": 1, "concurrency_id": "patram"}  # shared: PyMuPDF is not thread-safe
+        read_btn.click(read, files, [library, status, ask_btn, *outputs], **one_at_a_time)
+        gr.on([ask_btn.click, question.submit], answer, [library, question, lang], outputs, **one_at_a_time)
     return ui
 
 

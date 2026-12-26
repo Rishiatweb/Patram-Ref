@@ -1,5 +1,6 @@
 """Demo logic with a fake Patram: uploads, answers, not found, Hindi. No Gradio needed."""
 
+import argparse
 import importlib.util
 import sys
 from pathlib import Path
@@ -107,3 +108,12 @@ def test_problem_uploads_are_refused_before_any_call(demo, cfg, patram, tmp_path
 def test_page_builds(demo, cfg):
     pytest.importorskip("gradio")
     assert demo.build_ui(cfg, 10) is not None
+
+
+def test_uploads_stay_out_of_the_published_cache(demo, monkeypatch):
+    monkeypatch.setattr(demo, "env_value", lambda name: None)
+    args = {"config": str(ROOT / "configs" / "final.yaml"), "endpoint": None, "retriever": "bm25"}
+    cache = Path(demo.make_config(argparse.Namespace(**args, set=None))["paths"]["cache"])
+    published = [ROOT / "data" / "cache" / top for top in ("patram", "answers", "docling", "judge")]
+    assert cache == ROOT / "data" / "cache" / "demo" and not any(cache.is_relative_to(p) for p in published)
+    assert demo.make_config(argparse.Namespace(**args, set=["paths.cache=x"]))["paths"]["cache"] == "x"
