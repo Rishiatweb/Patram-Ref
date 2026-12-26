@@ -1,7 +1,10 @@
 # E4: Patram abstention prompt vs a prompt that forces an answer.
+# Custom dev set: add --set name=e4_abstention_custom --set data.benchmark=custom
 extends: ../base.yaml
 name: e4_abstention
-data: {benchmark: mmlongbench}
+data: {benchmark: mmlongbench, split: dev}
+parse: {format: markdown}    # E1 winner (#12)
+chunk: {strategy: fixed}     # E2: no strategy beat fixed (#13)
 variants:
   abstain: {answer: {abstain: true}}
   forced: {answer: {abstain: false}}
