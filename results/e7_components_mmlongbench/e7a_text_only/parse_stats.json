@@ -1,0 +1,12 @@
+{
+  "pages": 2795,
+  "parse_failures": 0,
+  "truncated": 28,
+  "empty": 0,
+  "retried": 27,
+  "mean_latency_s": 11.75,
+  "p50_latency_s": 8.92,
+  "p95_latency_s": 23.11,
+  "mean_output_tokens": 542.301252236136,
+  "mean_prompt_tokens": 2723.600715563506
+}
