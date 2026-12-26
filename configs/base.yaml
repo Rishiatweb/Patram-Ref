@@ -56,6 +56,7 @@ answer:
   image_token_estimate: 2500  # TODO day 1: measure real image tokens per page
   max_answer_tokens: 512
   abstain: true
+  reasoning: false          # true: work step by step before the answer (raise max_answer_tokens too)
   answer_lang: en           # answers in English, scored against English gold answers
   query_translation: null   # null | indictrans2 (model in `translate`)
 

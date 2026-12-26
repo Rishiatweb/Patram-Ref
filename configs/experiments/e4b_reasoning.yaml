@@ -1,0 +1,12 @@
+# E4b: does working step by step before the answer help? Added after E2 and E4 showed that most
+# misses on MMLongBench dev have the evidence in context. Rule set before running: adopt it only
+# if ANLS over all 192 dev questions (three sets pooled, paired) is significantly better.
+# Other sets: add --set name=e4b_reasoning_custom --set data.benchmark=custom (or mp_docvqa)
+extends: ../base.yaml
+name: e4b_reasoning
+data: {benchmark: mmlongbench, split: dev}
+parse: {format: markdown}
+chunk: {strategy: fixed}
+variants:
+  direct: {}
+  steps: {answer: {reasoning: true, max_answer_tokens: 1024}}

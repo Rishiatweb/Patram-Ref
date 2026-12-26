@@ -42,6 +42,18 @@ Reply in exactly this format:
 ANSWER: <short answer in {answer_lang}, or NOT FOUND if the evidence does not contain the answer>
 SOURCES: <comma-separated source tags that support the answer, e.g. S1, S3; leave empty if NOT FOUND>"""
 
+# Same rules as ANSWER_PROMPT_ABSTAIN, with room to work before the answer (answer.reasoning).
+ANSWER_PROMPT_STEPS = """Answer the question using only the evidence below. Each evidence block starts with a source tag such as [S1]. {image_note}
+
+{evidence}
+
+Question: {question}
+
+First work it out: find the values or items the question needs in the evidence and the images, then count, compare or calculate step by step. Then reply in exactly this format:
+WORK: <the values used and the steps, in a few short lines>
+ANSWER: <short answer in {answer_lang}, only the value or name asked for, or NOT FOUND if the evidence does not contain the answer>
+SOURCES: <comma-separated source tags that support the answer, e.g. S1, S3; leave empty if NOT FOUND>"""
+
 ANSWER_PROMPT_FORCED = """Answer the question using the evidence below. Each evidence block starts with a source tag such as [S1]. {image_note} Always give your best answer.
 
 {evidence}
@@ -77,7 +89,7 @@ def _data_url(image: Image.Image) -> str:
     return "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode()
 
 
-RETRY_STATUS = {429, 500, 502, 503, 504}
+RETRY_STATUS = {429, 500, 502, 503, 504, 520, 521, 522, 523, 524}  # 520-524: the hosted API's proxy
 
 
 class _Transient(Exception):
