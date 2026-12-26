@@ -155,6 +155,7 @@ To bring the results back, download each notebook's `dist/` archive and report, 
 | Parsing | Concurrent requests with retries on transient errors; failed pages are never cached and are retried on the next run. Outputs that hit the token limit are flagged as truncated. Greedy outputs can differ slightly between vLLM batch compositions, so experiments read the cache rather than re-parsing. |
 | Cleaning before chunking | `normalize.clean_raw`, the same for every reader: code fences are removed, HTML loses its CSS, and image descriptions become text. A page cut off at the token limit also loses a repeated tail (at least 10 exact repeats of up to 400 characters), and still counts as truncated. Cached raw output is never changed. |
 | Docling (E6) | Version pinned in `configs/base.yaml` (`parse.docling`) and `requirements/constraints.txt`; a different installed version refuses to parse. Version and options (OCR on, RapidOCR, TableFormer accurate) are the cache key, and the Docling cache is in the archive. |
+| Query translation | IndicTrans2 pinned in `configs/base.yaml` (`translate`), beam search as on its model card. Translations are committed in `data/translations/`, keyed by model, revision, decoding and text, so E5 reproduces without the model. Each keeps its measured latency, which counts in query cost. |
 | Judge | Model and revision pinned in `configs/base.yaml` (`judge`); the number rule and rubric are in code (`PROMPT_VERSION`). Verdicts cached by model, prompt and inputs, and included in the cache archive. |
 | Secrets | `HF_TOKEN`, `PATRAM_API_KEY` and the API URL from the environment or `.env` only; `.env` is ignored by git, and `run.json` records the URL by variable name. |
 | Model endpoint | `model.endpoint` (`local` or `bharatgen-api`) is recorded in `run.json`. API outputs are cached under `<revision>+bharatgen-api`, apart from our own server's, because the API's weights cannot be checked against the pinned revision. |
@@ -175,6 +176,10 @@ python scripts/bulk_parse.py --reader docling   # Docling (E6) on the same sets,
 
 # Parse any folder of PDFs (fills the same cache)
 python scripts/parse_corpus.py --pdfs path/to/pdfs --set parse.format=html
+
+# Translate every Hindi question with IndicTrans2 (E5), into the committed cache
+python scripts/translate_queries.py            # needs HF_TOKEN with the model's terms accepted
+python scripts/translate_queries.py --check    # offline: every Hindi question translated?
 
 # Run an experiment: one table, every variant, bootstrap 95% CIs, paired differences
 python scripts/run_eval.py --config configs/experiments/e1_format.yaml
@@ -223,7 +228,6 @@ Agreement with people: `python scripts/judge_agreement.py sample --run results/<
 
 Each stub is marked `TODO` in the code:
 
-- IndicTrans2 query translation
 - Gradio demo
 - Real tokenizer and measured image-token cost (`tokens.py`, `answer.image_token_estimate`)
 - Prompt wording to check on real pages: element prompt, answer prompt, and the shape of Patram's JSON output
