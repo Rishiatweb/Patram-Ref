@@ -1,0 +1,13 @@
+{
+  "pages": 64,
+  "parse_failures": 0,
+  "truncated": 9,
+  "empty": 0,
+  "retried": 0,
+  "mean_latency_s": 18.65,
+  "p50_latency_s": 11.51,
+  "p95_latency_s": 67.8,
+  "mean_output_tokens": 1778.03125,
+  "mean_prompt_tokens": 2831.6875,
+  "json_invalid": 9
+}

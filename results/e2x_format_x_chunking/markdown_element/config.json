@@ -1,0 +1,114 @@
+{
+  "hash": "632c69902d3d",
+  "config": {
+    "name": "e2x_format_x_chunking",
+    "model": {
+      "id": "bharatgenai/Patram1.5-7B",
+      "revision": "02bef1fe7f87ee19288aacca852a7314567e3d96",
+      "server_url": "http://localhost:8000/v1",
+      "served_name": "patram",
+      "max_new_tokens": 8192,
+      "temperature": 0.0,
+      "timeout_s": 600,
+      "retries": 3,
+      "retry_backoff_s": 5,
+      "endpoint": "bharatgen-api",
+      "endpoints": {
+        "local": {},
+        "bharatgen-api": {
+          "server_url_env": "PATRAM_API_URL",
+          "api_key_env": "PATRAM_API_KEY",
+          "served_name": "patram1.5-7B",
+          "cache_tag": "bharatgen-api",
+          "budget_tokens": null,
+          "credits_per_1m": {
+            "input": 30,
+            "output": 90
+          },
+          "budget_credits": 9500
+        }
+      }
+    },
+    "parse": {
+      "reader": "patram",
+      "format": "markdown",
+      "mode": "whole_page",
+      "dpi": 144,
+      "concurrency": 8,
+      "docling": {
+        "version": "2.159.1",
+        "ocr": true,
+        "ocr_engine": "rapidocr",
+        "table_mode": "accurate"
+      }
+    },
+    "chunk": {
+      "strategy": "element",
+      "max_tokens": 512,
+      "overlap_tokens": 64,
+      "element_keep": [
+        "title",
+        "caption",
+        "headers"
+      ]
+    },
+    "retrieve": {
+      "method": "hybrid",
+      "dense_model": "BAAI/bge-m3",
+      "rrf_k": 60,
+      "candidates": 50,
+      "reranker": null
+    },
+    "answer": {
+      "context_budget_tokens": 8000,
+      "use_page_images": true,
+      "max_page_images": 3,
+      "image_token_estimate": 2500,
+      "max_answer_tokens": 512,
+      "abstain": true,
+      "answer_lang": "en",
+      "query_translation": null
+    },
+    "data": {
+      "benchmark": "mp_docvqa",
+      "split": "dev",
+      "query_lang": "en",
+      "paired_only": false,
+      "categories": null,
+      "pooled": false,
+      "limit": null,
+      "seed": 13
+    },
+    "paths": {
+      "pdfs": "data/pdfs",
+      "benchmarks": "data/benchmarks",
+      "cache": "data/cache",
+      "results": "results"
+    },
+    "judge": {
+      "enabled": true,
+      "sources": [
+        "custom"
+      ],
+      "id": "Qwen/Qwen2.5-7B-Instruct",
+      "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+      "server_url": "http://localhost:8001/v1",
+      "served_name": "judge",
+      "max_new_tokens": 200,
+      "temperature": 0.0,
+      "timeout_s": 120,
+      "retries": 3,
+      "retry_backoff_s": 5
+    },
+    "eval": {
+      "recall_k": [
+        1,
+        3,
+        5,
+        10
+      ],
+      "bootstrap_samples": 2000
+    },
+    "variant": "markdown_element"
+  }
+}
