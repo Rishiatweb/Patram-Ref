@@ -3,7 +3,7 @@
 extends: base.yaml
 name: final
 require_clean_git: true   # the test-set run must come from a commit, recorded in run.json
-parse: {format: markdown, mode: whole_page}   # format: E1 winner (#12). mode: TODO E3 winner
+parse: {format: markdown, mode: whole_page}   # E1 (#12): formats tie, cheapest. E3 (#16): element prompt no better, twice the calls
 chunk: {strategy: fixed}                      # E2: no strategy beat fixed on MMLongBench dev (#13)
 answer: {abstain: true}                       # E4: beats forced answers (#17)
 data: {split: test}
