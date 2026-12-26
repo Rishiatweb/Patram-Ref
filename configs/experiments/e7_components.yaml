@@ -9,5 +9,7 @@ variants:
   e7d_budget_2k: {answer: {context_budget_tokens: 2000}}
   e7d_budget_4k: {answer: {context_budget_tokens: 4000}}
   e7d_budget_16k: {answer: {context_budget_tokens: 16000}}       # final uses 8k
+  # e7d_budget_16k cannot run on the custom set: with 3 page images, 12 of its 42 prompts exceed the
+  # model's 32,768-token limit (HTTP 400).
   # Cut for time, as planned: e7c (reranker). Dropped: e7e (what element chunks keep), because
   # the frozen system uses fixed chunks, so it would change nothing.

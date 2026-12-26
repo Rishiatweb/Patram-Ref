@@ -6,3 +6,7 @@ variants:
   docling: {parse: {reader: docling, format: markdown}}
   pymupdf: {parse: {reader: pymupdf, format: text}}
   # docling_native (Docling's own HybridChunker) is a separate full-pipeline comparison: TODO
+  # Added after the test results of the variants above were seen, so exploratory: without page
+  # images the answer depends on the reader's text alone.
+  patram_text_only: {answer: {use_page_images: false}}
+  pymupdf_text_only: {parse: {reader: pymupdf, format: text}, answer: {use_page_images: false}}
