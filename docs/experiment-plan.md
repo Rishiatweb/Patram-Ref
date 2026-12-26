@@ -162,7 +162,8 @@ src/patram_ref/          ingest, patram (client/prompts), readers, normalize, ch
 src/patram_ref/eval/     metrics, scoring, report, judge
 src/patram_ref/benchmarks/  custom, mp_docvqa, mmlongbench loaders
 configs/                 base.yaml, final.yaml, experiments/e1…e7 (variants override only what they test)
-data/manifests/          document lists, URLs, licences, splits, question files (no copyrighted PDFs committed)
+data/manifests/          document lists, URLs, licences, splits, question files
+data/pdfs/custom/        the custom set's 17 Government of India PDFs (reuse terms in data/manifests/SCHEMA.md); no benchmark PDFs
 scripts/                 run_eval, parse_corpus, download_benchmarks
 results/                 per-example JSONL + summaries per experiment and variant (committed)
 ```

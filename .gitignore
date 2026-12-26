@@ -6,7 +6,8 @@ venv/
 .pytest_cache/
 
 # Documents and model output are large or licence-restricted; manifests are committed instead.
-data/pdfs/
+data/pdfs/*
+!data/pdfs/custom/
 data/benchmarks/
 data/cache/
 
