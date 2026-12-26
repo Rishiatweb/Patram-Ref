@@ -1,0 +1,68 @@
+{
+  "created": "2026-12-26T13:46:05+00:00",
+  "argv": [
+    "scripts/run_eval.py",
+    "--config",
+    "configs/experiments/e4_abstention.yaml",
+    "--from-cache",
+    "--set",
+    "name=e4_abstention",
+    "--set",
+    "data.benchmark=mmlongbench",
+    "--set",
+    "model.endpoint=bharatgen-api"
+  ],
+  "git": {
+    "commit": "c2917e996bc8a7b54a026f4fc7ecf56c50497240",
+    "dirty": false,
+    "changed_files": []
+  },
+  "python": "3.12.5",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "packages": {
+    "patram-ref": null,
+    "pymupdf": "1.26.5",
+    "pillow": "11.1.0",
+    "numpy": "2.2.1",
+    "rank-bm25": "0.2.2",
+    "requests": "2.34.2",
+    "pyyaml": "6.0.2",
+    "FlagEmbedding": "1.2.11",
+    "torch": "2.6.0+cu124",
+    "transformers": "4.57.6",
+    "docling": "2.159.1",
+    "IndicTransToolkit": "1.1.1",
+    "huggingface_hub": "0.34.4",
+    "vllm": null
+  },
+  "gpus": [
+    {
+      "name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "memory": "6141 MiB",
+      "driver": "621.40",
+      "cuda_driver": null
+    }
+  ],
+  "model": {
+    "id": "bharatgenai/Patram1.5-7B",
+    "revision": "02bef1fe7f87ee19288aacca852a7314567e3d96",
+    "endpoint": "bharatgen-api",
+    "served_name": "patram1.5-7B",
+    "cache_revision": "02bef1fe7f87ee19288aacca852a7314567e3d96+bharatgen-api"
+  },
+  "server": {
+    "endpoint": "bharatgen-api",
+    "url": "$PATRAM_API_URL",
+    "models": [
+      "patram1.5-7B"
+    ]
+  },
+  "manifests": {
+    "model.json": "396b8ac448cd24ee1f29eaabffd3ba845117974f22bd18d9ecab87e271eac3cc",
+    "documents.csv": "4bfbefbbeac98113462f5a0418ef1ca7b4e8385a613e5461d7e11b54b106c85d",
+    "custom_questions.jsonl": "f137325770d6145d33347ea24f71ac597e9adcf511c78552baa05fc3b423d433",
+    "hindi_benchmark_questions.jsonl": "95ef5b6d246a8181791936b0cc06e8a50634c35c046adf2b4963115752b2450c",
+    "mmlongbench_subset.json": "f9cb5634fb559ee4845f1d2d875cabbddca76bebfdc35af2b62ef8e03bd115b9",
+    "mp_docvqa_subset.json": "a24fd13586faf7f2fa9a61c3d1c21cc1056c9bb61cadb921f56cb7ae45e9acce"
+  }
+}
