@@ -8,10 +8,12 @@ from pathlib import Path
 from .config import deep_merge, load_config, parse_override
 
 DEFAULT_CONFIG = "configs/final.yaml"
+OWN_CACHE = "data/cache/own"  # your documents can be private: keep them out of the published cache
 
 
 def _cfg(args) -> dict:
     cfg = load_config(args.config)
+    cfg["paths"]["cache"] = OWN_CACHE
     for o in args.set or []:
         cfg = deep_merge(cfg, parse_override(o))
     return cfg

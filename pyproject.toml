@@ -10,7 +10,7 @@ readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "Apache-2.0" }
 dependencies = [
-  "pymupdf>=1.24",
+  "pymupdf==1.26.5",  # its text extraction feeds the PyMuPDF baseline (E6); another version gives other text
   "pillow>=10",
   "pyyaml>=6",
   "requests>=2.31",

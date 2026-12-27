@@ -111,8 +111,6 @@ filetype==1.2.0
     # via docling-slim
 flagembedding==1.2.11
     # via patram-ref (pyproject.toml)
-flatbuffers==26.12.11
-    # via onnxruntime
 frozenlist==1.8.0
     # via
     #   aiohttp
@@ -231,9 +229,7 @@ multiprocess==0.70.15
 narwhals==2.31.0
     # via scikit-learn
 networkx==3.7
-    # via
-    #   pymupdf
-    #   torch
+    # via torch
 numpy==2.5.5
     # via
     #   patram-ref (pyproject.toml)
@@ -243,11 +239,9 @@ numpy==2.5.5
     #   docling-slim
     #   gradio
     #   indic-nlp-library-itt
-    #   onnxruntime
     #   opencv-python-headless
     #   pandas
     #   peft
-    #   pymupdf
     #   rank-bm25
     #   rapidocr
     #   sacrebleu
@@ -301,8 +295,6 @@ olefile==0.47
     # via python-oxmsg
 omegaconf==2.4.0
     # via rapidocr
-onnxruntime==1.32.0
-    # via pymupdf
 opencv-python-headless==5.1.0.95
     # via rapidocr
 openpyxl==3.1.5
@@ -318,7 +310,6 @@ packaging==26.4
     #   gradio
     #   gradio-client
     #   huggingface-hub
-    #   onnxruntime
     #   peft
     #   pytest
     #   sphinx
@@ -354,13 +345,10 @@ propcache==0.5.4
     # via
     #   aiohttp
     #   yarl
-protobuf==7.37.1
-    # via onnxruntime
 psutil==7.2.2
     # via
     #   accelerate
     #   peft
-    #   pymupdf
 pyarrow==27.0.0
     # via
     #   patram-ref (pyproject.toml)
@@ -391,19 +379,8 @@ pygments==2.21.0
     #   sphinx
 pylatexenc==2.11
     # via docling-slim
-pymupdf==2.3
-    # via
-    #   patram-ref (pyproject.toml)
-    #   pymupdf-layout
-    #   pymupdf4llm
-pymupdf-layout==2.3
-    # via
-    #   pymupdf
-    #   pymupdf4llm
-pymupdf4llm==2.3
-    # via
-    #   pymupdf
-    #   pymupdf-layout
+pymupdf==1.26.5
+    # via patram-ref (pyproject.toml)
 pypdfium2==5.15.2
     # via docling-slim
 pytest==9.2.0
@@ -434,7 +411,6 @@ pyyaml==6.0.5
     #   huggingface-hub
     #   omegaconf
     #   peft
-    #   pymupdf
     #   rapidocr
     #   transformers
 rank-bm25==0.2.2
@@ -543,7 +519,6 @@ sympy==1.14.0
 tabulate==0.10.0
     # via
     #   docling-core
-    #   pymupdf
     #   sacrebleu
 threadpoolctl==3.8.0
     # via scikit-learn

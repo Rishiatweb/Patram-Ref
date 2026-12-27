@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import hashlib
+import os
 import re
+import threading
 from functools import lru_cache
 from pathlib import Path
 from typing import Any, Callable
@@ -49,26 +51,34 @@ def _embedder(model_name: str):
 
 
 class DenseIndex:
-    """bge-m3 dense vectors; embeddings cached on disk by content hash."""
+    """bge-m3 dense vectors of the chunks and the queries, cached on disk by content hash. The
+    model is loaded only when a vector is missing, so a full cache needs no model and no GPU."""
 
     def __init__(self, texts: list[str], model_name: str, cache_dir: str | Path | None = None):
-        self.model = _embedder(model_name)
-        key = hashlib.sha256((model_name + "\x1f".join(texts)).encode()).hexdigest()[:16]
-        path = Path(cache_dir) / "embeddings" / f"{key}.npy" if cache_dir else None
+        self.model_name = model_name
+        self.root = Path(cache_dir) / "embeddings" if cache_dir else None
+        self.vecs = self._cached(hashlib.sha256((model_name + "\x1f".join(texts)).encode()).hexdigest()[:16], texts)
+
+    def _cached(self, name: str, texts: list[str]) -> np.ndarray:
+        path = self.root / f"{name}.npy" if self.root else None
         if path and path.exists():
-            self.vecs = np.load(path)
-        else:
-            self.vecs = self._encode(texts)
-            if path:
-                path.parent.mkdir(parents=True, exist_ok=True)
-                np.save(path, self.vecs)
+            return np.load(path)
+        vecs = self._encode(texts)
+        if path:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            tmp = path.with_name(f"{path.stem}.{os.getpid()}.{threading.get_ident()}.tmp")
+            with tmp.open("wb") as f:
+                np.save(f, vecs)
+            tmp.replace(path)
+        return vecs
 
     def _encode(self, texts: list[str]) -> np.ndarray:
-        v = np.asarray(self.model.encode(texts, batch_size=16, max_length=8192)["dense_vecs"], dtype=np.float32)
+        v = np.asarray(_embedder(self.model_name).encode(texts, batch_size=16, max_length=8192)["dense_vecs"], dtype=np.float32)
         return v / np.clip(np.linalg.norm(v, axis=1, keepdims=True), 1e-9, None)
 
     def scores(self, query: str) -> np.ndarray:
-        return self.vecs @ self._encode([query])[0]
+        name = "queries/" + hashlib.sha256(f"{self.model_name}\x1f{query}".encode()).hexdigest()[:16]
+        return self.vecs @ self._cached(name, [query])[0]
 
 
 class Retriever:

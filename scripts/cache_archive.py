@@ -2,11 +2,14 @@
 without a GPU (`run_eval.py --offline`).
 
     python scripts/cache_archive.py pack                 # -> dist/patram-cache-<rev>.tar.gz (+ .sha256)
+    python scripts/cache_archive.py pack --embeddings    # -> dist/patram-embeddings.tar.gz (+ .sha256)
     python scripts/cache_archive.py unpack <archive>     # checks the SHA-256, then extracts into data/cache
 
 The archive holds the Patram parse cache and the answer cache for the pinned model revision,
 the Docling parse cache for the pinned Docling version (parse.docling.version), and the judge's
 verdicts for the pinned judge revision (judge.revision).
+The search vectors (bge-m3) are a separate, larger archive. With both unpacked, offline runs load
+no model at all; without it, the vectors are computed, which is very slow on a CPU.
 It is deterministic: the same cache always gives the same bytes and the same hash, so the
 hash can be written into the README next to the download link. Unpacking refuses an
 archive whose hash differs from its .sha256 file, and any member path outside data/cache.
@@ -64,8 +67,18 @@ def pack() -> None:
     files = sorted(p for r in roots if r.exists() for p in r.rglob("*.json"))
     if not files:
         sys.exit(f"nothing cached for revision {rev}")
+    _write(DIST / f"patram-cache-{rev[:8]}.tar.gz", files)
+
+
+def pack_embeddings() -> None:
+    files = sorted((CACHE / "embeddings").rglob("*.npy"))
+    if not files:
+        sys.exit("no cached search vectors")
+    _write(DIST / "patram-embeddings.tar.gz", files)
+
+
+def _write(out: Path, files: list[Path]) -> None:
     DIST.mkdir(exist_ok=True)
-    out = DIST / f"patram-cache-{rev[:8]}.tar.gz"
     with out.open("wb") as raw, gzip.GzipFile(fileobj=raw, mode="wb", mtime=0) as gz, \
             tarfile.open(fileobj=gz, mode="w", format=tarfile.PAX_FORMAT) as tar:
         for p in files:
@@ -99,11 +112,15 @@ def unpack(archive: Path) -> None:
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
-    sub.add_parser("pack")
+    p = sub.add_parser("pack")
+    p.add_argument("--embeddings", action="store_true", help="pack the search vectors instead")
     u = sub.add_parser("unpack")
     u.add_argument("archive", type=Path)
     a = ap.parse_args()
-    pack() if a.cmd == "pack" else unpack(a.archive)
+    if a.cmd == "unpack":
+        unpack(a.archive)
+    else:
+        pack_embeddings() if a.embeddings else pack()
 
 
 if __name__ == "__main__":
