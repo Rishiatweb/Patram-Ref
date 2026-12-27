@@ -1,6 +1,6 @@
 # Experiment and implementation plan
 
-Status: proposed plan, revised 21 December 2026. No results have been measured yet.
+Status: plan as of 21 December 2026, written before any results. Measured results are in the [README](../README.md#results).
 
 The hackathon runs until 28 December 2026. Confirm the exact closing time on the HackerEarth event page.
 

@@ -6,8 +6,10 @@ Patram output is cached; with ``from_cache=True`` a missing page is an error, no
 
 from __future__ import annotations
 
+import re
 import time
 from concurrent.futures import FIRST_COMPLETED, Future, ThreadPoolExecutor, as_completed, wait
+from dataclasses import replace
 from pathlib import Path
 from typing import Any, Callable
 
@@ -235,6 +237,15 @@ def parse_with_docling(
     return out
 
 
+def compact_tables(markdown: str) -> str:
+    """Drop the spaces and dashes that only align Markdown table columns. Docling pads every
+    cell to its column's width, and that padding would use up chunk sizes and the context budget."""
+    def row(line: str) -> str:
+        line = re.sub(r"[ \t]{2,}", " ", line.strip())
+        return re.sub(r"-{4,}", "---", line) if re.fullmatch(r"[|:\- ]+", line) else line
+    return "\n".join(row(x) if x.lstrip().startswith("|") else x for x in markdown.split("\n"))
+
+
 def parse_corpus(
     doc_paths: dict[str, Path], cfg: dict[str, Any], client: PatramClient | None, from_cache: bool = False,
     on_page: Callable[[ParsedPage], None] | None = None,
@@ -245,7 +256,10 @@ def parse_corpus(
     if reader == "pymupdf":
         return parse_with_pymupdf(doc_paths)
     if reader == "docling":
-        return parse_with_docling(doc_paths, cfg, from_cache=from_cache, on_page=on_page)
+        pages = parse_with_docling(doc_paths, cfg, from_cache=from_cache, on_page=on_page)
+        if cfg["parse"].get("compact_tables"):
+            pages = [replace(p, raw=compact_tables(p.raw)) for p in pages]
+        return pages
     raise ValueError(f"unknown reader {reader!r}")
 
 

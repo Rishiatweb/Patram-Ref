@@ -36,13 +36,20 @@ def comparison_table(summaries: dict[str, dict[str, Any]], primary: str = "anls"
 
 
 def paired_table(rows_by_variant: dict[str, list[dict]], baseline: str, key: str = "anls", seed: int = 0) -> str:
-    base = {r["qid"]: r[key] for r in rows_by_variant[baseline] if r.get(key) is not None}
+    """Rows are matched by question ID, or by pair_id when the variants share no question ID
+    (E5: the Hindi copy of a question has its own ID)."""
+    def scores(rows: list[dict], by: str) -> dict[str, float]:
+        return {r[by]: r[key] for r in rows if r.get(key) is not None and r.get(by)}
+
     out = [f"paired difference in {key} vs {baseline} (same questions, bootstrap 95% CI)"]
     for name, rows in rows_by_variant.items():
         if name == baseline:
             continue
-        other = {r["qid"]: r[key] for r in rows if r.get(key) is not None}
-        common = sorted(set(base) & set(other))
+        for by in ("qid", "pair_id"):
+            base, other = scores(rows_by_variant[baseline], by), scores(rows, by)
+            common = sorted(set(base) & set(other))
+            if common:
+                break
         if not common:
             continue
         res = M.paired_bootstrap([base[q] for q in common], [other[q] for q in common], seed=seed)

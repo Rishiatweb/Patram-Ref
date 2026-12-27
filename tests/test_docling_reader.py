@@ -100,3 +100,10 @@ def test_real_docling(tmp_path):
     pages = parse_with_docling({"real": pdf}, _cfg(tmp_path))
     assert [p.ok for p in pages] == [True, True]
     assert "4.63" in pages[0].raw and pages[1].raw.strip() == ""
+
+
+def test_compact_tables_drops_padding_and_keeps_content():
+    from patram_ref.readers import compact_tables
+
+    md = "Some  text -----\n| Year   |   GDP |\n|--------|------:|\n| 2024   |  -8.2 |\n| a----b |       |"
+    assert compact_tables(md) == "Some  text -----\n| Year | GDP |\n|---|---:|\n| 2024 | -8.2 |\n| a----b | |"

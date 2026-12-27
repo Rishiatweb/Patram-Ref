@@ -4,7 +4,39 @@
 
 BharatGen Hackathon 2026, Track 2. Patram 1.5 reads PDF pages into Markdown, HTML or JSON. We chunk and index that output, then Patram answers questions from the retrieved evidence and page images. Each answer cites its source pages, or the system says "not found".
 
-**Status: scaffold.** The pipeline runs end to end in tests with a fake Patram server. It has not been run against the real model yet, and there are no results. The plan is in [docs/experiment-plan.md](docs/experiment-plan.md).
+The final system was frozen on development data and then run once on each test set. The plan is in [docs/experiment-plan.md](docs/experiment-plan.md).
+
+## Results
+
+Scores are ANLS (0 to 1) on the test sets, with 95% bootstrap confidence intervals. All answers come from Patram 1.5. "False answers" is the share of unanswerable questions that got an answer.
+
+| Test set | Questions | ANLS | Evidence recall@5 | Citation recall | False answers |
+| --- | --- | --- | --- | --- | --- |
+| MMLongBench-Doc subset | 514 | 0.265 (0.228–0.303) | 0.660 | 0.500 | 60% |
+| MP-DocVQA subset | 250 | 0.714 (0.659–0.767) | 0.892 | 0.857 | – |
+| Custom (Government of India) | 42 | 0.754 (0.628–0.866) | 0.917 | 0.786 | 0 of 6 |
+
+**Readers (E6).** Only the document reader changes; chunking, retrieval and answering stay the same.
+
+| Evidence given to the model | Reader | MMLongBench-Doc | MP-DocVQA | Custom |
+| --- | --- | --- | --- | --- |
+| Text and up to 3 page images (final system) | Patram | 0.265 | 0.714 | 0.754 |
+| | Docling | 0.272 | 0.713 | 0.729 |
+| | Docling, table padding removed | 0.256 | 0.722 | 0.647 |
+| | PyMuPDF | 0.298 | 0.015 | 0.629 |
+| Text only | Patram | 0.328 | 0.637 | 0.640 |
+| | Docling | 0.287 | 0.514 | 0.701 |
+| | Docling, table padding removed | 0.283 | 0.523 | 0.555 |
+| | PyMuPDF | 0.293 | 0.015 | 0.609 |
+
+- With page images, Patram and Docling do not differ significantly on any set. PyMuPDF fails on MP-DocVQA because those pages are scans.
+- With text only, Patram beats Docling by 0.04 on MMLongBench-Doc (p = 0.03) and 0.12 on MP-DocVQA (p < 0.001). The custom set shows no significant difference. These runs were added after seeing the first Patram and PyMuPDF test scores, so treat them as exploratory.
+
+**What limits the score.** On MMLongBench-Doc, all the evidence is in the prompt for 83% of answerable questions, but ANLS on those is only 0.24. Answering, not retrieval, is the weak step. Less context helps there: a 2k text budget instead of 8k adds 0.062 (p = 0.003), and 16k loses 0.038 (p = 0.02). The final system keeps 8k, because changing it after seeing test scores would tune it on the test set.
+
+**Hindi questions, searched directly (E5).** On the custom set ANLS falls from 0.754 to 0.453 (p < 0.001, 42 pairs). The two benchmarks, with 40 pairs each, show no significant change.
+
+p-values are paired and not corrected for the number of comparisons. Per-question predictions and scores are in `results/`.
 
 ## Pipeline
 

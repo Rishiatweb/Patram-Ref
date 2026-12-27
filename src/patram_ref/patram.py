@@ -89,7 +89,7 @@ def _data_url(image: Image.Image) -> str:
     return "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode()
 
 
-RETRY_STATUS = {429, 500, 502, 503, 504, 520, 521, 522, 523, 524}  # 520-524: the hosted API's proxy
+RETRY_STATUS = {429, 499, 500, 502, 503, 504, 520, 521, 522, 523, 524}  # 499, 520-524: the hosted API's proxy
 
 
 class _Transient(Exception):
