@@ -497,6 +497,8 @@ semchunk==3.2.5
     # via docling-core
 sentence-transformers==5.7.0
     # via flagembedding
+sentencepiece==0.2.3
+    # via patram-ref (pyproject.toml)
 setuptools==84.2.1
     # via torch
 shapely==2.2.0

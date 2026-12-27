@@ -1,0 +1,98 @@
+{
+  "model": "ai4bharat/indictrans2-indic-en-1B",
+  "revision": "ac3daf0ecd37be3b6957764a9179ab2b07fa9d6a",
+  "decoding": {
+    "num_beams": 5,
+    "max_length": 256
+  },
+  "cache": "data/translations/indictrans2-indic-en-1B@ac3daf0e.jsonl",
+  "n": 153,
+  "chrf++": 75.61,
+  "by_source": {
+    "custom": {
+      "n": 53,
+      "chrf++": 77.75
+    },
+    "mmlongbench": {
+      "n": 50,
+      "chrf++": 73.94
+    },
+    "mp_docvqa": {
+      "n": 50,
+      "chrf++": 74.11
+    }
+  },
+  "mean_latency_s": 13.104,
+  "lowest": [
+    {
+      "qid": "mpdocvqa-63203-hi",
+      "hi": "I का क्या अर्थ है?",
+      "mt": "What is the meaning of I?",
+      "en": "What does I stand for?",
+      "chrf": 20.81
+    },
+    {
+      "qid": "mpdocvqa-63053-hi",
+      "hi": "उसे किसके द्वारा आवंटित किया गया है?",
+      "mt": "He has been allotted by whom?",
+      "en": "Who is he allocated by?",
+      "chrf": 25.76
+    },
+    {
+      "qid": "mpdocvqa-60468-hi",
+      "hi": "बैठक की कार्यवाही कब शुरू की जाती है?",
+      "mt": "When are the proceedings of the meeting initiated?",
+      "en": "When is the meeting called to order?",
+      "chrf": 36.54
+    },
+    {
+      "qid": "mpdocvqa-58367-hi",
+      "hi": "‘हेडिंग’ क्या है?",
+      "mt": "What is'heading '?",
+      "en": "What is the ‘heading’?",
+      "chrf": 42.3
+    },
+    {
+      "qid": "mpdocvqa-44808-hi",
+      "hi": "इडियोपैथिक नेक्रोसिस से पीड़ित रोगियों पर कितने ऑपरेशन किए गए?",
+      "mt": "How many operations were performed on patients suffering from idiopathic necrosis?",
+      "en": "What is the number of operations done on patients diagnosed with idiopathic necrosis ?",
+      "chrf": 46.32
+    },
+    {
+      "qid": "mpdocvqa-22082-hi",
+      "hi": "दिया गया फ़ोन नंबर क्या है?",
+      "mt": "What is the phone number provided?",
+      "en": "what is the Phone number given?",
+      "chrf": 51.03
+    },
+    {
+      "qid": "mmlb-0098-hi",
+      "hi": "डाउन बटन को दो बार दबाने पर क्या होगा?",
+      "mt": "What happens when you double-click the down button?",
+      "en": "What will happen when you press twice the down button?",
+      "chrf": 52.59
+    },
+    {
+      "qid": "mpdocvqa-65420-hi",
+      "hi": "आटे के लिए कैलोरी सेवन कितना है?",
+      "mt": "How much is the calorie intake for flour?",
+      "en": "What is the calories intake for Atta?",
+      "chrf": 52.75
+    },
+    {
+      "qid": "mpdocvqa-5626-hi",
+      "hi": "Will Steger का संपर्क नंबर क्या है?",
+      "mt": "What is Will Steger's contact number?",
+      "en": "What is the contact no of Will Steger?",
+      "chrf": 53.13
+    },
+    {
+      "qid": "c010-hi",
+      "hi": "मेडिकल वैल्यू टूरिज़्म को बढ़ावा देने के लिए प्रस्तावित योजना राज्यों को कितने क्षेत्रीय मेडिकल हब स्थापित करने में मदद करेगी?",
+      "mt": "The proposed scheme for promotion of medical value tourism will help the states to set up how many regional medical hubs?",
+      "en": "How many Regional Medical Hubs will the proposed scheme help States establish to promote medical value tourism?",
+      "chrf": 53.33
+    }
+  ]
+}
