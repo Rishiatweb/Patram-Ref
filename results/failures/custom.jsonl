@@ -1,0 +1,8 @@
+{"qid": "c003", "category": "chart", "label": "answer_error_value_in_text", "anls": 0.0, "gold": ["15 paise", "15"], "answer": "10.37"}
+{"qid": "c004", "category": "chart", "label": "answer_error_value_in_text", "anls": 0.0, "gold": ["18 paise", "18"], "answer": "2000"}
+{"qid": "c005", "category": "chart", "label": "answer_error_value_in_text", "anls": 0.0, "gold": ["20 paise", "20"], "answer": "20 paise per rupee"}
+{"qid": "c007", "category": "table", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["₹2,18,613 crore", "2,18,613 crore", "218613"], "answer": "523846"}
+{"qid": "c008", "category": "multi_page", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["₹53,47,315 crore; 24 paise", "53,47,315 crore and 24 paise"], "answer": "24 paise per rupee of receipts"}
+{"qid": "c019", "category": "table", "label": "wrong_abstention", "anls": 0.0, "gold": ["34.9 per cent", "34.9%"], "answer": "NOT FOUND"}
+{"qid": "c029", "category": "text", "label": "answer_error_value_in_text", "anls": 0.0, "gold": ["56.7%", "56.7 per cent"], "answer": "47.2%"}
+{"qid": "c036", "category": "text", "label": "answer_error_value_in_text", "anls": 0.0, "gold": ["It will be exempt from income tax, and TDS on it will be removed", "exempt from income tax"], "answer": "Exempt"}

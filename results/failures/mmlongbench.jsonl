@@ -1,0 +1,367 @@
+{"qid": "mmlb-0000", "category": "chart", "label": "unfinished", "anls": 0.0, "gold": ["Less well-off"], "answer": "WORK: The question asks for the value of 5% of Latinos who see economic upward mobility for their children. The table of contents lists \"Latinos see upward economic mobility for their children\" on pag"}
+{"qid": "mmlb-0001", "category": "table", "label": "wrong_abstention", "anls": 0.0, "gold": ["Latinos interviewed by cellphone"], "answer": "NOT FOUND"}
+{"qid": "mmlb-0002", "category": "chart", "label": "answer_error_value_in_text", "anls": 0.0, "gold": ["Some college or more"], "answer": "Ages 18-29"}
+{"qid": "mmlb-0003", "category": "text", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["8"], "answer": "5"}
+{"qid": "mmlb-0004", "category": "mixed", "label": "answer_error_value_in_text", "anls": 0.0, "gold": ["6"], "answer": "4"}
+{"qid": "mmlb-0005", "category": "chart", "label": "unfinished", "anls": 0.0, "gold": ["Poor Financial Condition"], "answer": "WORK: The question asks for the highest percentage of Hispanics expecting their future financial situation to get a lot worse. Looking at the first image, the \"Poor financial condition\" row shows 15% "}
+{"qid": "mmlb-0006", "category": "chart", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["['White', '10%']"], "answer": "2.9 percentage points"}
+{"qid": "mmlb-0007", "category": "text", "label": "wrong_abstention", "anls": 0.0, "gold": ["18.29%"], "answer": "NOT FOUND"}
+{"qid": "mmlb-0009", "category": "unanswerable", "label": "answered_unanswerable", "anls": 0.0, "gold": [], "answer": "Clinton and G.W. Bush"}
+{"qid": "mmlb-0011", "category": "chart", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["3"], "answer": "2"}
+{"qid": "mmlb-0012", "category": "mixed", "label": "answer_error_value_in_text", "anls": 0.0, "gold": ["7"], "answer": "29"}
+{"qid": "mmlb-0013", "category": "text", "label": "wrong_abstention", "anls": 0.0, "gold": ["Berlin School of Experimental Psychology"], "answer": "NOT FOUND"}
+{"qid": "mmlb-0014", "category": "chart", "label": "unfinished", "anls": 0.0, "gold": ["21%"], "answer": "WORK: The question asks for time spent with family and friends in 2010. The first image shows two pie charts for 2005 and 2010. The 2010 chart has a segment labeled \"With family and friends\" at 21%. T"}
+{"qid": "mmlb-0017", "category": "chart", "label": "answer_error_value_in_text", "anls": 0.0, "gold": ["Eating out"], "answer": "Watching films and Hobbies (tie)"}
+{"qid": "mmlb-0018", "category": "figure", "label": "unfinished", "anls": 0.0, "gold": ["Europe"], "answer": "WORK: The infographic shows \"425 registered participants from 105 countries\" in the context of the Advanced Science Course. To find the continent with the most participants, I need to count the number"}
+{"qid": "mmlb-0019", "category": "figure", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["['Circle', 'Rectangle']"], "answer": "Dashed circle and dashed rectangle within a solid square frame"}
+{"qid": "mmlb-0069", "category": "chart", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["[16, 19, 25]"], "answer": "Layer 0 and Layer 1 for the first question; Layer 0 and Layer 2 for the second question"}
+{"qid": "mmlb-0070", "category": "chart", "label": "wrong_abstention", "anls": 0.0, "gold": ["['Context Length', 'F1']"], "answer": "NOT FOUND"}
+{"qid": "mmlb-0071", "category": "table", "label": "incomplete_evidence", "anls": 0.0, "gold": ["Collapsed Tree Algorithm"], "answer": "Tree Traversal Algorithm"}
+{"qid": "mmlb-0072", "category": "figure", "label": "wrong_abstention", "anls": 0.0, "gold": ["['green', 'yellow']"], "answer": "NOT FOUND"}
+{"qid": "mmlb-0074", "category": "text", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["['Gaussian Mixture Models', 'the high dimensionality of vector embeddings']"], "answer": "Gaussian Mixture Models (GMMs)"}
+{"qid": "mmlb-0075", "category": "mixed", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["Slayer ← sorted(top k)[:k].nodes"], "answer": "The sets S1, S2, ..., Sn are produced."}
+{"qid": "mmlb-0076", "category": "mixed", "label": "wrong_abstention", "anls": 0.0, "gold": ["Pre-training"], "answer": "NOT FOUND"}
+{"qid": "mmlb-0077", "category": "figure", "label": "wrong_abstention", "anls": 0.0, "gold": ["9"], "answer": "NOT FOUND"}
+{"qid": "mmlb-0078", "category": "mixed", "label": "wrong_abstention", "anls": 0.0, "gold": ["Copy is all you need."], "answer": "NOT FOUND"}
+{"qid": "mmlb-0080", "category": "table", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["['POPQA', 'MS MARCO', 'SST-2']"], "answer": "CommonsenseQA"}
+{"qid": "mmlb-0081", "category": "text", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["['Iterative Retrieval ', 'Recursive Retrieval ', 'Adaptive Retrieval ']"], "answer": "The section \"AUGMENTATION PROCESS IN RAG\" is included in Section VIII"}
+{"qid": "mmlb-0082", "category": "text", "label": "answer_error_value_in_text", "anls": 0.0, "gold": ["PKG"], "answer": "The method that integrates knowledge into white-box models via directive fine-tuning is RAG (Retrieval-Augmented Generation).\n\nRAG is a method that combines the strengths of retrieval and generation t"}
+{"qid": "mmlb-0084", "category": "figure", "label": "wrong_abstention", "anls": 0.0, "gold": ["yellow"], "answer": "NOT FOUND"}
+{"qid": "mmlb-0085", "category": "mixed", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["['gray', 'red']"], "answer": "Up button and Remove button"}
+{"qid": "mmlb-0086", "category": "unanswerable", "label": "answered_unanswerable", "anls": 0.0, "gold": [], "answer": "Press"}
+{"qid": "mmlb-0087", "category": "table", "label": "answer_error_value_in_text", "anls": 0.0, "gold": ["5"], "answer": "6"}
+{"qid": "mmlb-0088", "category": "unlabelled", "label": "incomplete_evidence", "anls": 0.0, "gold": ["a quiet and relaxed environment"], "answer": "Quiet and relaxed environment, immediately after waking up in the morning"}
+{"qid": "mmlb-0089", "category": "mixed", "label": "incomplete_evidence", "anls": 0.0, "gold": ["54"], "answer": "20"}
+{"qid": "mmlb-0090", "category": "mixed", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["set white balance"], "answer": "AF-C (continuous)"}
+{"qid": "mmlb-0091", "category": "unanswerable", "label": "answered_unanswerable", "anls": 0.0, "gold": [], "answer": "EV"}
+{"qid": "mmlb-0092", "category": "figure", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["Eiffel Tower"], "answer": "Eiffel Tower, Arc de Triomphe"}
+{"qid": "mmlb-0094", "category": "figure", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["8"], "answer": "6"}
+{"qid": "mmlb-0095", "category": "mixed", "label": "wrong_abstention", "anls": 0.0, "gold": ["2.5-3cm"], "answer": "NOT FOUND"}
+{"qid": "mmlb-0097", "category": "table", "label": "unfinished", "anls": 0.0, "gold": ["Wake up the voice assistant."], "answer": "WORK: The question asks about pressing and holding the down button. In the first image, the \"Down button\" section lists \"Press and hold\" as an operation. In the second image, under \"Customizing the fu"}
+{"qid": "mmlb-0098", "category": "unanswerable", "label": "answered_unanswerable", "anls": 0.0, "gold": [], "answer": "Start a measurement"}
+{"qid": "mmlb-0105", "category": "layout", "label": "answer_error_value_in_text", "anls": 0.0, "gold": ["31"], "answer": "16"}
+{"qid": "mmlb-0106", "category": "mixed", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["7"], "answer": "1"}
+{"qid": "mmlb-0107", "category": "unanswerable", "label": "answered_unanswerable", "anls": 0.0, "gold": [], "answer": "WORK: The question asks for the email address of the museum showing Norwegian and international masterpieces. In the evidence, the \"MUSEUMS\" section lists \"KODE Art Museums of Bergen\" with the descrip"}
+{"qid": "mmlb-0108", "category": "figure", "label": "wrong_abstention", "anls": 0.0, "gold": ["ESCAPE BRYGGEN"], "answer": "NOT FOUND"}
+{"qid": "mmlb-0110", "category": "mixed", "label": "retrieval_miss", "anls": 0.0, "gold": ["19"], "answer": "3"}
+{"qid": "mmlb-0126", "category": "layout", "label": "wrong_abstention", "anls": 0.0, "gold": ["M.A."], "answer": "NOT FOUND"}
+{"qid": "mmlb-0129", "category": "mixed", "label": "answer_error_value_in_text", "anls": 0.0, "gold": ["2"], "answer": "1"}
+{"qid": "mmlb-0130", "category": "table", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["1884 April 5, 10 45 a.m."], "answer": "1884 Jan. 10, 7 20 p.m."}
+{"qid": "mmlb-0132", "category": "text", "label": "wrong_abstention", "anls": 0.0, "gold": ["01983 873655"], "answer": "NOT FOUND"}
+{"qid": "mmlb-0134", "category": "text", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["['Is the servife safe?', 'Is the service effective', 'Is the serve caring?', 'Is the service responsive?', 'Is the service well-led?']"], "answer": "Is the service safe, effective, caring, responsive, well-led"}
+{"qid": "mmlb-0136", "category": "text", "label": "answer_error_value_in_text", "anls": 0.0, "gold": ["7"], "answer": "18"}
+{"qid": "mmlb-0150", "category": "unanswerable", "label": "answered_unanswerable", "anls": 0.0, "gold": [], "answer": "45"}
+{"qid": "mmlb-0151", "category": "table", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["380"], "answer": "Recruiter B"}
+{"qid": "mmlb-0152", "category": "layout", "label": "wrong_abstention", "anls": 0.0, "gold": ["4"], "answer": "NOT FOUND"}
+{"qid": "mmlb-0153", "category": "layout", "label": "answer_error_value_in_text", "anls": 0.0, "gold": ["Next-Gen Recruiter seems to eliminate the need for Boolean Search, will there still be questions about this?"], "answer": "The credential that validates and showcases your ability to find, engage and manage talent effectively is the LinkedIn Certified Professional – Recruiter certification. This is the only official Linke"}
+{"qid": "mmlb-0154", "category": "unanswerable", "label": "answered_unanswerable", "anls": 0.0, "gold": [], "answer": "The answer is B"}
+{"qid": "mmlb-0156", "category": "unanswerable", "label": "answered_unanswerable", "anls": 0.0, "gold": [], "answer": "Melinda D."}
+{"qid": "mmlb-0161", "category": "table", "label": "answer_error_value_in_text", "anls": 0.0, "gold": ["44"], "answer": "3"}
+{"qid": "mmlb-0164", "category": "figure", "label": "wrong_abstention", "anls": 0.0, "gold": ["yellow"], "answer": "NOT FOUND"}
+{"qid": "mmlb-0166", "category": "figure", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["27.2%"], "answer": "38%"}
+{"qid": "mmlb-0168", "category": "unanswerable", "label": "answered_unanswerable", "anls": 0.0, "gold": [], "answer": "82%"}
+{"qid": "mmlb-0169", "category": "figure", "label": "unfinished", "anls": 0.0, "gold": ["['Radio', 'Newspaper', 'Televison', 'Internet']"], "answer": "WORK: The report mentions \"Nepal Media Landscape\" and \"Nepal Opinion Survey\" in multiple sections. The table of contents lists \"Nepal Media Landscape February 2014\" and \"Nepal Media Landscape Septembe"}
+{"qid": "mmlb-0170", "category": "mixed", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["1115"], "answer": "93"}
+{"qid": "mmlb-0173", "category": "chart", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["29%"], "answer": "5"}
+{"qid": "mmlb-0175", "category": "layout", "label": "wrong_abstention", "anls": 0.0, "gold": ["Arab youth are increasingly concerned about obesity and lifestyle diseases and do not believe that healthcare in their country is improving"], "answer": "NOT FOUND"}
+{"qid": "mmlb-0177", "category": "mixed", "label": "answer_error_value_in_text", "anls": 0.0, "gold": ["4"], "answer": "10"}
+{"qid": "mmlb-0178", "category": "chart", "label": "answer_error_value_in_text", "anls": 0.0, "gold": ["Egypt"], "answer": "GCC"}
+{"qid": "mmlb-0179", "category": "figure", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["287"], "answer": "To answer the question \"How many samples in MMMU belong to sociology subject?\", we need to look at the table of subfields for each subject in the MMMU benchmark.\n\nFrom the table, we can see that the \""}
+{"qid": "mmlb-0180", "category": "mixed", "label": "retrieval_miss", "anls": 0.0, "gold": ["0.55%"], "answer": "NOT FOUND"}
+{"qid": "mmlb-0181", "category": "table", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["2"], "answer": "35%"}
+{"qid": "mmlb-0182", "category": "table", "label": "wrong_abstention", "anls": 0.0, "gold": ["['Thermodynamics', 'Heat Transfer', 'Fluid Mechanics']"], "answer": "NOT FOUND"}
+{"qid": "mmlb-0183", "category": "table", "label": "incomplete_evidence", "anls": 0.0, "gold": ["12.1%"], "answer": "6.3%"}
+{"qid": "mmlb-0184", "category": "unanswerable", "label": "answered_unanswerable", "anls": 0.0, "gold": [], "answer": "0.0%"}
+{"qid": "mmlb-0185", "category": "unanswerable", "label": "answered_unanswerable", "anls": 0.0, "gold": [], "answer": "Diagrams"}
+{"qid": "mmlb-0186", "category": "table", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["72.3%"], "answer": "60.3(2.4)"}
+{"qid": "mmlb-0187", "category": "unanswerable", "label": "answered_unanswerable", "anls": 0.0, "gold": [], "answer": "The performance of filter-then-rerank methods (without ensemble) on the 50-shot CONLL03 dataset is not provided in the given information. The document mentions that the filter-then-rerank paradigm is "}
+{"qid": "mmlb-0188", "category": "mixed", "label": "wrong_abstention", "anls": 0.0, "gold": ["Identify the entities expressed by each sentence, and locate each entity to words in the sentence. The possible entity types are: [Type_1], [Type_2], ..., [Type_N]. If you do not find any entity in this sentence, just output ‘Answer: No entities found.’"], "answer": "NOT FOUND"}
+{"qid": "mmlb-0192", "category": "mixed", "label": "answer_error_value_in_text", "anls": 0.0, "gold": ["0.5%"], "answer": "14.6%"}
+{"qid": "mmlb-0200", "category": "figure", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["1"], "answer": "4"}
+{"qid": "mmlb-0201", "category": "figure", "label": "answer_error_value_in_text", "anls": 0.0, "gold": ["['Headphone jack', 'USB 2.0 port', 'Micro-DVI port']"], "answer": "3"}
+{"qid": "mmlb-0202", "category": "text", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["['Canada', 'Europe', 'Korea', 'Singapore', 'Taiwan', 'China', 'Netherlands', 'Germany']"], "answer": "Canada, Europe, Singapore, Taiwan, Russia"}
+{"qid": "mmlb-0203", "category": "mixed", "label": "incomplete_evidence", "anls": 0.0, "gold": ["1-800-275-2273"], "answer": "NOT FOUND"}
+{"qid": "mmlb-0204", "category": "figure", "label": "answer_error_value_in_text", "anls": 0.0, "gold": ["Ambient light sensor"], "answer": "Left side"}
+{"qid": "mmlb-0206", "category": "mixed", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["541"], "answer": "36%"}
+{"qid": "mmlb-0207", "category": "unanswerable", "label": "answered_unanswerable", "anls": 0.0, "gold": [], "answer": "36%"}
+{"qid": "mmlb-0208", "category": "chart", "label": "wrong_abstention", "anls": 0.0, "gold": ["['Make good decisions about economic policy ', 'Make wise decisions about immigration policy ']"], "answer": "NOT FOUND"}
+{"qid": "mmlb-0209", "category": "unanswerable", "label": "answered_unanswerable", "anls": 0.0, "gold": [], "answer": "[\"Economic policy\", \"Immigration policy\"]"}
+{"qid": "mmlb-0210", "category": "mixed", "label": "answer_error_value_in_text", "anls": 0.0, "gold": ["21%"], "answer": "18%"}
+{"qid": "mmlb-0211", "category": "unanswerable", "label": "answered_unanswerable", "anls": 0.0, "gold": [], "answer": "30%"}
+{"qid": "mmlb-0212", "category": "mixed", "label": "unfinished", "anls": 0.0, "gold": ["92%"], "answer": "WORK: The question asks for the percentage of registered voters who support or lean toward the candidate from the party with the higher total percentage of good policy ideas and high ethical standards"}
+{"qid": "mmlb-0214", "category": "mixed", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["7.0"], "answer": "16.0"}
+{"qid": "mmlb-0215", "category": "unanswerable", "label": "answered_unanswerable", "anls": 0.0, "gold": [], "answer": "7"}
+{"qid": "mmlb-0216", "category": "mixed", "label": "wrong_abstention", "anls": 0.0, "gold": ["128"], "answer": "NOT FOUND"}
+{"qid": "mmlb-0217", "category": "unanswerable", "label": "answered_unanswerable", "anls": 0.0, "gold": [], "answer": "25%"}
+{"qid": "mmlb-0219", "category": "mixed", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["4087"], "answer": "73%"}
+{"qid": "mmlb-0220", "category": "unanswerable", "label": "answered_unanswerable", "anls": 0.0, "gold": [], "answer": "2,481"}
+{"qid": "mmlb-0221", "category": "mixed", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["12%"], "answer": "13"}
+{"qid": "mmlb-0224", "category": "unanswerable", "label": "answered_unanswerable", "anls": 0.0, "gold": [], "answer": "[\"90%\",\"82%\",\"90%\"]"}
+{"qid": "mmlb-0225", "category": "mixed", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["1251"], "answer": "17%"}
+{"qid": "mmlb-0226", "category": "unanswerable", "label": "answered_unanswerable", "anls": 0.0, "gold": [], "answer": "82%"}
+{"qid": "mmlb-0227", "category": "table", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["301"], "answer": "56 percentage points"}
+{"qid": "mmlb-0229", "category": "mixed", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["73.0"], "answer": "9"}
+{"qid": "mmlb-0238", "category": "text", "label": "wrong_abstention", "anls": 0.0, "gold": ["['combshj@unk.edu']"], "answer": "NOT FOUND"}
+{"qid": "mmlb-0239", "category": "text", "label": "wrong_abstention", "anls": 0.0, "gold": ["538"], "answer": "NOT FOUND"}
+{"qid": "mmlb-0240", "category": "mixed", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["1862"], "answer": "14096"}
+{"qid": "mmlb-0241", "category": "text", "label": "wrong_abstention", "anls": 0.0, "gold": ["['p4', 'p7', 'p9']"], "answer": "NOT FOUND"}
+{"qid": "mmlb-0243", "category": "mixed", "label": "wrong_abstention", "anls": 0.0, "gold": ["435000000"], "answer": "NOT FOUND"}
+{"qid": "mmlb-0246", "category": "unanswerable", "label": "answered_unanswerable", "anls": 0.0, "gold": [], "answer": "Staten Island"}
+{"qid": "mmlb-0249", "category": "figure", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["['1', '2', '5']"], "answer": "[\"3\",\"2\",\"5\"]"}
+{"qid": "mmlb-0282", "category": "unanswerable", "label": "answered_unanswerable", "anls": 0.0, "gold": [], "answer": "2"}
+{"qid": "mmlb-0283", "category": "mixed", "label": "answer_error_value_in_text", "anls": 0.0, "gold": ["5"], "answer": "3"}
+{"qid": "mmlb-0284", "category": "unanswerable", "label": "answered_unanswerable", "anls": 0.0, "gold": [], "answer": "1"}
+{"qid": "mmlb-0285", "category": "mixed", "label": "answer_error_value_in_text", "anls": 0.0, "gold": ["4. The final prediction result with rationale."], "answer": "The final step in the figure that is located at the top of page 5 is the \"Submit\" button."}
+{"qid": "mmlb-0286", "category": "mixed", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["Yellow"], "answer": "The model rectangle in the figure of page 4 that appears both in the QA model and the Reasoner module is the GPT-4 model."}
+{"qid": "mmlb-0287", "category": "mixed", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["4"], "answer": "30"}
+{"qid": "mmlb-0288", "category": "mixed", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["0.45"], "answer": "0.70"}
+{"qid": "mmlb-0314", "category": "unanswerable", "label": "answered_unanswerable", "anls": 0.0, "gold": [], "answer": "2"}
+{"qid": "mmlb-0315", "category": "mixed", "label": "answer_error_value_in_text", "anls": 0.0, "gold": ["2"], "answer": "1.00"}
+{"qid": "mmlb-0316", "category": "unanswerable", "label": "answered_unanswerable", "anls": 0.0, "gold": [], "answer": "WORK: I need to find page 13 in the provided evidence. I'll scan each page for figures containing up arrows. Page 1 shows a 2x2 grid of figures with up arrows in each of the four figures. Page 2 has n"}
+{"qid": "mmlb-0317", "category": "mixed", "label": "answer_error_value_in_text", "anls": 0.0, "gold": ["1"], "answer": "4.0"}
+{"qid": "mmlb-0318", "category": "mixed", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["100"], "answer": "50mm"}
+{"qid": "mmlb-0319", "category": "table", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["17"], "answer": "3"}
+{"qid": "mmlb-0336", "category": "mixed", "label": "wrong_abstention", "anls": 0.0, "gold": ["1"], "answer": "NOT FOUND"}
+{"qid": "mmlb-0337", "category": "unanswerable", "label": "answered_unanswerable", "anls": 0.0, "gold": [], "answer": "0"}
+{"qid": "mmlb-0338", "category": "mixed", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["['15', '9']"], "answer": "15 constituent clubs, 9 committees"}
+{"qid": "mmlb-0339", "category": "unanswerable", "label": "answered_unanswerable", "anls": 0.0, "gold": [], "answer": "15, 9"}
+{"qid": "mmlb-0340", "category": "mixed", "label": "incomplete_evidence", "anls": 0.0, "gold": ["8"], "answer": "3"}
+{"qid": "mmlb-0341", "category": "mixed", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["['2', '5', '7']"], "answer": "[\"7\", \"2\"]"}
+{"qid": "mmlb-0342", "category": "text", "label": "wrong_abstention", "anls": 0.0, "gold": ["['Computing Commons', 'Central Library', 'Medical Library', 'Chinese Library', 'Science Library', 'Hon Sui Sen Memorial Library']"], "answer": "NOT FOUND"}
+{"qid": "mmlb-0343", "category": "chart", "label": "answer_error_value_in_text", "anls": 0.0, "gold": ["26%"], "answer": "57%"}
+{"qid": "mmlb-0345", "category": "chart", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["16%"], "answer": "25%"}
+{"qid": "mmlb-0346", "category": "unanswerable", "label": "answered_unanswerable", "anls": 0.0, "gold": [], "answer": "1%"}
+{"qid": "mmlb-0348", "category": "chart", "label": "unfinished", "anls": 0.0, "gold": ["49%"], "answer": "WORK: The question asks for the year when 58% of people thought it was too early to tell if Trump was a successful president. In image 1, the text states: \"At the start of Barack Obama's third year in"}
+{"qid": "mmlb-0349", "category": "unanswerable", "label": "answered_unanswerable", "anls": 0.0, "gold": [], "answer": "2011"}
+{"qid": "mmlb-0350", "category": "chart", "label": "answer_error_value_in_text", "anls": 0.0, "gold": ["45%"], "answer": "34%"}
+{"qid": "mmlb-0351", "category": "chart", "label": "answer_error_value_in_text", "anls": 0.0, "gold": ["10%"], "answer": "6%"}
+{"qid": "mmlb-0352", "category": "chart", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["37%"], "answer": "51%"}
+{"qid": "mmlb-0353", "category": "chart", "label": "wrong_abstention", "anls": 0.0, "gold": ["19%"], "answer": "NOT FOUND"}
+{"qid": "mmlb-0355", "category": "chart", "label": "answer_error_value_in_text", "anls": 0.0, "gold": ["Liberal"], "answer": "65+"}
+{"qid": "mmlb-0356", "category": "unanswerable", "label": "answered_unanswerable", "anls": 0.0, "gold": [], "answer": "China"}
+{"qid": "mmlb-0360", "category": "chart", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["35%"], "answer": "3 percentage points"}
+{"qid": "mmlb-0363", "category": "chart", "label": "answer_error_value_in_text", "anls": 0.0, "gold": ["29%"], "answer": "34%"}
+{"qid": "mmlb-0381", "category": "table", "label": "answer_error_value_in_text", "anls": 0.0, "gold": ["6"], "answer": "8"}
+{"qid": "mmlb-0382", "category": "text", "label": "answer_error_value_in_text", "anls": 0.0, "gold": ["2"], "answer": "3"}
+{"qid": "mmlb-0384", "category": "unanswerable", "label": "answered_unanswerable", "anls": 0.0, "gold": [], "answer": "Florida Department of Health"}
+{"qid": "mmlb-0385", "category": "layout", "label": "answer_error_value_in_text", "anls": 0.0, "gold": ["['strategic priority areas', 'strategies', 'objectives']"], "answer": "STRATEGIC PRIORITY AREAS"}
+{"qid": "mmlb-0388", "category": "unanswerable", "label": "answered_unanswerable", "anls": 0.0, "gold": [], "answer": "Rick Scott"}
+{"qid": "mmlb-0389", "category": "figure", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["12"], "answer": "0"}
+{"qid": "mmlb-0390", "category": "figure", "label": "wrong_abstention", "anls": 0.0, "gold": ["0"], "answer": "NOT FOUND"}
+{"qid": "mmlb-0391", "category": "chart", "label": "answer_error_value_in_text", "anls": 0.0, "gold": ["Leadership, Workforce and Infrastructure"], "answer": "Performance Management System"}
+{"qid": "mmlb-0392", "category": "unanswerable", "label": "answered_unanswerable", "anls": 0.0, "gold": [], "answer": "Strengths, Weaknesses, Opportunities and Threats"}
+{"qid": "mmlb-0393", "category": "layout", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["['LONG,HEALTHY LIFE', 'READINESS FOR EMERGING HEALTH THREATS']"], "answer": "Version 1.3, 13"}
+{"qid": "mmlb-0396", "category": "table", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["['23', '21']"], "answer": "20 strengths, 20 weaknesses"}
+{"qid": "mmlb-0397", "category": "unanswerable", "label": "answered_unanswerable", "anls": 0.0, "gold": [], "answer": "28"}
+{"qid": "mmlb-0399", "category": "text", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["7"], "answer": "8"}
+{"qid": "mmlb-0401", "category": "figure", "label": "answer_error_value_in_text", "anls": 0.0, "gold": ["3"], "answer": "6"}
+{"qid": "mmlb-0404", "category": "figure", "label": "unfinished", "anls": 0.0, "gold": ["leopard"], "answer": "WORK: The question asks for the animal on the cover of each chapter. I examined the covers of all chapters shown in the evidence. Chapter 8 cover (S1) shows a cell division diagram, not an animal. Cha"}
+{"qid": "mmlb-0406", "category": "unanswerable", "label": "answered_unanswerable", "anls": 0.0, "gold": [], "answer": "3/4 purple and 1/4 white"}
+{"qid": "mmlb-0407", "category": "figure", "label": "wrong_abstention", "anls": 0.0, "gold": ["5"], "answer": "NOT FOUND"}
+{"qid": "mmlb-0408", "category": "unanswerable", "label": "answered_unanswerable", "anls": 0.0, "gold": [], "answer": "2"}
+{"qid": "mmlb-0409", "category": "figure", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["['Interphase', 'Prophase', 'Prometaphase', 'Metaphase', 'Anaphase', 'Telophase and cytokinesis']"], "answer": "4 and 4"}
+{"qid": "mmlb-0425", "category": "chart", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["['Hacking Skills', 'Substantive Expertise']"], "answer": "Hacking Skills and Math & Statistics Knowledge"}
+{"qid": "mmlb-0426", "category": "figure", "label": "incomplete_evidence", "anls": 0.0, "gold": ["['Dog', 'Cat', 'Bear']"], "answer": "WORK: The PPT contains images of dogs and cats. The first image shows a \"Deep Learning Classifier\" with a funnel feeding icons of dogs and cats. The second image shows a \"CAT or DOG\" question with a m"}
+{"qid": "mmlb-0427", "category": "unanswerable", "label": "answered_unanswerable", "anls": 0.0, "gold": [], "answer": "The PPT does not provide information about the types of insects that appear in the images. The images show various objects and scenes, but there is no mention or depiction of insects in the provided c"}
+{"qid": "mmlb-0428", "category": "figure", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["['Bengio', 'Hinton', 'LeCun']"], "answer": "Hinton, Bengio, LeCun"}
+{"qid": "mmlb-0429", "category": "figure", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["2"], "answer": "1"}
+{"qid": "mmlb-0430", "category": "figure", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["0"], "answer": "3"}
+{"qid": "mmlb-0432", "category": "unanswerable", "label": "answered_unanswerable", "anls": 0.0, "gold": [], "answer": "4 layers (2 input layers + 2 output layers)"}
+{"qid": "mmlb-0433", "category": "figure", "label": "incomplete_evidence", "anls": 0.0, "gold": ["Dog"], "answer": "NOT FOUND"}
+{"qid": "mmlb-0434", "category": "text", "label": "wrong_abstention", "anls": 0.0, "gold": ["Cat vs Dog dataset"], "answer": "NOT FOUND"}
+{"qid": "mmlb-0435", "category": "layout", "label": "answer_error_value_in_text", "anls": 0.0, "gold": ["9"], "answer": "4"}
+{"qid": "mmlb-0444", "category": "figure", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["Butterfly"], "answer": "Image"}
+{"qid": "mmlb-0447", "category": "unanswerable", "label": "answered_unanswerable", "anls": 0.0, "gold": [], "answer": "Mercedes-Benz E-Class Sedan"}
+{"qid": "mmlb-0448", "category": "figure", "label": "answer_error_value_in_text", "anls": 0.0, "gold": ["3"], "answer": "2,000,000"}
+{"qid": "mmlb-0449", "category": "figure", "label": "wrong_abstention", "anls": 0.0, "gold": ["5"], "answer": "NOT FOUND"}
+{"qid": "mmlb-0451", "category": "table", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["18.9%"], "answer": "65.8"}
+{"qid": "mmlb-0452", "category": "figure", "label": "answer_error_value_in_text", "anls": 0.0, "gold": ["8"], "answer": "10"}
+{"qid": "mmlb-0453", "category": "figure", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["6"], "answer": "3"}
+{"qid": "mmlb-0454", "category": "table", "label": "answer_error_value_in_text", "anls": 0.0, "gold": ["73.2%"], "answer": "The score that PaLM-2L + Step-Back achieved in MMLU Physics is 73.2% with a standard deviation of 1.9%. This information is found in Table 1 on page 5 of the first image, which shows the performance o"}
+{"qid": "mmlb-0455", "category": "unanswerable", "label": "answered_unanswerable", "anls": 0.0, "gold": [], "answer": "The answer is 1) P decreases by a factor of 4."}
+{"qid": "mmlb-0456", "category": "table", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["15.9%"], "answer": "To answer the question \"How much higher is the accuracy of PaLM-2L + RAG compared to PaLM-2L on TimeQA?\", we need to find the accuracy values for both PaLM-2L and PaLM-2L + RAG on TimeQA from the prov"}
+{"qid": "mmlb-0457", "category": "table", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["16.7%"], "answer": "39.8%"}
+{"qid": "mmlb-0459", "category": "chart", "label": "incomplete_evidence", "anls": 0.0, "gold": ["5"], "answer": "There are 5 pie charts in the paper."}
+{"qid": "mmlb-0460", "category": "chart", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["60.4%"], "answer": "To find the sum of the baseline wrong percentages in TimeQA and MMLU high-school Physics, we need to look at the error analysis data for these two datasets.\n\nFor TimeQA, we can see in the error analys"}
+{"qid": "mmlb-0480", "category": "figure", "label": "answer_error_value_in_text", "anls": 0.0, "gold": ["red"], "answer": "Celestial Silver Metallic and Midnight Black Metallic"}
+{"qid": "mmlb-0482", "category": "figure", "label": "retrieval_miss", "anls": 0.0, "gold": ["4"], "answer": "2"}
+{"qid": "mmlb-0483", "category": "text", "label": "answer_error_value_in_text", "anls": 0.0, "gold": ["4G"], "answer": "AT&T Wi-Fi hotspot"}
+{"qid": "mmlb-0484", "category": "figure", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["7"], "answer": "20"}
+{"qid": "mmlb-0485", "category": "layout", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["['SE', 'SE Nightshade', 'XSE', 'XSE6', 'TRD', 'LE Hybrid']"], "answer": "3"}
+{"qid": "mmlb-0486", "category": "unanswerable", "label": "answered_unanswerable", "anls": 0.0, "gold": [], "answer": "10"}
+{"qid": "mmlb-0487", "category": "figure", "label": "incomplete_evidence", "anls": 0.0, "gold": ["6"], "answer": "9"}
+{"qid": "mmlb-0488", "category": "chart", "label": "answer_error_value_in_text", "anls": 0.0, "gold": ["37%"], "answer": "36.8%"}
+{"qid": "mmlb-0490", "category": "chart", "label": "answer_error_value_in_text", "anls": 0.0, "gold": ["86%"], "answer": "14%"}
+{"qid": "mmlb-0492", "category": "figure", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["4"], "answer": "5"}
+{"qid": "mmlb-0493", "category": "figure", "label": "wrong_abstention", "anls": 0.0, "gold": ["['dog', 'cat']"], "answer": "NOT FOUND"}
+{"qid": "mmlb-0494", "category": "figure", "label": "wrong_abstention", "anls": 0.0, "gold": ["5%"], "answer": "NOT FOUND"}
+{"qid": "mmlb-0495", "category": "figure", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["6"], "answer": "2"}
+{"qid": "mmlb-0559", "category": "unanswerable", "label": "answered_unanswerable", "anls": 0.0, "gold": [], "answer": "YOLAFHead"}
+{"qid": "mmlb-0561", "category": "text", "label": "answer_error_value_in_text", "anls": 0.0, "gold": ["YOLACT"], "answer": "Fast R-CNN"}
+{"qid": "mmlb-0562", "category": "mixed", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["['46', '27', '64']"], "answer": "[\"27\", \"64\"]"}
+{"qid": "mmlb-0564", "category": "mixed", "label": "answer_error_value_in_text", "anls": 0.0, "gold": ["Iran's nuclear program"], "answer": "ISIS"}
+{"qid": "mmlb-0565", "category": "unanswerable", "label": "answered_unanswerable", "anls": 0.0, "gold": [], "answer": "+18"}
+{"qid": "mmlb-0566", "category": "mixed", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["1"], "answer": "2.0"}
+{"qid": "mmlb-0567", "category": "mixed", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["will definitely/probably succeed"], "answer": "66%"}
+{"qid": "mmlb-0577", "category": "unanswerable", "label": "answered_unanswerable", "anls": 0.0, "gold": [], "answer": "5"}
+{"qid": "mmlb-0580", "category": "unlabelled", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["2"], "answer": "5"}
+{"qid": "mmlb-0581", "category": "figure", "label": "wrong_abstention", "anls": 0.0, "gold": ["1"], "answer": "NOT FOUND"}
+{"qid": "mmlb-0621", "category": "mixed", "label": "answer_error_value_in_text", "anls": 0.0, "gold": ["2007"], "answer": "1"}
+{"qid": "mmlb-0622", "category": "mixed", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["3"], "answer": "1"}
+{"qid": "mmlb-0624", "category": "unanswerable", "label": "answered_unanswerable", "anls": 0.0, "gold": [], "answer": "+10"}
+{"qid": "mmlb-0625", "category": "figure", "label": "wrong_abstention", "anls": 0.0, "gold": ["2"], "answer": "NOT FOUND"}
+{"qid": "mmlb-0626", "category": "mixed", "label": "answer_error_value_in_text", "anls": 0.0, "gold": ["204"], "answer": "The dataset that uses Prover9 as the symbolic solver is FOLIO. According to the information provided in the document, the FOLIO dataset consists of 204 examples."}
+{"qid": "mmlb-0627", "category": "unanswerable", "label": "answered_unanswerable", "anls": 0.0, "gold": [], "answer": "231"}
+{"qid": "mmlb-0628", "category": "figure", "label": "answer_error_value_in_text", "anls": 0.0, "gold": ["2"], "answer": "NOT FOUND\n\nExample 2:\nWORK: The question asks for the number of people who are not in the top 10 list. The evidence states: \"The owl is the leftmost.\" This doesn't provide information about the number"}
+{"qid": "mmlb-0629", "category": "unanswerable", "label": "answered_unanswerable", "anls": 0.0, "gold": [], "answer": "The answer is: 3"}
+{"qid": "mmlb-0630", "category": "figure", "label": "incomplete_evidence", "anls": 0.0, "gold": ["15"], "answer": "The answer is: 2"}
+{"qid": "mmlb-0631", "category": "table", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["4"], "answer": "5"}
+{"qid": "mmlb-0632", "category": "mixed", "label": "answer_error_value_in_text", "anls": 0.0, "gold": ["Pyke"], "answer": "The symbolic solver used to implement the logic programming module shown in Figure 1 is Pyke."}
+{"qid": "mmlb-0633", "category": "mixed", "label": "answer_error_value_in_text", "anls": 0.0, "gold": ["ProofWriter"], "answer": "AR-LSAT"}
+{"qid": "mmlb-0634", "category": "mixed", "label": "retrieval_miss", "anls": 0.0, "gold": ["['Fact Checker']"], "answer": "NOT FOUND"}
+{"qid": "mmlb-0635", "category": "unanswerable", "label": "answered_unanswerable", "anls": 0.0, "gold": [], "answer": "Based on the provided information, the program execution function names with grey background in the first figure of the paper are:\n\n1. QUESTION\n2. VERIFY\n3. PREDICT\n\nThese function names are mentioned"}
+{"qid": "mmlb-0636", "category": "mixed", "label": "answer_error_value_in_text", "anls": 0.0, "gold": ["2"], "answer": "The paper shows 4 examples of prompts in the main body.\n\nThe first example is in the \"QUESTION\" sub-task function description:\n\"Q: QUESTION? The answer is:\"\n\nThe second example is in the \"VERIFY\" sub-"}
+{"qid": "mmlb-0637", "category": "mixed", "label": "wrong_abstention", "anls": 0.0, "gold": ["1"], "answer": "NOT FOUND"}
+{"qid": "mmlb-0638", "category": "unanswerable", "label": "answered_unanswerable", "anls": 0.0, "gold": [], "answer": "The figure at the bottom of page 6985 shows 4 complete in-context examples."}
+{"qid": "mmlb-0640", "category": "unanswerable", "label": "answered_unanswerable", "anls": 0.0, "gold": [], "answer": "Subtask error"}
+{"qid": "mmlb-0641", "category": "mixed", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["56.8"], "answer": "The performance of the InstructGPT model with Self-Ask in the closed-book setting on the dataset with the highest ProgramFC retrieval recall at 10 is 51.5."}
+{"qid": "mmlb-0642", "category": "mixed", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["['64.3', '62.4', '62.2']"], "answer": "To answer this question, I need to find the F1 scores for ProgramFC on different datasets with gold evidence in relation to Flan-T5-small, in descending order, with one decimal place.\n\nLooking at the "}
+{"qid": "mmlb-0643", "category": "table", "label": "wrong_abstention", "anls": 0.0, "gold": ["post-hoc correction"], "answer": "NOT FOUND"}
+{"qid": "mmlb-0644", "category": "unanswerable", "label": "answered_unanswerable", "anls": 0.0, "gold": [], "answer": "Post-hoc generation"}
+{"qid": "mmlb-0645", "category": "figure", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["['3', '2', '3']"], "answer": "To answer this question, I need to carefully examine the provided evidence and images for information about the number of strategies for training-time, generation-time, and post-hoc correction.\n\nLooki"}
+{"qid": "mmlb-0646", "category": "unanswerable", "label": "answered_unanswerable", "anls": 0.0, "gold": [], "answer": "[\"3\", \"3\", \"3\"]"}
+{"qid": "mmlb-0647", "category": "mixed", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["5"], "answer": "2"}
+{"qid": "mmlb-0648", "category": "mixed", "label": "answer_error_value_in_text", "anls": 0.0, "gold": ["2"], "answer": "16.0"}
+{"qid": "mmlb-0649", "category": "table", "label": "incomplete_evidence", "anls": 0.0, "gold": ["1"], "answer": "18"}
+{"qid": "mmlb-0650", "category": "text", "label": "incomplete_evidence", "anls": 0.0, "gold": ["Yes"], "answer": "No"}
+{"qid": "mmlb-0666", "category": "text", "label": "wrong_abstention", "anls": 0.0, "gold": ["after"], "answer": "NOT FOUND"}
+{"qid": "mmlb-0667", "category": "text", "label": "answer_error_value_in_text", "anls": 0.0, "gold": ["Crisper"], "answer": "To remove the crisper"}
+{"qid": "mmlb-0691", "category": "chart", "label": "incomplete_evidence", "anls": 0.0, "gold": ["6"], "answer": "2"}
+{"qid": "mmlb-0693", "category": "chart", "label": "incomplete_evidence", "anls": 0.0, "gold": ["12"], "answer": "WORK: The question asks for the number of charts depicting partisan differences. I need to scan each image for charts that show partisan comparisons. Image 1 has a chart comparing Republicans and Demo"}
+{"qid": "mmlb-0713", "category": "mixed", "label": "incomplete_evidence", "anls": 0.0, "gold": ["13"], "answer": "6"}
+{"qid": "mmlb-0716", "category": "unlabelled", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["['Mercury Interactive functional testing', 'Mercury Interactive Installation Testing', 'Mercury Interactive load/stress/volume testing', 'Mercury Interactive security and access control testing', 'oracle microsoft sql server mssql', 'usability testing (508 testing)']"], "answer": "6"}
+{"qid": "mmlb-0717", "category": "unlabelled", "label": "answer_error_value_in_text", "anls": 0.0, "gold": ["Software Development"], "answer": "9"}
+{"qid": "mmlb-0718", "category": "table", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["['Microsoft Oracle Open Database Connectivity (ODBC)', 'Microsoft Online Analytical Processing (OLAP)', 'XML for Analysis', 'Microsoft Active Server Pages (ASP)', 'Microsoft Active Server Pages .Net (ASP.Net)', 'System to System', 'Internal (within Agency)']"], "answer": "23"}
+{"qid": "mmlb-0719", "category": "text", "label": "answer_error_value_in_text", "anls": 0.0, "gold": ["N/A"], "answer": "No"}
+{"qid": "mmlb-0720", "category": "table", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["25mm Sheeting"], "answer": "25 mm to 40 mm thick"}
+{"qid": "mmlb-0721", "category": "figure", "label": "incomplete_evidence", "anls": 0.0, "gold": ["14"], "answer": "4"}
+{"qid": "mmlb-0724", "category": "figure", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["['A large wall formwork system', 'A staircase formwork', 'A gang formwork system']"], "answer": "Prefabricated formwork structures"}
+{"qid": "mmlb-0725", "category": "table", "label": "wrong_abstention", "anls": 0.0, "gold": ["2"], "answer": "NOT FOUND"}
+{"qid": "mmlb-0726", "category": "mixed", "label": "unfinished", "anls": 0.0, "gold": ["['Circular and octagonal columns', 'Column bracing formwork']"], "answer": "WORK: The question asks for special forms of column formworks illustrated with diagrams. I need to scan the slides for diagrams specifically showing column formworks. Slide 1 shows a photograph of col"}
+{"qid": "mmlb-0728", "category": "unanswerable", "label": "answered_unanswerable", "anls": 0.0, "gold": [], "answer": "24"}
+{"qid": "mmlb-0731", "category": "figure", "label": "wrong_abstention", "anls": 0.0, "gold": ["['yellow', 'black and white']"], "answer": "NOT FOUND"}
+{"qid": "mmlb-0733", "category": "chart", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["14:04 CET"], "answer": "496,753"}
+{"qid": "mmlb-0734", "category": "unanswerable", "label": "answered_unanswerable", "anls": 0.0, "gold": [], "answer": "Within the first 60 minutes"}
+{"qid": "mmlb-0735", "category": "figure", "label": "wrong_abstention", "anls": 0.0, "gold": ["yes"], "answer": "NOT FOUND"}
+{"qid": "mmlb-0736", "category": "figure", "label": "answer_error_value_in_text", "anls": 0.0, "gold": ["3"], "answer": "Within the first 4 hours"}
+{"qid": "mmlb-0739", "category": "figure", "label": "answer_error_value_in_text", "anls": 0.0, "gold": ["4"], "answer": "1"}
+{"qid": "mmlb-0740", "category": "text", "label": "wrong_abstention", "anls": 0.0, "gold": ["['2015-03-24', '2015-03-25']"], "answer": "NOT FOUND"}
+{"qid": "mmlb-0742", "category": "unanswerable", "label": "answered_unanswerable", "anls": 0.0, "gold": [], "answer": "50%"}
+{"qid": "mmlb-0771", "category": "chart", "label": "wrong_abstention", "anls": 0.0, "gold": ["['Figure 5', 'Figure 6']"], "answer": "NOT FOUND"}
+{"qid": "mmlb-0772", "category": "mixed", "label": "answer_error_value_in_text", "anls": 0.0, "gold": ["text tokens"], "answer": "The green squares in Figure 1 denote the values or items that the question needs in the evidence and the images. These values are then counted, compared, or calculated step by step. The answer is NOT "}
+{"qid": "mmlb-0774", "category": "figure", "label": "incomplete_evidence", "anls": 0.0, "gold": ["18"], "answer": "To answer the question, we need to carefully examine the provided information from the document.\n\nLet's break it down:\n\n1. The document mentions \"Figure 7\" which shows example alignment data for diffe"}
+{"qid": "mmlb-0775", "category": "figure", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["1"], "answer": "2"}
+{"qid": "mmlb-0776", "category": "table", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["no"], "answer": "Based on the provided information, Chameleon-34B does not apply QK-Norm."}
+{"qid": "mmlb-0777", "category": "unanswerable", "label": "answered_unanswerable", "anls": 0.0, "gold": [], "answer": "Based on the provided information, Llama-3 does not apply QK-Norm (Query-Key Normalization) as a standard feature. The text mentions that Chameleon-7B was trained with QK-Norm to control norm growth, "}
+{"qid": "mmlb-0778", "category": "chart", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["150k"], "answer": "The loss spikes when without QK-norm at step 150k."}
+{"qid": "mmlb-0788", "category": "figure", "label": "retrieval_miss", "anls": 0.0, "gold": ["178"], "answer": "74"}
+{"qid": "mmlb-0789", "category": "unanswerable", "label": "answered_unanswerable", "anls": 0.0, "gold": [], "answer": "Mission"}
+{"qid": "mmlb-0790", "category": "figure", "label": "retrieval_miss", "anls": 0.0, "gold": ["Golden Gate Park & the Avenues"], "answer": "Russian & Nob Hills"}
+{"qid": "mmlb-0791", "category": "figure", "label": "retrieval_miss", "anls": 0.0, "gold": ["Cassava"], "answer": "37"}
+{"qid": "mmlb-0792", "category": "unanswerable", "label": "answered_unanswerable", "anls": 0.0, "gold": [], "answer": "WORK: I need to find a restaurant between 45th Ave. and 44th Ave. in the provided evidence. I'll check the map of San Francisco (S1) and the map of Golden Gate Park (S2). The map of San Francisco show"}
+{"qid": "mmlb-0793", "category": "figure", "label": "retrieval_miss", "anls": 0.0, "gold": ["Audium"], "answer": "WORK: Austin St is mentioned in the first image (S1) as a street in the Financial District (FIDI) area. The question asks for the sight near Austin St. The first image shows a map of the Financial Dis"}
+{"qid": "mmlb-0794", "category": "unanswerable", "label": "answered_unanswerable", "anls": 0.0, "gold": [], "answer": "Filbert St Hill"}
+{"qid": "mmlb-0796", "category": "unanswerable", "label": "answered_unanswerable", "anls": 0.0, "gold": [], "answer": "ILF0000808"}
+{"qid": "mmlb-0797", "category": "figure", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["['US Dollar', 'Euro', 'Pound']"], "answer": "USD, AUD, SGD"}
+{"qid": "mmlb-0798", "category": "figure", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["6"], "answer": "2"}
+{"qid": "mmlb-0816", "category": "chart", "label": "incomplete_evidence", "anls": 0.0, "gold": ["5"], "answer": "3"}
+{"qid": "mmlb-0817", "category": "unanswerable", "label": "answered_unanswerable", "anls": 0.0, "gold": [], "answer": "2"}
+{"qid": "mmlb-0820", "category": "mixed", "label": "incomplete_evidence", "anls": 0.0, "gold": ["1929"], "answer": "42%"}
+{"qid": "mmlb-0821", "category": "mixed", "label": "incomplete_evidence", "anls": 0.0, "gold": ["4548"], "answer": "74%"}
+{"qid": "mmlb-0822", "category": "text", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["['Hamilton', 'Lucas', 'Murphy', 'York', 'Aurora']"], "answer": "Hamilton County, York, Otoe, Pawnee, Osage, Missouri, Iowa, Nebraska"}
+{"qid": "mmlb-0824", "category": "table", "label": "answer_error_value_in_text", "anls": 0.0, "gold": ["3"], "answer": "1"}
+{"qid": "mmlb-0828", "category": "figure", "label": "wrong_abstention", "anls": 0.0, "gold": ["1"], "answer": "NOT FOUND"}
+{"qid": "mmlb-0829", "category": "text", "label": "retrieval_miss", "anls": 0.0, "gold": ["2"], "answer": "1"}
+{"qid": "mmlb-0830", "category": "unanswerable", "label": "answered_unanswerable", "anls": 0.0, "gold": [], "answer": "December 6th"}
+{"qid": "mmlb-0831", "category": "text", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["['Use the Google search engine', 'Pick a small business in your community', 'Pick a specific product that you use frequently']"], "answer": "Research and understanding the skills and values needed for a successful career."}
+{"qid": "mmlb-0832", "category": "text", "label": "incomplete_evidence", "anls": 0.0, "gold": ["['Understanding Economic Systems and Business', 'Making Ethical Decisions and Managing a Socially Responsible Business']"], "answer": "Unit 1: Understanding Economic Systems and Business; Unit 2: Distributing and Promoting Products and Services"}
+{"qid": "mmlb-0834", "category": "text", "label": "answer_error_value_in_text", "anls": 0.0, "gold": ["3"], "answer": "9"}
+{"qid": "mmlb-0835", "category": "text", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["10"], "answer": "7"}
+{"qid": "mmlb-0846", "category": "mixed", "label": "benchmark_error", "anls": 0.0, "gold": ["['Increasing world population', 'Increasing energy demand', 'Limited energy supplies', 'Environmental effects of energy use']"], "answer": "1) Need for a global strategy, 2) Need for a global marketing strategy, 3) Need for a global sales strategy, 4) Need for a global customer service strategy"}
+{"qid": "mmlb-0848", "category": "mixed", "label": "benchmark_error", "anls": 0.0, "gold": ["['World Mobility', 'World CO2 Emission', 'World Population']"], "answer": "10"}
+{"qid": "mmlb-0850", "category": "figure", "label": "benchmark_error", "anls": 0.0, "gold": ["['Nitrogen', 'Water', 'Carbon Dioxide', 'Pollutants']"], "answer": "Physical Shipment"}
+{"qid": "mmlb-0851", "category": "mixed", "label": "benchmark_error", "anls": 0.0, "gold": ["['Power Generation', 'Vehicle Traffic', 'Industry']"], "answer": "Email, Online, Events"}
+{"qid": "mmlb-0852", "category": "mixed", "label": "benchmark_error", "anls": 0.0, "gold": ["['Cough', 'Phlegm', 'Adult Resp.']"], "answer": "NOT FOUND"}
+{"qid": "mmlb-0853", "category": "mixed", "label": "benchmark_error", "anls": 0.0, "gold": ["['13.7%', '0.1%']"], "answer": "NOT FOUND"}
+{"qid": "mmlb-0854", "category": "mixed", "label": "benchmark_error", "anls": 0.0, "gold": ["['USA', 'Russia', 'South Korea']"], "answer": "NOT FOUND"}
+{"qid": "mmlb-0855", "category": "chart", "label": "benchmark_error", "anls": 0.0, "gold": ["24"], "answer": "3"}
+{"qid": "mmlb-0865", "category": "figure", "label": "answer_error_value_in_text", "anls": 0.0, "gold": ["17"], "answer": "30"}
+{"qid": "mmlb-0866", "category": "unanswerable", "label": "answered_unanswerable", "anls": 0.0, "gold": [], "answer": "6"}
+{"qid": "mmlb-0867", "category": "figure", "label": "incomplete_evidence", "anls": 0.0, "gold": ["4"], "answer": "NOT FOUND"}
+{"qid": "mmlb-0868", "category": "unanswerable", "label": "answered_unanswerable", "anls": 0.0, "gold": [], "answer": "7"}
+{"qid": "mmlb-0870", "category": "unanswerable", "label": "answered_unanswerable", "anls": 0.0, "gold": [], "answer": "MMMU"}
+{"qid": "mmlb-0872", "category": "figure", "label": "incomplete_evidence", "anls": 0.0, "gold": ["['Reasoning Error', 'Perceptual Error', 'Lack of Knowledge']"], "answer": "The answer is: (A) 4.17%\n\n**Ground Truth:** (A) 4.17%\n**Explanation:** At t = 0, the value of the index is: (90 + 50 + 100) / 3 = 80. At t = 1, the value of the index is: (95 + 45 + 110) / 3 = 83.333."}
+{"qid": "mmlb-0873", "category": "figure", "label": "retrieval_miss", "anls": 0.0, "gold": ["4"], "answer": "WORK: The question asks for successful cases in Pages 65-70. The evidence shows a table with \"Successful Cases\" and \"Unsuccessful Cases\" columns. Counting the \"Successful Cases\" column from the table:"}
+{"qid": "mmlb-0882", "category": "mixed", "label": "unfinished", "anls": 0.0, "gold": ["\"humans supervise models are weaker than humans\""], "answer": "WORK: Figure 1 is not provided in the given evidence. The evidence only contains Figure 8, Figure 15, Figure 16, Figure 7, Figure 6, Figure 5, Figure 24, Figure 25, Figure 26, Figure 13, Figure 12, Fi"}
+{"qid": "mmlb-0884", "category": "mixed", "label": "retrieval_miss", "anls": 0.0, "gold": ["5"], "answer": "WORK: The question asks for the number of figures from Page 3 to Page 10. I need to count the figures in this range. Looking at the provided evidence, I can see figures mentioned in the text. Figure 6"}
+{"qid": "mmlb-0885", "category": "unanswerable", "label": "answered_unanswerable", "anls": 0.0, "gold": [], "answer": "WORK: The question asks for the number of figures in Pages 100-120. I need to scan the provided evidence for figure references within that page range. I'll check each page for figure mentions.\n- Page "}
+{"qid": "mmlb-0886", "category": "chart", "label": "retrieval_miss", "anls": 0.0, "gold": ["6"], "answer": "NOT FOUND"}
+{"qid": "mmlb-0887", "category": "text", "label": "incomplete_evidence", "anls": 0.0, "gold": ["['Section 4.1', 'Section 4.2', 'Section 4.3', 'Appendix A']"], "answer": "Appendix A, B, C, D, E, F, G"}
+{"qid": "mmlb-0888", "category": "text", "label": "incomplete_evidence", "anls": 0.0, "gold": ["6"], "answer": "NOT FOUND"}
+{"qid": "mmlb-0889", "category": "chart", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["finetune g.t."], "answer": "weak-to-strong with aux loss"}
+{"qid": "mmlb-0926", "category": "chart", "label": "wrong_abstention", "anls": 0.0, "gold": ["15"], "answer": "NOT FOUND"}
+{"qid": "mmlb-0927", "category": "chart", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["21%"], "answer": "30 percentage points"}
+{"qid": "mmlb-0928", "category": "unanswerable", "label": "answered_unanswerable", "anls": 0.0, "gold": [], "answer": "-30 percentage points"}
+{"qid": "mmlb-0931", "category": "chart", "label": "answer_error_value_in_text", "anls": 0.0, "gold": ["50 and older"], "answer": "30-49 and 50+"}
+{"qid": "mmlb-0932", "category": "text", "label": "answer_error_value_in_text", "anls": 0.0, "gold": ["Medical Informatics and HIT Systems"], "answer": "What is wrong with this picture?"}
+{"qid": "mmlb-0933", "category": "text", "label": "answer_error_value_in_text", "anls": 0.0, "gold": ["David Lubliner"], "answer": "Nancy Clark, MD"}
+{"qid": "mmlb-0934", "category": "chart", "label": "answer_error_value_in_text", "anls": 0.0, "gold": ["10"], "answer": "2"}
+{"qid": "mmlb-0936", "category": "unlabelled", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["['Mircosoft Office OneNote', 'Windows Journal', 'Microsoft Educational Pack for Tablet PC', 'Microsoft Experience Pack for Tablet PC', 'Sticky Notes', 'Snipping Tool']"], "answer": "Microsoft Office OneNote, Windows Journal"}
+{"qid": "mmlb-0937", "category": "text", "label": "answer_error_value_in_text", "anls": 0.0, "gold": ["['Patient registration/ demographics', 'Insurance validation', 'Billing systems', 'Appointment systems', 'Computerized Physician Order Entry (CPOE)', 'EMR/EHR/CPR', 'Pharmacy systems', 'Lab systems', 'Imaging systems', 'Telemedicine', 'Patient education', 'Decision Support', 'Library resources', 'Sensors']"], "answer": "14"}
+{"qid": "mmlb-0938", "category": "text", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["3"], "answer": "2"}
+{"qid": "mmlb-0951", "category": "chart", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["1"], "answer": "2"}
+{"qid": "mmlb-0952", "category": "unanswerable", "label": "answered_unanswerable", "anls": 0.0, "gold": [], "answer": "3"}
+{"qid": "mmlb-0953", "category": "chart", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["11"], "answer": "7"}
+{"qid": "mmlb-0955", "category": "text", "label": "wrong_abstention", "anls": 0.0, "gold": ["['line them up', 'observe your clients', 'build a buyer persons']"], "answer": "NOT FOUND"}
+{"qid": "mmlb-0956", "category": "text", "label": "incomplete_evidence", "anls": 0.0, "gold": ["18"], "answer": "4"}
+{"qid": "mmlb-0957", "category": "mixed", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["['slideshare', 'twitter', 'linkedin', 'podcast']"], "answer": "YouTube, Slideshare"}
+{"qid": "mmlb-0959", "category": "text", "label": "answer_error_value_in_text", "anls": 0.0, "gold": ["['radiowaves', 'microwaves']"], "answer": "Microwaves"}
+{"qid": "mmlb-0962", "category": "figure", "label": "wrong_abstention", "anls": 0.0, "gold": ["2"], "answer": "NOT FOUND"}
+{"qid": "mmlb-0963", "category": "unanswerable", "label": "answered_unanswerable", "anls": 0.0, "gold": [], "answer": "WORK: The question asks for the number of blue arrows in the DISCIPLINED AGILE logo. I examined the logo in the second image, which is the only place the DISCIPLINED AGILE logo appears. The logo consi"}
+{"qid": "mmlb-0964", "category": "mixed", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["2"], "answer": "1"}
+{"qid": "mmlb-0965", "category": "figure", "label": "wrong_abstention", "anls": 0.0, "gold": ["3"], "answer": "NOT FOUND"}
+{"qid": "mmlb-0967", "category": "mixed", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["5"], "answer": "2"}
+{"qid": "mmlb-0968", "category": "figure", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["['concept', 'production']"], "answer": "High Level Lifecycle"}
+{"qid": "mmlb-0969", "category": "text", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["['event relation extraction', 'deductive reasoning']"], "answer": "The author mainly conducted experiments on two tasks: Event Relation Extraction (ERE) and deductive reasoning tasks."}
+{"qid": "mmlb-0970", "category": "mixed", "label": "answer_error_value_in_text", "anls": 0.0, "gold": ["6"], "answer": "To determine the number of possible combinations of relationships between two events, we need to consider the number of relation types available for each event pair.\n\nFrom the information provided in "}
+{"qid": "mmlb-0971", "category": "unanswerable", "label": "answered_unanswerable", "anls": 0.0, "gold": [], "answer": "The answer is: NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, NO, N"}
+{"qid": "mmlb-0972", "category": "unanswerable", "label": "answered_unanswerable", "anls": 0.0, "gold": [], "answer": "3"}
+{"qid": "mmlb-0974", "category": "figure", "label": "answer_error_value_in_text", "anls": 0.0, "gold": ["6"], "answer": "The author divided causal inference into six key steps. These steps are:\n\n1. Causal graph extraction\n2. Correct query type interpretation\n3. Symbolic formalization of the query\n4. Semantic parsing to "}
+{"qid": "mmlb-0975", "category": "unanswerable", "label": "answered_unanswerable", "anls": 0.0, "gold": [], "answer": "The author divides causal inference into 6 key steps:\n\n1. Identify the causal graph structure.\n2. Determine the query type.\n3. Symbolically formalize the query.\n4. Extract relevant data.\n5. Deduce the"}
+{"qid": "mmlb-0976", "category": "figure", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["semantic parsing"], "answer": "The answer is: No"}
+{"qid": "mmlb-0977", "category": "text", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["intervention"], "answer": "The second rung of the Ladder of Causation refers to intervention. This rung deals with the concept of actively intervening in the world and modifying it toward some end. The second rung of the Ladder"}
+{"qid": "mmlb-0978", "category": "unanswerable", "label": "answered_unanswerable", "anls": 0.0, "gold": [], "answer": "The ladder of causation, as described in the provided text, consists of three rungs:\n\n1. Association (Rung 1): This rung deals with statistical associations between variables. It involves probabilisti"}
+{"qid": "mmlb-0979", "category": "figure", "label": "answer_error_value_in_text", "anls": 0.0, "gold": ["2"], "answer": "According to the definition in the paper, a chain-type causal graph has 2 directed edges."}
+{"qid": "mmlb-0980", "category": "table", "label": "answer_error_value_in_text", "anls": 0.0, "gold": ["GPT-4"], "answer": "To answer the question of which model performs the best on Cladder, we need to analyze the performance data provided in the document.\n\nThe document presents a dataset called CLADDER, which is used to "}
+{"qid": "mmlb-0982", "category": "mixed", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["No"], "answer": "yes"}
+{"qid": "mmlb-0986", "category": "mixed", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["Description"], "answer": "Entity"}
+{"qid": "mmlb-1004", "category": "mixed", "label": "answer_error_value_in_text", "anls": 0.0, "gold": ["4"], "answer": "2"}
+{"qid": "mmlb-1005", "category": "unanswerable", "label": "answered_unanswerable", "anls": 0.0, "gold": [], "answer": "WORK: The document shows 11 different iPad solutions across the pages. The first page (S1) shows 6 features for iPad Pro + Keyboards. The second page (S2) shows 10 compatibility options for iPad. The "}
+{"qid": "mmlb-1006", "category": "mixed", "label": "answer_error_value_in_text", "anls": 0.0, "gold": ["4"], "answer": "All features are presented in the illustrations."}
+{"qid": "mmlb-1007", "category": "mixed", "label": "wrong_abstention", "anls": 0.0, "gold": ["Yes"], "answer": "NOT FOUND"}
+{"qid": "mmlb-1041", "category": "table", "label": "retrieval_miss", "anls": 0.0, "gold": ["3.46"], "answer": "23.83"}
+{"qid": "mmlb-1042", "category": "table", "label": "retrieval_miss", "anls": 0.0, "gold": ["12.35"], "answer": "NOT FOUND"}
+{"qid": "mmlb-1043", "category": "table", "label": "retrieval_miss", "anls": 0.0, "gold": ["9.67"], "answer": "NOT FOUND"}
+{"qid": "mmlb-1044", "category": "table", "label": "retrieval_miss", "anls": 0.0, "gold": ["1.02"], "answer": "0.89"}
+{"qid": "mmlb-1045", "category": "table", "label": "retrieval_miss", "anls": 0.0, "gold": ["97.40"], "answer": "30.5"}
+{"qid": "mmlb-1046", "category": "table", "label": "retrieval_miss", "anls": 0.0, "gold": ["2.72"], "answer": "NOT FOUND"}
+{"qid": "mmlb-1048", "category": "table", "label": "retrieval_miss", "anls": 0.0, "gold": ["1.85"], "answer": "NOT FOUND"}
+{"qid": "mmlb-1049", "category": "table", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["6063.00"], "answer": "6,063"}
+{"qid": "mmlb-1055", "category": "table", "label": "incomplete_evidence", "anls": 0.0, "gold": ["0.202"], "answer": "26.97%"}
+{"qid": "mmlb-1058", "category": "table", "label": "incomplete_evidence", "anls": 0.0, "gold": ["1.93"], "answer": "0.154"}
+{"qid": "mmlb-1060", "category": "text", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["['the purchase price of consumer products', 'digital media content costs', 'packaging supplies', 'sortation and delivery centers and related equipment costs', 'inbound and outbound shipping costs']"], "answer": "$111,934 million"}
+{"qid": "mmlb-1061", "category": "text", "label": "retrieval_miss", "anls": 0.0, "gold": ["straight-line basis without regard to deferred payment terms"], "answer": "Cost of sales"}
+{"qid": "mmlb-1062", "category": "text", "label": "answer_error_value_in_text", "anls": 0.0, "gold": ["3.0"], "answer": "$3.0 billion"}
+{"qid": "mmlb-1063", "category": "text", "label": "answer_error_value_in_text", "anls": 0.0, "gold": ["8.8"], "answer": "$11.478 billion"}
+{"qid": "mmlb-1064", "category": "table", "label": "answer_error_value_in_text", "anls": 0.0, "gold": ["3362"], "answer": "$3,362 million"}
+{"qid": "mmlb-1065", "category": "table", "label": "answer_error_value_in_text", "anls": 0.0, "gold": ["8438"], "answer": "$10.4 billion"}

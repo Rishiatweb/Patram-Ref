@@ -1,0 +1,68 @@
+{"qid": "mpdocvqa-50207", "category": "unlabelled", "label": "answer_error_value_in_text", "anls": 0.0, "gold": ["chapter 1", "1", "Chapter 1"], "answer": "9 and 113"}
+{"qid": "mpdocvqa-50211", "category": "unlabelled", "label": "answer_error_value_in_text", "anls": 0.0, "gold": ["sections 63:101 - 63:127", "Sections 63: 101 - 63: 127", "63:101 - 63:127", "63: 101 - 63: 127"], "answer": "27"}
+{"qid": "mpdocvqa-58434", "category": "unlabelled", "label": "answer_error_value_in_text", "anls": 0.0, "gold": ["Dwrite 066084", "DWRITE 066084"], "answer": "DWRITE 066084, DWRITE 066085"}
+{"qid": "mpdocvqa-50261", "category": "unlabelled", "label": "wrong_abstention", "anls": 0.0, "gold": ["jan17'68", "JAN17'68"], "answer": "NOT FOUND"}
+{"qid": "mpdocvqa-50262", "category": "unlabelled", "label": "answer_error_value_in_text", "anls": 0.0, "gold": ["Food and nutrition board", "food and nutrition board"], "answer": "Committee on International Nutrition Programs"}
+{"qid": "mpdocvqa-50266", "category": "unlabelled", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["us.postage", "U. S. Postage", "4c", "u s. postage"], "answer": "4 cents"}
+{"qid": "mpdocvqa-50289", "category": "unlabelled", "label": "unfinished", "anls": 0.0, "gold": ["12", "- 12 -"], "answer": "WORK: The question asks for the page number. I need to find the page number in the provided evidence. Looking at the images, I can see page numbers at the top of each page. Image 1 shows \"- 7 -\", imag"}
+{"qid": "mpdocvqa-50293", "category": "unlabelled", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["Preparation of the food homogenate", "preparation of the food homogenate"], "answer": "TABLE I (Continued)"}
+{"qid": "mpdocvqa-50295", "category": "unlabelled", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["(Raw, dried, frozen, chilled, precooked or prepared foods)", "(raw, dried, frozen, chilled, precooked or prepared foods)", "Raw, dried, frozen, chilled, precooked or prepared foods", "raw, dried, frozen, chilled, precooked or prepared foods"], "answer": "raw, dried, frozen, chilled, precooked, prepared, liquid, semi-dry, dry, oily, fresh, refrigerated, dairy products, water and wastewater"}
+{"qid": "mpdocvqa-50299", "category": "unlabelled", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["exposure to, and type of, diluent requires further study.", "Exposure to, and type of, diluent requires further study"], "answer": "Further study required"}
+{"qid": "mpdocvqa-49075", "category": "unlabelled", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["EUR", "Eur"], "answer": "MALAGNOU"}
+{"qid": "mpdocvqa-49078", "category": "unlabelled", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["Prof. W. J. Darby"], "answer": "Bill"}
+{"qid": "mpdocvqa-49081", "category": "unlabelled", "label": "answer_error_value_in_text", "anls": 0.0, "gold": ["Nashville"], "answer": "Nashville, Tennessee, U.S.A."}
+{"qid": "mpdocvqa-43736", "category": "unlabelled", "label": "wrong_abstention", "anls": 0.0, "gold": ["Prosthesis met-met"], "answer": "NOT FOUND"}
+{"qid": "mpdocvqa-43803", "category": "unlabelled", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["1087 (98.8%)", "1087"], "answer": "1087 and 1094"}
+{"qid": "mpdocvqa-52157", "category": "unlabelled", "label": "answer_error_value_in_text", "anls": 0.0, "gold": ["TV, radio, film department", "Carl byoir& associates,Inc.", "Director TV, Radio, Film Department", "Director"], "answer": "Carolyn Walden"}
+{"qid": "mpdocvqa-52183", "category": "unlabelled", "label": "answer_error_value_in_text", "anls": 0.0, "gold": ["4I/6"], "answer": "4I/6, 4I/6, 5I/6, 6I/6"}
+{"qid": "mpdocvqa-52191", "category": "unlabelled", "label": "answer_error_value_in_text", "anls": 0.0, "gold": ["None", "none"], "answer": "None, Solar Heating, None"}
+{"qid": "mpdocvqa-60384", "category": "unlabelled", "label": "answer_error_value_in_text", "anls": 0.0, "gold": ["639"], "answer": "639 mg (Sabatasso 617C School Lunch Pizza), 639 mg (Sabatasso 617C Fortified Pizza), 639 mg (Sabatasso 617C \"School Lunch Cooked Sausage Pizza\"), 31 mg (Sabatasso 617C School Lunch Pizza), 31 mg (Saba"}
+{"qid": "mpdocvqa-60385", "category": "unlabelled", "label": "answer_error_value_in_text", "anls": 0.0, "gold": ["209"], "answer": "209 mg"}
+{"qid": "mpdocvqa-60389", "category": "unlabelled", "label": "answer_error_value_in_text", "anls": 0.0, "gold": ["4.5"], "answer": "4.5 oz"}
+{"qid": "mpdocvqa-52256", "category": "unlabelled", "label": "wrong_abstention", "anls": 0.0, "gold": ["benefit cost ratio", "Benefit cost ratio"], "answer": "NOT FOUND"}
+{"qid": "mpdocvqa-52260", "category": "unlabelled", "label": "answer_error_value_in_text", "anls": 0.0, "gold": ["1980"], "answer": "1979"}
+{"qid": "mpdocvqa-52262", "category": "unlabelled", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["225"], "answer": "50, 125, 225 k$"}
+{"qid": "mpdocvqa-44784", "category": "unlabelled", "label": "wrong_abstention", "anls": 0.0, "gold": ["Gender"], "answer": "NOT FOUND"}
+{"qid": "mpdocvqa-44786", "category": "unlabelled", "label": "wrong_abstention", "anls": 0.0, "gold": ["368"], "answer": "NOT FOUND"}
+{"qid": "mpdocvqa-44788", "category": "unlabelled", "label": "wrong_abstention", "anls": 0.0, "gold": ["Side of Surgery", "Side of surgery"], "answer": "NOT FOUND"}
+{"qid": "mpdocvqa-44792", "category": "unlabelled", "label": "wrong_abstention", "anls": 0.0, "gold": ["56.5", "56,5"], "answer": "NOT FOUND"}
+{"qid": "mpdocvqa-44793", "category": "unlabelled", "label": "wrong_abstention", "anls": 0.0, "gold": ["Bilateral arthroplasty"], "answer": "NOT FOUND"}
+{"qid": "mpdocvqa-44797", "category": "unlabelled", "label": "wrong_abstention", "anls": 0.0, "gold": ["14 years"], "answer": "NOT FOUND"}
+{"qid": "mpdocvqa-44800", "category": "unlabelled", "label": "wrong_abstention", "anls": 0.0, "gold": ["Diseases treated with unicompartmental knee prosthesis"], "answer": "NOT FOUND"}
+{"qid": "mpdocvqa-44808", "category": "unlabelled", "label": "wrong_abstention", "anls": 0.0, "gold": ["33"], "answer": "NOT FOUND"}
+{"qid": "mpdocvqa-44811", "category": "unlabelled", "label": "wrong_abstention", "anls": 0.0, "gold": ["85,9", "85.9"], "answer": "NOT FOUND"}
+{"qid": "mpdocvqa-44815", "category": "unlabelled", "label": "wrong_abstention", "anls": 0.0, "gold": ["419"], "answer": "NOT FOUND"}
+{"qid": "mpdocvqa-46274", "category": "unlabelled", "label": "wrong_abstention", "anls": 0.0, "gold": ["1997"], "answer": "NOT FOUND"}
+{"qid": "mpdocvqa-46280", "category": "unlabelled", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["4"], "answer": "2"}
+{"qid": "mpdocvqa-46418", "category": "unlabelled", "label": "answer_error_value_in_text", "anls": 0.0, "gold": ["United States cane sugar refiner’s association", "Chairman, United States Cane", "Chairman"], "answer": "ELLSWORTH BUNKER"}
+{"qid": "mpdocvqa-62799", "category": "unlabelled", "label": "answer_error_value_in_text", "anls": 0.0, "gold": ["Vanderbilt University", "VANDERBILT UNIVERSITY"], "answer": "THE UNIVERSITY OF ROCHESTER"}
+{"qid": "mpdocvqa-62818", "category": "unlabelled", "label": "answer_error_value_in_text", "anls": 0.0, "gold": ["FIFTY YEARS", "Fifty years"], "answer": "50"}
+{"qid": "mpdocvqa-62846", "category": "unlabelled", "label": "answer_error_value_in_text", "anls": 0.0, "gold": ["100 00", "100.00"], "answer": "100"}
+{"qid": "mpdocvqa-62840", "category": "unlabelled", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["1"], "answer": "I"}
+{"qid": "mpdocvqa-46497", "category": "unlabelled", "label": "answer_error_value_in_text", "anls": 0.0, "gold": ["III. US Upcoming Meetings and Deadlines", "US Upcoming Meetings and Deadlines"], "answer": "continued Manuscripts - Premarin/TMG"}
+{"qid": "mpdocvqa-46501", "category": "unlabelled", "label": "wrong_abstention", "anls": 0.0, "gold": ["May 1, 2003"], "answer": "NOT FOUND"}
+{"qid": "mpdocvqa-62916", "category": "unlabelled", "label": "wrong_abstention", "anls": 0.0, "gold": ["Howard C. Harder"], "answer": "NOT FOUND"}
+{"qid": "mpdocvqa-62917", "category": "unlabelled", "label": "retrieval_miss", "anls": 0.0, "gold": ["James W. McKee, Jr.", "james"], "answer": "A woman wearing goggles and a scarf"}
+{"qid": "mpdocvqa-62939", "category": "unlabelled", "label": "answer_error_value_in_text", "anls": 0.0, "gold": ["The Nutrition Foundation, Inc.", "THE NUTRITION FOUNDATION, INC."], "answer": "THE JOHNS HOPKINS UNIVERSITY"}
+{"qid": "mpdocvqa-46580", "category": "unlabelled", "label": "answer_error_value_in_text", "anls": 0.0, "gold": ["Prem TMG meetings", "Prem TMG Meetings"], "answer": "Prem TMG - Manuscripts, Prem TMG abstracts, Prem TMG Meetings"}
+{"qid": "mpdocvqa-46583", "category": "unlabelled", "label": "wrong_abstention", "anls": 0.0, "gold": ["NAMS (North American Menopause Society) - 14th Annual Meeting", "NAMS (North American Menopause society)-14th annual meeting"], "answer": "NOT FOUND"}
+{"qid": "mpdocvqa-46584", "category": "unlabelled", "label": "wrong_abstention", "anls": 0.0, "gold": ["Endocrine Society - ENDO 2004", "Endocrine society-ENDO 2004"], "answer": "NOT FOUND"}
+{"qid": "mpdocvqa-63045", "category": "unlabelled", "label": "answer_error_value_in_text", "anls": 0.0, "gold": ["FIRST AMERICAN NATIONAL BANK", "First American National Bank"], "answer": "FIRST AMERICAN"}
+{"qid": "mpdocvqa-30444", "category": "unlabelled", "label": "answer_error_value_in_text", "anls": 0.0, "gold": ["Program Director"], "answer": "Program Director, Hospital Construction and Licensing"}
+{"qid": "mpdocvqa-63109", "category": "unlabelled", "label": "answer_error_value_in_text", "anls": 0.0, "gold": ["4-5-6"], "answer": "4-5-6, 26-9"}
+{"qid": "mpdocvqa-54935", "category": "unlabelled", "label": "answer_error_value_in_text", "anls": 0.0, "gold": ["Label areas you could not observe"], "answer": "Draw quickly, but label clearly, locations of: vents, doors, and windows, your location, smoking/non-smoking areas, kitchen, fans, tile areas."}
+{"qid": "mpdocvqa-63146", "category": "unlabelled", "label": "answer_error_value_in_text", "anls": 0.0, "gold": ["Request for transportation", "Request For Transportation"], "answer": "SH147, 648"}
+{"qid": "mpdocvqa-63181", "category": "unlabelled", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["7"], "answer": "3"}
+{"qid": "mpdocvqa-63182", "category": "unlabelled", "label": "answer_error_value_not_in_text", "anls": 0.0, "gold": ["Objectives"], "answer": "Background and Need"}
+{"qid": "mpdocvqa-63183", "category": "unlabelled", "label": "wrong_abstention", "anls": 0.0, "gold": ["4", "4."], "answer": "NOT FOUND"}
+{"qid": "mpdocvqa-63184", "category": "unlabelled", "label": "wrong_abstention", "anls": 0.0, "gold": ["older adult", "Older Adult"], "answer": "NOT FOUND"}
+{"qid": "mpdocvqa-63206", "category": "unlabelled", "label": "answer_error_value_in_text", "anls": 0.0, "gold": ["Analysis"], "answer": "Information for Management, Planning, Analysis and Coordination"}
+{"qid": "mpdocvqa-63264", "category": "unlabelled", "label": "answer_error_value_in_text", "anls": 0.0, "gold": ["U.S. Government", "Request for transportation", "Request For Transportation"], "answer": "SH147, 648"}
+{"qid": "mpdocvqa-63346", "category": "unlabelled", "label": "wrong_abstention", "anls": 0.0, "gold": ["FEBRUARY 18, 1964", "February 18, 1964"], "answer": "NOT FOUND"}
+{"qid": "mpdocvqa-50307", "category": "unlabelled", "label": "wrong_abstention", "anls": 0.0, "gold": ["reduce blending time where foaming is likely to occur.", "Reduce blending time where foaming is likely to occur", "where foaming is likely to occur", "Where foaming is likely to occur"], "answer": "NOT FOUND"}
+{"qid": "mpdocvqa-56904", "category": "unlabelled", "label": "wrong_abstention", "anls": 0.0, "gold": ["questionnaire", "Questionnaire"], "answer": "NOT FOUND"}
+{"qid": "mpdocvqa-56912", "category": "unlabelled", "label": "wrong_abstention", "anls": 0.0, "gold": ["Purchase patterns", "Purchase Patterns"], "answer": "NOT FOUND"}
+{"qid": "mpdocvqa-57066", "category": "unlabelled", "label": "retrieval_miss", "anls": 0.0, "gold": ["Auditors' report", "The Auditors' Report", "Auditors' Report"], "answer": "https://www.industrydocuments.ucsf.edu/docs/lybx0223"}
+{"qid": "mpdocvqa-57069", "category": "unlabelled", "label": "retrieval_miss", "anls": 0.0, "gold": ["32"], "answer": "34"}
+{"qid": "mpdocvqa-57070", "category": "unlabelled", "label": "retrieval_miss", "anls": 0.0, "gold": ["1956"], "answer": "NOT FOUND"}
+{"qid": "mpdocvqa-65420", "category": "unlabelled", "label": "retrieval_miss", "anls": 0.0, "gold": ["341"], "answer": "NOT FOUND"}
