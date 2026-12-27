@@ -27,6 +27,8 @@ def cmd_ask(args) -> None:
     pred = system.ask(args.question, lang=args.lang)
     if pred.answer is None:
         print("Not found in the provided documents.")
+    elif pred.meta.get("unfinished"):
+        print("Patram did not finish its answer. Try a more specific question.")
     else:
         print(pred.answer)
         for c in pred.citations:

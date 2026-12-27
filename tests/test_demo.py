@@ -43,6 +43,8 @@ def patram(monkeypatch):
         seen["prompts"].append(text)
         if "NOSOURCE" in text:
             return {**out, "text": "ANSWER: maybe\nSOURCES:"}
+        if "LOOP" in text:
+            return {**out, "text": "WORK: Croatia, Slovenia, Croatia, Slovenia,", "finish_reason": "length"}
         found = "expenditure" in text.split("Question:")[1]
         return {**out, "text": "ANSWER: 1234 crore\nSOURCES: S1" if found else "ANSWER: NOT FOUND\nSOURCES:"}
 
@@ -73,6 +75,12 @@ def test_not_found_and_answer_without_source(demo, cfg, patram, tmp_path):
     a = demo.ask(lib, "Who is the auditor?")
     assert not a.found and a.text == demo.NOT_FOUND and a.pages == []
     assert "no source" in demo.ask(lib, "NOSOURCE?").note
+
+
+def test_unfinished_answer_is_not_shown_as_an_answer(demo, cfg, patram, tmp_path):
+    lib = demo.load_library([_pdf(tmp_path / "r.pdf")], cfg, 10)
+    a = demo.ask(lib, "LOOP?")
+    assert not a.found and a.text == demo.UNFINISHED and "Croatia" not in a.text and a.pages == []
 
 
 def test_same_name_different_file_is_parsed_again(demo, cfg, patram, tmp_path):

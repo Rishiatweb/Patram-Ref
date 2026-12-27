@@ -43,6 +43,9 @@ def _calls_for(client: PatramClient, image, fmt: str, mode: str) -> list[tuple[A
     raise ValueError(f"unknown parse mode {mode!r}")
 
 
+CALLS_PER_PAGE = {"whole_page": 1, "element_crop": 2, "tile_2x2": 4}  # as made by _calls_for
+
+
 def _run_calls(client: PatramClient, calls: list[tuple[Any, str]]) -> dict[str, Any]:
     texts, out_toks, in_toks, lat, attempts, finish = [], 0, 0, 0.0, 0, None
     for image, prompt in calls:
@@ -282,7 +285,7 @@ def parse_stats(pages: list[ParsedPage]) -> dict[str, Any]:
         "parse_failures": n - len(ok),
         "truncated": sum(p.truncated for p in ok),  # output hit max_new_tokens
         "empty": sum(not p.raw.strip() for p in ok),
-        "retried": sum((p.attempts or 1) > 1 for p in ok),
+        "retried": sum((p.attempts or 1) > CALLS_PER_PAGE.get(p.mode, 1) for p in ok),
         "mean_latency_s": round(sum(lat) / len(lat), 2) if lat else None,
         "p50_latency_s": pct(0.5),
         "p95_latency_s": pct(0.95),
