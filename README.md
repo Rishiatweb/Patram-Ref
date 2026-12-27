@@ -34,6 +34,8 @@ Scores are ANLS (0 to 1) on the test sets, with 95% bootstrap confidence interva
 
 **What limits the score.** On MMLongBench-Doc, all the evidence is in the prompt for 83% of answerable questions, but ANLS on those is only 0.24. Answering, not retrieval, is the weak step. Less context helps there: a 2k text budget instead of 8k adds 0.062 (p = 0.003), and 16k loses 0.038 (p = 0.02). The final system keeps 8k, because changing it after seeing test scores would tune it on the test set.
 
+**Failure types.** `scripts/failure_analysis.py` labels every wrong answer (ANLS below 0.5) by rule; the labels are in `results/failures/`. On MMLongBench-Doc, 367 of 514 answers are wrong: 74 answer an unanswerable question, 176 are wrong although all the evidence was in the prompt, 49 say "not found" although it was, 49 lack some or all of the evidence, and 11 never reach an answer. The other 8 come from a benchmark error: one PDF is not the document its 10 questions are about. Without those 10 questions the score is 0.267, and no conclusion changes; see [benchmarks.md](data/manifests/benchmarks.md).
+
 **Hindi questions (E5).** The same questions in English, in Hindi searched directly, and in Hindi translated to English first with IndicTrans2:
 
 | Test set | Pairs | English | Hindi, direct | Hindi, translated first |

@@ -1,0 +1,148 @@
+{
+  "labels": {
+    "benchmark_error": "the benchmark's PDF is not the document the question is about",
+    "answered_unanswerable": "answered although the documents do not hold the answer",
+    "retrieval_miss": "no evidence page reached the prompt",
+    "incomplete_evidence": "only some of the needed pages reached the prompt",
+    "unfinished": "all evidence in the prompt, but the model never reached its answer line",
+    "wrong_abstention": "all evidence in the prompt, but the model said not found",
+    "answer_error_value_in_text": "all evidence in the prompt; the reference answer is in Patram's text of those pages",
+    "answer_error_value_not_in_text": "all evidence in the prompt; the reference answer is not in that text as written (it must be counted, calculated or read from a figure, or was misread)"
+  },
+  "sets": {
+    "custom": {
+      "questions": 42,
+      "counts": {
+        "right": 34,
+        "answer_error_value_in_text": 5,
+        "answer_error_value_not_in_text": 2,
+        "wrong_abstention": 1
+      },
+      "right_but_no_evidence_page_cited": 7,
+      "by_category": {
+        "chart": {
+          "answer_error_value_in_text": 3,
+          "right": 2
+        },
+        "multi_page": {
+          "right": 2,
+          "answer_error_value_not_in_text": 1
+        },
+        "table": {
+          "right": 9,
+          "answer_error_value_not_in_text": 1,
+          "wrong_abstention": 1
+        },
+        "text": {
+          "right": 15,
+          "answer_error_value_in_text": 2
+        },
+        "unanswerable": {
+          "right": 6
+        }
+      }
+    },
+    "mmlongbench": {
+      "questions": 514,
+      "counts": {
+        "right": 147,
+        "answer_error_value_not_in_text": 103,
+        "answered_unanswerable": 74,
+        "answer_error_value_in_text": 73,
+        "wrong_abstention": 49,
+        "incomplete_evidence": 29,
+        "retrieval_miss": 20,
+        "unfinished": 11,
+        "benchmark_error": 8
+      },
+      "right_but_no_evidence_page_cited": 16,
+      "by_category": {
+        "chart": {
+          "right": 17,
+          "answer_error_value_not_in_text": 15,
+          "answer_error_value_in_text": 13,
+          "wrong_abstention": 5,
+          "unfinished": 4,
+          "incomplete_evidence": 4,
+          "benchmark_error": 1,
+          "retrieval_miss": 1
+        },
+        "figure": {
+          "answer_error_value_not_in_text": 24,
+          "right": 19,
+          "wrong_abstention": 17,
+          "answer_error_value_in_text": 12,
+          "incomplete_evidence": 8,
+          "retrieval_miss": 6,
+          "unfinished": 3,
+          "benchmark_error": 1
+        },
+        "layout": {
+          "right": 5,
+          "answer_error_value_in_text": 4,
+          "wrong_abstention": 3,
+          "answer_error_value_not_in_text": 2
+        },
+        "mixed": {
+          "answer_error_value_not_in_text": 30,
+          "answer_error_value_in_text": 21,
+          "right": 19,
+          "wrong_abstention": 9,
+          "incomplete_evidence": 6,
+          "benchmark_error": 6,
+          "retrieval_miss": 4,
+          "unfinished": 3
+        },
+        "table": {
+          "answer_error_value_not_in_text": 16,
+          "right": 15,
+          "answer_error_value_in_text": 8,
+          "retrieval_miss": 7,
+          "incomplete_evidence": 5,
+          "wrong_abstention": 4,
+          "unfinished": 1
+        },
+        "text": {
+          "right": 21,
+          "answer_error_value_in_text": 14,
+          "answer_error_value_not_in_text": 13,
+          "wrong_abstention": 11,
+          "incomplete_evidence": 5,
+          "retrieval_miss": 2
+        },
+        "unanswerable": {
+          "answered_unanswerable": 74,
+          "right": 49
+        },
+        "unlabelled": {
+          "answer_error_value_not_in_text": 3,
+          "right": 2,
+          "incomplete_evidence": 1,
+          "answer_error_value_in_text": 1
+        }
+      }
+    },
+    "mp_docvqa": {
+      "questions": 250,
+      "counts": {
+        "right": 182,
+        "answer_error_value_in_text": 26,
+        "wrong_abstention": 24,
+        "answer_error_value_not_in_text": 12,
+        "retrieval_miss": 5,
+        "unfinished": 1
+      },
+      "right_but_no_evidence_page_cited": 16,
+      "by_category": {
+        "unlabelled": {
+          "right": 182,
+          "answer_error_value_in_text": 26,
+          "wrong_abstention": 24,
+          "answer_error_value_not_in_text": 12,
+          "retrieval_miss": 5,
+          "unfinished": 1
+        }
+      }
+    }
+  }
+}

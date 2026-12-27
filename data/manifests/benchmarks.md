@@ -24,7 +24,9 @@ Category counts per split, and for the full dataset, are in the manifest's `stat
 
 `evidence_pages` are 1-based page numbers and are converted to 0-based indices. On 150 single-page questions, the answer string appeared on page `p-1` in 53 cases and on page `p` in 16.
 
-**Excluded: `mi_phone`** (9 questions). The file served by the Hub does not match its recorded LFS SHA-256. Its contents are a different document (a university housing brochure, not the phone manual the questions ask about). A second file, `dr-vorapptchapter1emissionsources-…`, has wrong size metadata on the Hub, but its SHA-256 matches, so it is kept.
+**Excluded: `mi_phone`** (9 questions). The file served by the Hub does not match its recorded LFS SHA-256. Its contents are a different document (a university housing brochure, not the phone manual the questions ask about). A second file, `dr-vorapptchapter1emissionsources-…`, has wrong size metadata on the Hub, but its SHA-256 matches, so it was kept.
+
+**Wrong document, found after the test runs:** that second file is not the document its questions are about. The questions (`mmlb-0846` to `mmlb-0855`, 8 answerable and 2 unanswerable) are about vehicle emissions; the PDF is a 196-slide deck on digital marketing. The hash check could not show this, because the Hub's own file is the wrong one. The reported scores keep all 514 questions, as frozen. Without these 10, the final system scores 0.267 instead of 0.265, and no comparison in the README changes its conclusion. We compared the wording of every other MMLongBench-Doc and MP-DocVQA document in our subsets with its questions, read the ones with the least overlap, and found no other mismatch.
 
 **MP-DocVQA:** the text columns of all 29 validation shards are read without images. Documents come from 4 randomly chosen shards (3, 10, 18, 19), to bound the download, and are assigned to dev, then test, until each question budget (50 dev, 250 test) is reached.
 
