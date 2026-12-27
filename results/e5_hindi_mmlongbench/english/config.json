@@ -1,5 +1,5 @@
 {
-  "hash": "dd64b36cf190",
+  "hash": "19203f9b2a57",
   "config": {
     "name": "e5_hindi_mmlongbench",
     "model": {
@@ -92,7 +92,7 @@
       "revision": "ac3daf0ecd37be3b6957764a9179ab2b07fa9d6a",
       "num_beams": 5,
       "max_length": 256,
-      "use_cache": true,
+      "use_cache": false,
       "device": null
     },
     "judge": {

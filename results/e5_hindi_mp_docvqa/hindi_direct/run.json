@@ -1,5 +1,5 @@
 {
-  "created": "2026-12-26T17:00:18+00:00",
+  "created": "2026-12-27T10:36:52+00:00",
   "argv": [
     "scripts/run_eval.py",
     "--config",
@@ -10,14 +10,10 @@
     "data.benchmark=mp_docvqa",
     "--set",
     "model.endpoint=bharatgen-api",
-    "--from-cache",
-    "--variant",
-    "english",
-    "--variant",
-    "hindi_direct"
+    "--from-cache"
   ],
   "git": {
-    "commit": "fc606ec22ecf5dc00f75ce9ca0d391d6dae4bee1",
+    "commit": "9019b0662e348b11203498c02f10a6fdd7cfb469",
     "dirty": false,
     "changed_files": []
   },
