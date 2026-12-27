@@ -36,6 +36,7 @@ from patram_ref.ingest import render_page  # noqa: E402
 from patram_ref.pipeline import System  # noqa: E402
 
 NOT_FOUND = "Not found in these documents."
+UNFINISHED = "Patram did not finish its answer. Try a more specific question."
 DEVANAGARI = re.compile(r"[\u0900-\u097F]")
 THUMB_DPI = 80
 DEMO_CACHE = Path("data") / "cache" / "demo"
@@ -142,6 +143,8 @@ def ask(lib: Library | None, question: str, answer_lang: str = "en") -> Answer:
                      "Install the search model with pip install -e .[retrieval].")
     if pred.answer is None:
         return Answer(NOT_FOUND, False, " ".join(notes), [], "")
+    if pred.meta.get("unfinished"):
+        return Answer(UNFINISHED, False, " ".join(notes), [], "")
     if not pred.citations:
         notes.append("Patram gave no source for this answer. Check it before you rely on it.")
     pages, cited = [], {c.key for c in pred.citations}

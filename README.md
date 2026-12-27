@@ -34,7 +34,15 @@ Scores are ANLS (0 to 1) on the test sets, with 95% bootstrap confidence interva
 
 **What limits the score.** On MMLongBench-Doc, all the evidence is in the prompt for 83% of answerable questions, but ANLS on those is only 0.24. Answering, not retrieval, is the weak step. Less context helps there: a 2k text budget instead of 8k adds 0.062 (p = 0.003), and 16k loses 0.038 (p = 0.02). The final system keeps 8k, because changing it after seeing test scores would tune it on the test set.
 
-**Hindi questions, searched directly (E5).** On the custom set ANLS falls from 0.754 to 0.453 (p < 0.001, 42 pairs). The two benchmarks, with 40 pairs each, show no significant change.
+**Hindi questions (E5).** The same questions in English, in Hindi searched directly, and in Hindi translated to English first with IndicTrans2:
+
+| Test set | Pairs | English | Hindi, direct | Hindi, translated first |
+| --- | --- | --- | --- | --- |
+| Custom | 42 | 0.754 | 0.453 | 0.686 |
+| MP-DocVQA | 40 | 0.744 | 0.727 | 0.694 |
+| MMLongBench-Doc | 40 | 0.147 | 0.197 | 0.199 |
+
+On the custom set, direct Hindi loses 0.301 against English (p < 0.001), and translating first wins most of it back. No other difference from English is significant. These runs search only the documents with paired questions, so the English scores differ from the first table. Query latency is not reported for the translated runs: the translations were timed on a busy laptop CPU.
 
 p-values are paired and not corrected for the number of comparisons. Per-question predictions and scores are in `results/`.
 

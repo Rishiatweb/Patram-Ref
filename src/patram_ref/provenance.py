@@ -34,7 +34,8 @@ def _run(cmd: list[str]) -> str | None:
 
 
 def git_state() -> dict[str, Any]:
-    status = _run(["git", "status", "--porcelain", "--untracked-files=no"])
+    # results/ is output: re-running an experiment rewrites it, which must not block the next variant.
+    status = _run(["git", "status", "--porcelain", "--untracked-files=no", "--", ".", ":(exclude)results"])
     return {"commit": _run(["git", "rev-parse", "HEAD"]), "dirty": bool(status) if status is not None else None,
             "changed_files": status.splitlines() if status else []}
 

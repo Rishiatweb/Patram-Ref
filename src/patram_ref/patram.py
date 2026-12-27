@@ -83,6 +83,13 @@ def parse_answer(text: str) -> tuple[str | None, list[int]]:
     return answer, list(dict.fromkeys(tags))
 
 
+def is_unfinished(text: str) -> bool:
+    """The model worked through the question but never reached its answer line, e.g. because it
+    repeated itself until it ran out of tokens. parse_answer then returns the working. Scores keep
+    it as a (wrong) answer, as in the frozen test runs; the demo and the CLI do not show it as one."""
+    return "WORK:" in text.upper() and not _ANSWER_RE.search(text)
+
+
 def _data_url(image: Image.Image) -> str:
     buf = io.BytesIO()
     image.convert("RGB").save(buf, format="PNG")

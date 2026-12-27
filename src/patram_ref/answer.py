@@ -12,7 +12,7 @@ from typing import Any, Callable
 from PIL import Image
 
 from .cache import AnswerCache
-from .patram import ANSWER_PROMPT_ABSTAIN, ANSWER_PROMPT_FORCED, ANSWER_PROMPT_STEPS, LANG_NAMES, PatramClient, parse_answer
+from .patram import ANSWER_PROMPT_ABSTAIN, ANSWER_PROMPT_FORCED, ANSWER_PROMPT_STEPS, LANG_NAMES, PatramClient, is_unfinished, parse_answer
 from .records import PageRef, Prediction, RetrievedChunk
 from .retrieve import pack_budget
 from .tokens import count_tokens
@@ -79,13 +79,20 @@ def answer_question(
     prompt = build_prompt(question, packed, image_refs, cfg)
     key = [prompt, *[f"{r.doc_id}:{r.page_index}" for r in image_refs], client.revision or "", str(client.max_new_tokens)]
     t0 = time.perf_counter()
+    max_tokens = int(cfg.get("max_answer_tokens", 512))
     cached = cache.get(key) if cache else None
+    if cached is not None and cached.get("max_tokens", max_tokens) != max_tokens:
+        # Same request with another answer limit: keep both. Entries written before the limit was
+        # recorded have no max_tokens and are used as they are.
+        key.append(f"max_answer_tokens={max_tokens}")
+        cached = cache.get(key)
     if cached is None and not allow_calls:
         raise RuntimeError(f"offline mode: no cached answer for {qid}; run with the Patram server")
     if cached is None:
         images = [page_image(r) for r in image_refs]
-        result = client.chat(images, prompt, max_tokens=int(cfg.get("max_answer_tokens", 512)))
-        cached = {"text": result["text"], "usage": result["usage"], "latency_s": result["latency_s"]}
+        result = client.chat(images, prompt, max_tokens=max_tokens)
+        cached = {"text": result["text"], "usage": result["usage"], "latency_s": result["latency_s"],
+                  "max_tokens": max_tokens}
         if cache:
             cache.put(key, cached)
         calls = 1
@@ -111,5 +118,6 @@ def answer_question(
         context_tokens=count_tokens(prompt) + len(image_refs) * image_cost,
         model_calls=calls,
         latency_s=time.perf_counter() - t0 if calls else float(cached.get("latency_s", 0.0)),
-        meta={"packed": [rc.chunk.chunk_id for rc in packed], "images": [r.cite() for r in image_refs]},
+        meta={"packed": [rc.chunk.chunk_id for rc in packed], "images": [r.cite() for r in image_refs],
+              **({"unfinished": True} if is_unfinished(cached["text"]) else {})},
     )
