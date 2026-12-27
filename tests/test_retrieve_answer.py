@@ -87,3 +87,39 @@ def test_cached_answers_without_a_recorded_limit_are_still_used(tmp_path):
     f = next(tmp_path.rglob("*.json"))
     f.write_text(json.dumps({"text": "ANSWER: old\nSOURCES:", "usage": {}, "latency_s": 0.0}), encoding="utf-8")
     assert _ask(client, cache, 1024) == "old" and client.limits == [512]
+
+
+def test_cached_vectors_need_no_model(tmp_path, monkeypatch):
+    from patram_ref import retrieve
+
+    calls = []
+
+    class Model:
+        def encode(self, texts, **kwargs):
+            calls.append(texts)
+            return {"dense_vecs": [[1.0, 0.0] if "tax" in t else [0.0, 1.0] for t in texts]}
+
+    chunks = [Chunk(f"c{i}", t, [PageRef("d", i)]) for i, t in enumerate(["board members", "tax receipts"])]
+    cfg = {"method": "dense", "dense_model": "m"}
+    monkeypatch.setattr(retrieve, "_embedder", lambda name: Model())
+    first = [r.chunk.chunk_id for r in Retriever(chunks, cfg, tmp_path).search("tax?")]
+    assert first == ["c1", "c0"] and len(calls) == 2
+
+    def no_model(name):
+        raise AssertionError("the model was loaded")
+
+    monkeypatch.setattr(retrieve, "_embedder", no_model)
+    assert [r.chunk.chunk_id for r in Retriever(chunks, cfg, tmp_path).search("tax?")] == first
+    with pytest.raises(AssertionError, match="loaded"):
+        Retriever(chunks, cfg, tmp_path).search("another question")
+
+
+def test_own_documents_stay_out_of_the_published_cache():
+    import argparse
+
+    from patram_ref import cli
+
+    args = argparse.Namespace(config=cli.DEFAULT_CONFIG, set=None)
+    assert cli._cfg(args)["paths"]["cache"] == "data/cache/own"
+    args.set = ["paths.cache=x"]
+    assert cli._cfg(args)["paths"]["cache"] == "x"

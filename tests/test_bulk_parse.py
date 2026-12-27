@@ -273,7 +273,11 @@ def test_cache_archive_is_deterministic_and_checked(tmp_path, monkeypatch):
         f = cache / "patram" / "abcdef1234" / "markdown" / f"{i}.json"
         f.parent.mkdir(parents=True, exist_ok=True)
         f.write_text(json.dumps({"page": i}), encoding="utf-8")
+    vector = cache / "embeddings" / "queries" / "q.npy"
+    vector.parent.mkdir(parents=True)
+    vector.write_bytes(b"vector")
     ca.pack()
+    ca.pack_embeddings()
     archive = dist / "patram-cache-abcdef12.tar.gz"
     first = archive.read_bytes()
     ca.pack()
@@ -283,6 +287,9 @@ def test_cache_archive_is_deterministic_and_checked(tmp_path, monkeypatch):
     shutil.rmtree(cache)
     ca.unpack(archive)
     assert json.loads((cache / "patram/abcdef1234/markdown/2.json").read_text(encoding="utf-8")) == {"page": 2}
+    assert not vector.exists()  # search vectors are in their own archive
+    ca.unpack(dist / "patram-embeddings.tar.gz")
+    assert vector.read_bytes() == b"vector"
 
     archive.write_bytes(first[:-10] + b"0" * 10)
     with pytest.raises(SystemExit, match="SHA-256"):
