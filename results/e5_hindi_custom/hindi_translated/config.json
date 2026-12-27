@@ -1,5 +1,5 @@
 {
-  "hash": "73cff706350a",
+  "hash": "e8595af52aac",
   "config": {
     "name": "e5_hindi_custom",
     "model": {
@@ -100,8 +100,8 @@
       "sources": [
         "custom"
       ],
-      "id": "Qwen/Qwen2.5-7B-Instruct",
-      "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+      "id": "Qwen/Qwen2.5-7B-Instruct-GGUF:q4_k_m",
+      "revision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f",
       "server_url": "http://localhost:8001/v1",
       "served_name": "judge",
       "max_new_tokens": 200,

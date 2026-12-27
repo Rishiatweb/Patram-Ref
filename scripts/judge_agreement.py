@@ -7,8 +7,8 @@
 `sample` draws items from scored runs (scores.jsonl written with the judge on): answer items
 (answerable questions with an answer, any judge method) and, with --citations N, cited pages.
 The draw is seeded and takes categories in turn, so tables, charts, text and multi-page
-questions are all covered. The CSV holds what a labeller needs (question, gold answer,
-prediction, and for citations an excerpt of the page text) and never the judge's verdict.
+questions are all covered; an answer or citation that several runs share is drawn once. The CSV holds what a labeller needs (question, gold answer,
+prediction, and for citations the page text the judge saw) and never the judge's verdict.
 
 `report` compares the labels with the judge's verdicts: agreement, Cohen's kappa, the
 confusion table and every disagreement, overall and by judge method. It writes
@@ -33,7 +33,6 @@ OUT = ROOT / "results" / "judge" / "agreement.json"
 QUESTIONS = ROOT / "data" / "manifests" / "custom_questions.jsonl"
 FIELDS = ["item_id", "kind", "run", "qid", "lang", "category", "question", "gold", "prediction", "page",
           "page_text", "label", "labeller", "notes"]
-EXCERPT = 2500
 
 
 def _rows(run: Path) -> list[dict]:
@@ -68,16 +67,21 @@ def sample(runs: list[Path], n: int, n_cit: int, seed: int, out: Path) -> None:
     if out.exists():
         sys.exit(f"{out} exists; labels are never overwritten. Move it away to draw a new sample.")
     qtext = _questions()
-    answers, cits = [], []
+    answers, cits, seen = [], [], set()
     for run in runs:
         rel = run.resolve().relative_to(ROOT).as_posix() if run.resolve().is_relative_to(ROOT) else str(run)
         for r in _rows(run):
             if "judge_method" not in r:
                 continue
-            if r["answerable"] and not r["abstained"]:
+            key = (r["pair_id"] or r["qid"], r["answer"])
+            if r["answerable"] and not r["abstained"] and key not in seen:
+                seen.add(key)
                 answers.append({"kind": "answer", "run": rel, "qid": r["qid"], "lang": r["lang"],
                                 "category": r["category"], "gold": " | ".join(r["gold"]), "prediction": r["answer"]})
             for v in r.get("citation_verdicts", []):
+                if (*key, v["page"]) in seen:
+                    continue
+                seen.add((*key, v["page"]))
                 cits.append({"kind": "citation", "run": rel, "qid": r["qid"], "lang": r["lang"],
                              "category": r["category"], "gold": " | ".join(r["gold"]),
                              "prediction": r["answer"], "page": v["page"]})
@@ -87,13 +91,13 @@ def sample(runs: list[Path], n: int, n_cit: int, seed: int, out: Path) -> None:
     if len(picked) < n + n_cit:
         print(f"note: only {len(picked)} items available")
     from patram_ref.config import load_config
-    from patram_ref.eval.judge import cited_page_text
+    from patram_ref.eval.judge import PAGE_CHARS, cited_page_text
     from patram_ref.records import PageRef
 
     cfg = load_config(ROOT / "configs" / "base.yaml")
     pdfs = {p.stem: p for p in (ROOT / cfg["paths"]["pdfs"]).rglob("*.pdf")}
     out.parent.mkdir(parents=True, exist_ok=True)
-    with out.open("w", newline="", encoding="utf-8") as f:
+    with out.open("w", newline="", encoding="utf-8-sig") as f:
         w = csv.DictWriter(f, fieldnames=FIELDS)
         w.writeheader()
         for i, it in enumerate(picked, 1):
@@ -102,7 +106,7 @@ def sample(runs: list[Path], n: int, n_cit: int, seed: int, out: Path) -> None:
                 doc_id, _, p = it["page"].rpartition(", p.")
                 text, _ = cited_page_text(PageRef(doc_id, int(p) - 1), pdfs, cfg)
             w.writerow({**it, "item_id": f"j{i:03d}", "question": qtext.get(it["qid"], ""),
-                        "page": it.get("page", ""), "page_text": text[:EXCERPT], "label": "", "labeller": "",
+                        "page": it.get("page", ""), "page_text": text[:PAGE_CHARS], "label": "", "labeller": "",
                         "notes": ""})
     kinds = Counter(it["kind"] for it in picked)
     print(f"{out}: {kinds['answer']} answer and {kinds['citation']} citation items to label")
@@ -125,7 +129,10 @@ def _summary(items: list[dict]) -> dict:
 
 
 def report(labels: Path, out: Path) -> None:
-    rows = list(csv.DictReader(labels.open(encoding="utf-8")))
+    # utf-8-sig: Excel needs the byte-order mark to show ₹ and Hindi, and writes it back.
+    rows = list(csv.DictReader(labels.open(encoding="utf-8-sig")))
+    for r in rows:
+        r["label"] = r["label"].strip().lower()
     allowed = {"answer": {"correct", "incorrect"}, "citation": {"supported", "not_supported"}}
     bad = [r["item_id"] for r in rows if r["label"].strip() and r["label"].strip() not in allowed[r["kind"]]]
     if bad:

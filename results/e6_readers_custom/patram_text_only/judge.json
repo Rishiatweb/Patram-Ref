@@ -1,0 +1,15 @@
+{
+  "id": "Qwen/Qwen2.5-7B-Instruct-GGUF:q4_k_m",
+  "revision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f",
+  "prompt_version": "v1",
+  "model_calls": 60,
+  "offline": false,
+  "server": {
+    "endpoint": null,
+    "url": "http://localhost:8001/v1",
+    "models": [
+      "judge"
+    ],
+    "vllm_version": null
+  }
+}
