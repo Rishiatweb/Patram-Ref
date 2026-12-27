@@ -22,3 +22,4 @@ dist/
 # Local vLLM server output (kaggle_serve.py)
 results/env/vllm.log
 results/env/vllm.pid
+/models/

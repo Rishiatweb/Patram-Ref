@@ -83,6 +83,9 @@ def run(config: str, variants: list[str] | None, overrides: list[str], rescore: 
     if len(rows_by_variant) > 1:
         print()
         print(paired_table(rows_by_variant, baseline=next(iter(rows_by_variant))))
+        if all(any(r.get("judge_correct") is not None for r in rows) for rows in rows_by_variant.values()):
+            print()
+            print(paired_table(rows_by_variant, baseline=next(iter(rows_by_variant)), key="judge_correct"))
     return summaries
 
 

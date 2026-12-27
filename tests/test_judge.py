@@ -162,3 +162,30 @@ def test_offline_without_cached_verdicts_skips_judging(tmp_path, monkeypatch):
     assert rows[0]["judge_method"] == "rule:exact"
     rec = json.loads((tmp_path / "judge.json").read_text(encoding="utf-8"))
     assert rec["revision"] == cfg["judge"]["revision"] and rec["model_calls"] == 0
+
+
+def test_sample_draws_shared_answers_once_and_survives_excel(tmp_path):
+    ja = _agreement()
+    runs = []
+    for name, second in (("a", "2"), ("b", "₹3")):  # q0 has the same answer in both runs
+        run = tmp_path / name
+        run.mkdir()
+        scores = [{"qid": f"q{i}", "pair_id": None, "judge_correct": 1.0, "judge_method": "llm", "answerable": True,
+                   "abstained": False, "lang": "en", "category": "table", "gold": ["1"], "answer": a}
+                  for i, a in enumerate(["1", second])]
+        (run / "scores.jsonl").write_text("\n".join(json.dumps(s) for s in scores), encoding="utf-8")
+        runs.append(run)
+    labels = tmp_path / "labels.csv"
+    ja.sample(runs, 10, 0, 13, labels)
+    assert labels.read_bytes().startswith(b"\xef\xbb\xbf")  # Excel shows ₹ and Hindi only with the mark
+    rows = list(csv.DictReader(labels.open(encoding="utf-8-sig")))
+    assert sorted((r["qid"], r["prediction"]) for r in rows) == [("q0", "1"), ("q1", "2"), ("q1", "₹3")]
+    assert not any(r["label"] for r in rows) and not any("judge" in k for k in rows[0])
+
+    with labels.open("w", newline="", encoding="utf-8-sig") as f:
+        w = csv.DictWriter(f, fieldnames=ja.FIELDS)
+        w.writeheader()
+        w.writerows({**r, "label": " Correct "} for r in rows)
+    out = tmp_path / "agreement.json"
+    ja.report(labels, out)
+    assert json.loads(out.read_text(encoding="utf-8"))["answer"]["overall"]["agreement"] == 1.0

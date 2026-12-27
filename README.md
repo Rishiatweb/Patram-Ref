@@ -46,6 +46,19 @@ Scores are ANLS (0 to 1) on the test sets, with 95% bootstrap confidence interva
 
 On the custom set, direct Hindi loses 0.301 against English (p < 0.001), and translating first wins most of it back. No other difference from English is significant. These runs search only the documents with paired questions, so the English scores differ from the first table. Query latency is not reported for the translated runs: the translations were timed on a busy laptop CPU.
 
+**Judged scores (custom set).** ANLS marks "Exempt" wrong when the reference is "exempt from income tax", and gives partial credit to wrong numbers. The [judge](#judging-free-form-answers-custom-set) scores each answer as right or wrong, and each cited page as supporting the answer or not:
+
+| Custom set, 42 questions | ANLS | Judged correct | Cited pages that support the answer |
+| --- | --- | --- | --- |
+| Patram (final system) | 0.754 | 0.714 (0.571–0.833) | 0.659 |
+| Docling | 0.729 | 0.714 (0.571–0.857) | 0.607 |
+| Docling, table padding removed | 0.647 | 0.643 (0.500–0.786) | 0.561 |
+| PyMuPDF | 0.629 | 0.690 (0.548–0.833) | 0.633 |
+| Hindi, direct | 0.453 | 0.476 (0.333–0.643) | 0.464 |
+| Hindi, translated first | 0.686 | 0.643 (0.500–0.786) | 0.640 |
+
+The judge agrees with ANLS on the readers (no significant difference from Patram) and on direct Hindi (0.238 below English, p = 0.003). Translating first gains 0.167 over direct Hindi, but on this score that is not significant (p = 0.08). Less context helps here too: a 4k text budget is judged correct on 0.810 against 0.714 for the final system's 8k (p = 0.03). Fixed rules decide most answers: the judge model decided 5 of the final system's 42, but every citation verdict is the model's. Its agreement with people has not been measured yet, so read citation support with care.
+
 p-values are paired and not corrected for the number of comparisons. Per-question predictions and scores are in `results/`.
 
 ## Pipeline
@@ -243,16 +256,19 @@ Benchmarks keep their own metrics (ANLS for MP-DocVQA, the published protocol fo
 
 1. **Exact:** the normalized answer equals a gold alternative, numbers included: correct.
 2. **Number rule:** if no gold alternative's numbers all appear in the answer, it is incorrect, with no model call. Numbers are read with scale words (lakh, crore, lakh crore, million, billion), Indian digit grouping, Devanagari digits and number words. An answer may round the gold number only if it keeps three significant figures: "53.47 lakh crore" passes for "₹53,47,315 crore"; "8%" fails for "8.05%".
-3. **Judge model:** Qwen2.5-7B-Instruct (Apache-2.0, a different model family from Patram's decoder), pinned in `configs/base.yaml`, greedy decoding, a fixed rubric (units and scale, direction words, every part of a multi-part question, no hedging).
+3. **Judge model:** Qwen2.5-7B-Instruct in Qwen's own 4-bit build (`Qwen2.5-7B-Instruct-GGUF`, `q4_k_m`; Apache-2.0, a different model family from Patram's decoder), pinned in `configs/base.yaml`, greedy decoding, a fixed rubric (units and scale, direction words, every part of a multi-part question, no hedging).
 
 The same model checks whether each cited page supports the answer (`citation_support`), reading the page as Patram parsed it in Markdown, or its PDF text layer if no parse is cached, so every reader is checked against the same text. Hindi questions are judged with their English pair's text. Every verdict is cached, so `--offline` reproduces judged scores.
 
-On Kaggle, Patram and the judge take turns on the two T4s: predict with Patram, then stop it and serve the judge, then re-score:
+The 4-bit build runs on a 6 GB GPU with [llama.cpp](https://github.com/ggml-org/llama.cpp) (build 10679 used here). We first planned the full FP16 weights on Kaggle; the committed verdicts come from the 4-bit build, and the two may differ on some answers. Predictions are already saved, so only the judge has to run:
 
 ```bash
-vllm serve Qwen/Qwen2.5-7B-Instruct --revision a09a35458c702b33eeacc393d103063234e8bc28 \
-  --served-model-name judge --port 8001 --dtype float16 --tensor-parallel-size 2 --max-model-len 8192
-python scripts/run_eval.py --config configs/final.yaml --rescore       # adds judge_correct, citation_support
+hf download Qwen/Qwen2.5-7B-Instruct-GGUF --revision bb5d59e06d9551d752d08b292a50eb208b07ab1f \
+  --include "*q4_k_m*" --local-dir models/judge
+llama-server -m models/judge/qwen2.5-7b-instruct-q4_k_m-00001-of-00002.gguf \
+  --alias judge --port 8001 --ctx-size 8192 --parallel 1
+python scripts/run_eval.py --config configs/final.yaml --set name=final_custom --set data.benchmark=custom \
+  --set model.endpoint=bharatgen-api --rescore       # adds judge_correct, citation_support
 ```
 
 Agreement with people: `python scripts/judge_agreement.py sample --run results/<experiment>/<variant> --n 50` writes `data/manifests/judge_labels.csv` without the judge's verdicts; a person fills the `label` column; `python scripts/judge_agreement.py report` gives agreement, Cohen's kappa and every disagreement in `results/judge/agreement.json`.
