@@ -1,0 +1,110 @@
+{
+  "labels": "data/manifests/judge_labels.csv",
+  "labellers": [
+    "AI draft (claude-opus-5-6), checked by Rishiatweb"
+  ],
+  "unlabelled": 0,
+  "answer": {
+    "overall": {
+      "n": 30,
+      "agreement": 1.0,
+      "kappa": 1.0,
+      "confusion": {
+        "label=correct judge=correct": 10,
+        "label=incorrect judge=incorrect": 20
+      }
+    },
+    "by_method": {
+      "llm": {
+        "n": 8,
+        "agreement": 1.0,
+        "kappa": 1.0,
+        "confusion": {
+          "label=correct judge=correct": 6,
+          "label=incorrect judge=incorrect": 2
+        }
+      },
+      "rule:exact": {
+        "n": 4,
+        "agreement": 1.0,
+        "kappa": null,
+        "confusion": {
+          "label=correct judge=correct": 4
+        }
+      },
+      "rule:number": {
+        "n": 18,
+        "agreement": 1.0,
+        "kappa": null,
+        "confusion": {
+          "label=incorrect judge=incorrect": 18
+        }
+      }
+    },
+    "disagreements": []
+  },
+  "citation": {
+    "overall": {
+      "n": 20,
+      "agreement": 0.85,
+      "kappa": 0.5714285714285713,
+      "confusion": {
+        "label=not_supported judge=not_supported": 14,
+        "label=not_supported judge=supported": 2,
+        "label=supported judge=not_supported": 1,
+        "label=supported judge=supported": 3
+      }
+    },
+    "by_method": {
+      "llm": {
+        "n": 20,
+        "agreement": 0.85,
+        "kappa": 0.5714285714285713,
+        "confusion": {
+          "label=not_supported judge=not_supported": 14,
+          "label=not_supported judge=supported": 2,
+          "label=supported judge=not_supported": 1,
+          "label=supported judge=supported": 3
+        }
+      }
+    },
+    "disagreements": [
+      {
+        "item_id": "j033",
+        "qid": "c019",
+        "question": "By what percentage did the Centre's capital expenditure on transfers to States grow year on year in FY25 (provisional actuals)?",
+        "gold": "34.9 per cent | 34.9%",
+        "prediction": "34.1%",
+        "page": "economic-survey-2025-26-ch02-fiscal, p.19",
+        "label": "not_supported",
+        "judge": "supported",
+        "method": "llm",
+        "notes": "page says 34.9, not 34.1"
+      },
+      {
+        "item_id": "j036",
+        "qid": "c031",
+        "question": "By how much did India's overall labour force participation rate (age 15+) change between March 2026 and June 2026, according to the PLFS monthly press notes?",
+        "gold": "fell by 1.0 percentage point | decreased by 1 percentage point, from 55.4% to 54.4% | -1.0 percentage point",
+        "prediction": "-1.0 percentage points",
+        "page": "plfs-monthly-press-note-jun-2026, p.3",
+        "label": "supported",
+        "judge": "not_supported",
+        "method": "llm",
+        "notes": "chart on the page: March 55.4, June 54.4"
+      },
+      {
+        "item_id": "j041",
+        "qid": "c007",
+        "question": "What are the Revised Estimates of the effective revenue deficit for 2025-26, in rupees crore?",
+        "gold": "₹2,18,613 crore | 2,18,613 crore | 218613",
+        "prediction": "96654",
+        "page": "budget-at-a-glance-2026-27, p.8",
+        "label": "not_supported",
+        "judge": "supported",
+        "method": "llm",
+        "notes": "96654 is on the page, but as the Budget Estimate, not the Revised Estimate"
+      }
+    ]
+  }
+}
