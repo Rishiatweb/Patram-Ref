@@ -1,12 +1,77 @@
-# Patram-Ref
+<p align="center">
+  <img src="docs/assets/logo.svg" alt="Patram-Ref logo: a page carrying the BharatGen mark" width="120">
+</p>
 
-**Read, then retrieve: answers from across many documents, each with its source page, or a clear "not found". Built on Patram 1.5.**
+<h1 align="center">Patram-Ref</h1>
 
-BharatGen Hackathon 2026, Track 2. Patram 1.5 reads PDF pages into Markdown, HTML or JSON. We chunk and index that output, then Patram answers questions from the retrieved evidence and page images. Each answer cites its source pages, or the system says "not found".
+<p align="center">
+  <b>Ask a question across many PDFs. Get an answer with its source page, or a clear "not found".</b><br>
+  Built on Patram 1.5. Ask in English or Hindi.
+</p>
 
-The final system was frozen on development data and then run once on each test set. The plan is in [docs/experiment-plan.md](docs/experiment-plan.md).
+<p align="center">
+  <a href="https://github.com/Rishiatweb/Patram-Ref/actions/workflows/ci.yml"><img src="https://github.com/Rishiatweb/Patram-Ref/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI status"></a>
+</p>
+
+<p align="center">
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#how-it-works">How it works</a> ·
+  <a href="#results">Results</a> ·
+  <a href="#reproduce-our-results">Reproduce our results</a> ·
+  <a href="docs/experiment-plan.md">Experiment plan</a>
+</p>
+
+Patram-Ref answers questions over a collection of PDFs such as budgets, surveys and scanned reports. Patram 1.5 reads every page, a search step finds the passages that matter, and Patram answers from them and from the page images. Each answer names the pages it came from. If the documents don't contain the answer, the system is built to say so instead of guessing.
+
+It is our entry for the BharatGen Hackathon 2026, Track 2, "Read, then retrieve".
+
+![The demo page answering "What was the unemployment rate in rural areas in July-September 2026?" with 4.3% and its source, page 6 of the quarterly press note](docs/assets/demo.png)
+
+## What we found
+
+- **Answering is the weak step, not search.** On long documents (MMLongBench-Doc), all the evidence reached the model for 83% of answerable questions, but the answer score on those was only 0.24 out of 1.
+- **Patram reads scans better than Docling when the model sees only text:** 0.64 against 0.51 on MP-DocVQA (exploratory). Once page images are added, the two do not differ significantly.
+- **Translating Hindi questions to English first helps on our Government of India set:** 0.69, against 0.45 when searching in Hindi directly. The same questions in English score 0.75.
+- **"Not found" is not solved.** The system wrongly answered 60% of the unanswerable MMLongBench-Doc questions, and none of the 6 in our own set.
+
+The numbers behind each point are in [Results](#results).
+
+## Quick start
+
+You need Python 3.10 or newer and access to Patram 1.5: either [BharatGen's hosted API](#bharatgens-hosted-api-no-gpu) or [your own GPU server](#gpu-setup-serve-patram-15). To check our results without either, go to [Reproduce our results](#reproduce-our-results).
+
+```bash
+git clone https://github.com/Rishiatweb/Patram-Ref && cd Patram-Ref
+pip install -e .[demo,retrieval]
+cp .env.example .env        # then set PATRAM_API_URL and PATRAM_API_KEY
+python app/demo.py          # opens on http://127.0.0.1:7860
+```
+
+Upload PDFs (up to 100 pages in total), press **Read documents**, and ask. Or use the command line, which searches every PDF in a folder:
+
+```bash
+patram-ref ask --pdfs path/to/pdfs --set model.endpoint=bharatgen-api "What was the total expenditure in 2024-25?"
+patram-ref ask --pdfs path/to/pdfs --set model.endpoint=bharatgen-api --lang hi "2024-25 में कुल व्यय कितना था?"
+```
+
+## How it works
+
+```text
+PDFs → page images (doc_id, 0-based page_index, printed page_label)
+     → Patram parse (markdown | html | json; whole_page | element_crop | tile_2x2), cached
+     → chunks (fixed | page | element-aware)
+     → index (BM25 + bge-m3, reciprocal rank fusion)
+     → Patram answer from evidence text + up to 3 page images
+     → answer with [doc, page] citations, or "not found"
+```
+
+1. **Read.** Patram turns each page image into Markdown, HTML or JSON. The final system uses Markdown.
+2. **Search.** The text is cut into chunks and searched by keyword (BM25) and by meaning (bge-m3), and the two rankings are merged.
+3. **Answer.** Patram gets the best passages and up to three page images, and replies with an answer and its pages, or "not found".
 
 ## Results
+
+The final system was frozen on development data and then run once on each test set. The plan is in [docs/experiment-plan.md](docs/experiment-plan.md).
 
 Scores are ANLS (0 to 1) on the test sets, with 95% bootstrap confidence intervals. All answers come from Patram 1.5. "False answers" is the share of unanswerable questions that got an answer.
 
@@ -16,7 +81,9 @@ Scores are ANLS (0 to 1) on the test sets, with 95% bootstrap confidence interva
 | MP-DocVQA subset | 250 | 0.714 (0.659–0.767) | 0.892 | 0.857 | – |
 | Custom (Government of India) | 42 | 0.754 (0.628–0.866) | 0.917 | 0.786 | 0 of 6 |
 
-**Readers (E6).** Only the document reader changes; chunking, retrieval and answering stay the same.
+### Patram against other readers
+
+Experiment E6. Only the document reader changes; chunking, retrieval and answering stay the same.
 
 | Evidence given to the model | Reader | MMLongBench-Doc | MP-DocVQA | Custom |
 | --- | --- | --- | --- | --- |
@@ -32,11 +99,20 @@ Scores are ANLS (0 to 1) on the test sets, with 95% bootstrap confidence interva
 - With page images, Patram and Docling do not differ significantly on any set. PyMuPDF fails on MP-DocVQA because those pages are scans.
 - With text only, Patram beats Docling by 0.04 on MMLongBench-Doc (p = 0.03) and 0.12 on MP-DocVQA (p < 0.001). The custom set shows no significant difference. These runs were added after seeing the first Patram and PyMuPDF test scores, so treat them as exploratory.
 
-**What limits the score.** On MMLongBench-Doc, all the evidence is in the prompt for 83% of answerable questions, but ANLS on those is only 0.24. Answering, not retrieval, is the weak step. Less context helps there: a 2k text budget instead of 8k adds 0.062 (p = 0.003), and 16k loses 0.038 (p = 0.02). The final system keeps 8k, because changing it after seeing test scores would tune it on the test set.
+### What limits the score
 
-**Failure types.** `scripts/failure_analysis.py` labels every wrong answer (ANLS below 0.5) by rule; the labels are in `results/failures/`. On MMLongBench-Doc, 367 of 514 answers are wrong: 74 answer an unanswerable question, 176 are wrong although all the evidence was in the prompt, 49 say "not found" although it was, 49 lack some or all of the evidence, and 11 never reach an answer. The other 8 come from a benchmark error: one PDF is not the document its 10 questions are about. Without those 10 questions the score is 0.267, and no conclusion changes; see [benchmarks.md](data/manifests/benchmarks.md).
+On MMLongBench-Doc, all the evidence is in the prompt for 83% of answerable questions, but ANLS on those is only 0.24. Answering, not retrieval, is the weak step. Less context helps there: a 2k text budget instead of 8k adds 0.062 (p = 0.003), and 16k loses 0.038 (p = 0.02). The final system keeps 8k, because changing it after seeing test scores would tune it on the test set.
 
-**Hindi questions (E5).** The same questions in English, in Hindi searched directly, and in Hindi translated to English first with IndicTrans2:
+<details>
+<summary>Failure types: why each wrong answer is wrong</summary>
+
+`scripts/failure_analysis.py` labels every wrong answer (ANLS below 0.5) by rule; the labels are in `results/failures/`. On MMLongBench-Doc, 367 of 514 answers are wrong: 74 answer an unanswerable question, 176 are wrong although all the evidence was in the prompt, 49 say "not found" although it was, 49 lack some or all of the evidence, and 11 never reach an answer. The other 8 come from a benchmark error: one PDF is not the document its 10 questions are about. Without those 10 questions the score is 0.267, and no conclusion changes; see [benchmarks.md](data/manifests/benchmarks.md).
+
+</details>
+
+### Hindi questions
+
+Experiment E5. The same questions in English, in Hindi searched directly, and in Hindi translated to English first with IndicTrans2:
 
 | Test set | Pairs | English | Hindi, direct | Hindi, translated first |
 | --- | --- | --- | --- | --- |
@@ -46,7 +122,9 @@ Scores are ANLS (0 to 1) on the test sets, with 95% bootstrap confidence interva
 
 On the custom set, direct Hindi loses 0.301 against English (p < 0.001), and translating first wins most of it back. No other difference from English is significant. These runs search only the documents with paired questions, so the English scores differ from the first table. Query latency is not reported for the translated runs: the translations were timed on a busy laptop CPU.
 
-**Judged scores (custom set).** ANLS marks "Exempt" wrong when the reference is "exempt from income tax", and gives partial credit to wrong numbers. The [judge](#judging-free-form-answers-custom-set) scores each answer as right or wrong, and each cited page as supporting the answer or not:
+### Judged scores on the custom set
+
+ANLS marks "Exempt" wrong when the reference is "exempt from income tax", and gives partial credit to wrong numbers. The [judge](#judging-free-form-answers-custom-set) scores each answer as right or wrong, and each cited page as supporting the answer or not:
 
 | Custom set, 42 questions | ANLS | Judged correct | Cited pages that support the answer |
 | --- | --- | --- | --- |
@@ -61,36 +139,46 @@ The judge agrees with ANLS on the readers (no significant difference from Patram
 
 p-values are paired and not corrected for the number of comparisons. Per-question predictions and scores are in `results/`.
 
-## Pipeline
+## Reproduce our results
 
-```text
-PDFs → page images (doc_id, 0-based page_index, printed page_label)
-     → Patram parse (markdown | html | json; whole_page | element_crop | tile_2x2), cached
-     → chunks (fixed | page | element-aware)
-     → index (BM25 + bge-m3, reciprocal rank fusion)
-     → Patram answer from evidence text + up to 3 page images
-     → answer with [doc, page] citations, or "not found"
+No GPU, API key or model download is needed. The [release](https://github.com/Rishiatweb/Patram-Ref/releases/tag/caches-2026-12-28) holds the cached Patram and Docling output, the judge's verdicts (9.5 MB) and the search vectors (152 MB).
+
+```bash
+pip install -e .[retrieval,benchmarks,dev]
+python scripts/download_benchmarks.py                     # ~800 MB, hash-checked
+gh release download caches-2026-12-28 --repo Rishiatweb/Patram-Ref --dir dist   # or download the 4 files into dist/
+python scripts/cache_archive.py unpack dist/patram-cache-02bef1fe.tar.gz
+python scripts/cache_archive.py unpack dist/patram-embeddings.tar.gz
+
+python scripts/reproduce.py final_      # rebuild the final system's results and compare with results/
+python scripts/reproduce.py             # the same for every committed result set
+
+# One experiment's full table, with confidence intervals and paired differences (rewrites results/final_custom)
+python scripts/run_eval.py --config configs/final.yaml --set name=final_custom --set data.benchmark=custom \
+  --set model.endpoint=bharatgen-api --offline
 ```
 
-## Layout
+<details>
+<summary>How each part is fixed: model, packages, data, caches, judge</summary>
 
-| Path | Contents |
+| What | How it is fixed |
 | --- | --- |
-| `src/patram_ref/` | `ingest`, `patram` (client and prompts), `readers` (Patram / PyMuPDF / Docling), `normalize`, `chunk`, `retrieve`, `answer`, `pipeline`, `runner`, `cli` |
-| `src/patram_ref/eval/` | metrics (ANLS, EM, evidence recall@k, abstention, bootstrap), scoring, report, LLM judge |
-| `src/patram_ref/benchmarks/` | loaders: `custom`, `mp_docvqa`, `mmlongbench` |
-| `configs/base.yaml` | defaults |
-| `configs/final.yaml` | the frozen system |
-| `configs/experiments/` | E1–E7. Each file lists `variants`, and each variant changes only the keys it names. |
-| `data/manifests/` | document lists, sources, licences, splits and questions (committed). See [SCHEMA.md](data/manifests/SCHEMA.md). |
-| `data/pdfs/`, `data/benchmarks/`, `data/cache/` | documents, benchmark files and cached model output (not committed) |
-| `results/<experiment>/<variant>/` | `predictions.jsonl`, `scores.jsonl`, `summary.json`, `config.json`, `parse_stats.json`, `run.json` (provenance) |
-| `results/env/` | GPU server record and smoke-test report |
-| `results/parse/<job>/<format>/report.json` | bulk-parse report: failures, truncated outputs, invalid JSON, latency, throughput, provenance |
-| `requirements/` | lockfile for the GPU machine and how to rebuild it |
-| `scripts/` | `run_eval.py`, `reproduce.py`, `parse_corpus.py`, `download_benchmarks.py`, `smoke_patram.py`, `model_manifest.py`, `gpu/setup_server.sh`, `gpu/kaggle_serve.py`, custom-set and Hindi tools |
-| `app/demo.py` | Gradio demo |
-| `docs/` | experiment plan |
+| Model | Commit and weight SHA-256 hashes in `data/manifests/model.json`; `model.revision` in `configs/base.yaml`. Runs that call the model refuse an unpinned revision. Every cache key includes the revision. |
+| Model server | The model's own vLLM patch and launcher. Image digest and patch hashes in `results/env/server.json`. Greedy decoding, checked by the smoke test. |
+| Python packages | `requirements/gpu-linux-py312.txt`, a full lockfile built by `requirements/compile.sh` with the model card's torch and transformers versions (`requirements/constraints.txt`). CI fails if it is out of date. |
+| Data | Manifests with dataset revisions, seeds, splits, question IDs and file hashes in `data/manifests/`. Downloads are hash-checked. |
+| Configuration | One YAML file per experiment; each variant changes only the keys it names. The full resolved config and its hash are saved with every run. |
+| Each run | `results/<experiment>/<variant>/run.json`: git commit and uncommitted changes, packages, GPU and driver, vLLM version, model revision and manifest hashes. `configs/final.yaml` refuses to run from uncommitted code. |
+| Re-running | Parse and answer caches; `--offline` rebuilds every table from caches without a GPU, and `--rescore` re-scores saved predictions. `scripts/cache_archive.py pack` writes the caches for the pinned revision to one deterministic archive with its SHA-256; `unpack` checks the hash before extracting. `pack --embeddings` writes the search vectors to a second archive. With both unpacked, `--offline` loads no model, so it runs on a laptop CPU. |
+| Parsing | Concurrent requests with retries on transient errors; failed pages are never cached and are retried on the next run. Outputs that hit the token limit are flagged as truncated. Greedy outputs can differ slightly between vLLM batch compositions, so experiments read the cache rather than re-parsing. |
+| Cleaning before chunking | `normalize.clean_raw`, the same for every reader: code fences are removed, HTML loses its CSS, and image descriptions become text. A page cut off at the token limit also loses a repeated tail (at least 10 exact repeats of up to 400 characters), and still counts as truncated. Cached raw output is never changed. |
+| Docling (E6) | Version pinned in `configs/base.yaml` (`parse.docling`) and `requirements/constraints.txt`; a different installed version refuses to parse. Version and options (OCR on, RapidOCR, TableFormer accurate) are the cache key, and the Docling cache is in the archive. |
+| Query translation | IndicTrans2 pinned in `configs/base.yaml` (`translate`), beam search as on its model card. Translations are committed in `data/translations/`, keyed by model, revision, decoding and text, so E5 reproduces without the model. Each keeps its measured latency, which counts in query cost. |
+| Judge | Model and revision pinned in `configs/base.yaml` (`judge`); the number rule and rubric are in code (`PROMPT_VERSION`). Verdicts cached by model, prompt and inputs, and included in the cache archive. |
+| Secrets | `HF_TOKEN`, `PATRAM_API_KEY` and the API URL from the environment or `.env` only; `.env` is ignored by git, and `run.json` records the URL by variable name. |
+| Model endpoint | `model.endpoint` (`local` or `bharatgen-api`) is recorded in `run.json`. API outputs are cached under `<revision>+bharatgen-api`, apart from our own server's, because the API's weights cannot be checked against the pinned revision. |
+
+</details>
 
 ## Setup
 
@@ -120,6 +208,9 @@ The URL and key are read from the environment or `.env` and never written to a c
 
 ### GPU setup: serve Patram 1.5
 
+<details>
+<summary>Linux GPU with 24 GB or more</summary>
+
 Patram 1.5 in BF16 needs a Linux GPU with 24 GB or more (L4, A10, RTX 3090/4090, A100), Docker with the NVIDIA container toolkit, and a Hugging Face token with the model's access terms accepted.
 
 ```bash
@@ -141,7 +232,10 @@ bash scripts/gpu/setup_server.sh 0 8000             # GPU id, port
 
 Set `answer.image_token_estimate` in `configs/base.yaml` to the measured image tokens per page.
 
-#### On Kaggle (2x T4, free)
+</details>
+
+<details>
+<summary>Kaggle, 2x T4 (free)</summary>
 
 Kaggle notebooks give two 16 GB T4s, no Docker and sessions of up to 12 hours. `scripts/gpu/kaggle_serve.py` runs the model's own `launch_vllm.sh` with a stand-in `docker` that only records the `docker run` command, then reproduces it without a container: the same vLLM version (from the image tag), the same patch files copied to where they were mounted, the same server flags. Three things change, and each is recorded under `deviations` in `results/env/server.json`:
 
@@ -163,7 +257,10 @@ Notebook settings: Accelerator **GPU T4 x2**, Internet **on**, and a secret name
 
 When a session ends, the server and anything outside `/kaggle/working` are gone. In a new session, unpack the archive (`python scripts/cache_archive.py unpack <archive>`) and re-run the same cells: every step skips what is already done, and `bulk_parse.py` parses only the pages not in the cache.
 
-#### Docling on Kaggle (CPU notebooks)
+</details>
+
+<details>
+<summary>Docling on Kaggle CPU notebooks</summary>
 
 Docling runs on CPU, at about 200 pages an hour on a laptop. Both jobs, 4,314 pages, run on Kaggle CPU notebooks, which run alongside the GPU notebook without using its GPU hours. A 16 GB laptop running other work swaps on the large scanned MP-DocVQA files, so E1 runs there too. `--set` splits the jobs across notebooks:
 
@@ -196,36 +293,22 @@ Each run writes one report per job, named by that job's sets (`results/parse/<jo
 
 To bring the results back, download each notebook's `dist/` archive and report, run `python scripts/cache_archive.py unpack <archive>` for each archive, and commit the reports. Then `python scripts/bulk_parse.py --reader docling --dry-run` should show nothing left to do.
 
-## Reproducibility
+</details>
 
-| What | How it is fixed |
+## Running experiments
+
+| Config | Question |
 | --- | --- |
-| Model | Commit and weight SHA-256 hashes in `data/manifests/model.json`; `model.revision` in `configs/base.yaml`. Runs that call the model refuse an unpinned revision. Every cache key includes the revision. |
-| Model server | The model's own vLLM patch and launcher. Image digest and patch hashes in `results/env/server.json`. Greedy decoding, checked by the smoke test. |
-| Python packages | `requirements/gpu-linux-py312.txt`, a full lockfile built by `requirements/compile.sh` with the model card's torch and transformers versions (`requirements/constraints.txt`). CI fails if it is out of date. |
-| Data | Manifests with dataset revisions, seeds, splits, question IDs and file hashes in `data/manifests/`. Downloads are hash-checked. |
-| Configuration | One YAML file per experiment; each variant changes only the keys it names. The full resolved config and its hash are saved with every run. |
-| Each run | `results/<experiment>/<variant>/run.json`: git commit and uncommitted changes, packages, GPU and driver, vLLM version, model revision and manifest hashes. `configs/final.yaml` refuses to run from uncommitted code. |
-| Re-running | Parse and answer caches; `--offline` rebuilds every table from caches without a GPU, and `--rescore` re-scores saved predictions. `scripts/cache_archive.py pack` writes the caches for the pinned revision to one deterministic archive with its SHA-256; `unpack` checks the hash before extracting. `pack --embeddings` writes the search vectors to a second archive. With both unpacked, `--offline` loads no model, so it runs on a laptop CPU. |
-| Parsing | Concurrent requests with retries on transient errors; failed pages are never cached and are retried on the next run. Outputs that hit the token limit are flagged as truncated. Greedy outputs can differ slightly between vLLM batch compositions, so experiments read the cache rather than re-parsing. |
-| Cleaning before chunking | `normalize.clean_raw`, the same for every reader: code fences are removed, HTML loses its CSS, and image descriptions become text. A page cut off at the token limit also loses a repeated tail (at least 10 exact repeats of up to 400 characters), and still counts as truncated. Cached raw output is never changed. |
-| Docling (E6) | Version pinned in `configs/base.yaml` (`parse.docling`) and `requirements/constraints.txt`; a different installed version refuses to parse. Version and options (OCR on, RapidOCR, TableFormer accurate) are the cache key, and the Docling cache is in the archive. |
-| Query translation | IndicTrans2 pinned in `configs/base.yaml` (`translate`), beam search as on its model card. Translations are committed in `data/translations/`, keyed by model, revision, decoding and text, so E5 reproduces without the model. Each keeps its measured latency, which counts in query cost. |
-| Judge | Model and revision pinned in `configs/base.yaml` (`judge`); the number rule and rubric are in code (`PROMPT_VERSION`). Verdicts cached by model, prompt and inputs, and included in the cache archive. |
-| Secrets | `HF_TOKEN`, `PATRAM_API_KEY` and the API URL from the environment or `.env` only; `.env` is ignored by git, and `run.json` records the URL by variable name. |
-| Model endpoint | `model.endpoint` (`local` or `bharatgen-api`) is recorded in `run.json`. API outputs are cached under `<revision>+bharatgen-api`, apart from our own server's, because the API's weights cannot be checked against the pinned revision. |
-
-## Usage
+| `e1_format` | Markdown vs HTML vs JSON |
+| `e2_chunking` | fixed vs page vs element-aware chunks |
+| `e2x_format_x_chunking` | does the best format change with the chunking? |
+| `e3_crop` | whole page vs element-region parsing (table and chart questions) |
+| `e4_abstention` | abstention prompt vs forced answer |
+| `e5_hindi` | English vs Hindi searched directly vs Hindi translated first |
+| `e6_readers` | Patram vs Docling vs PyMuPDF, with identical downstream steps |
+| `e7_components` | page images, retriever, context budget |
 
 ```bash
-# Ask a question over your own PDFs (searches all of them)
-patram-ref ask --pdfs path/to/pdfs "What was the total expenditure in 2024-25?"
-patram-ref ask --pdfs path/to/pdfs --lang hi "2024-25 में कुल व्यय कितना था?"
-
-# Demo page: upload PDFs, ask in English or Hindi, see the answer with its source pages
-pip install -e .[demo,retrieval]
-python app/demo.py                              # opens on http://127.0.0.1:7860
-
 # Bulk-parse the evaluation corpus (configs/parse_plan.yaml), resumable
 python scripts/bulk_parse.py --dry-run          # pages, cached, to do, time estimate
 python scripts/bulk_parse.py --job e1 --max-docs 2   # canary first
@@ -247,25 +330,6 @@ python scripts/run_eval.py --config configs/final.yaml --set retrieve.method=bm2
 ```
 
 Without your own Patram server, add `--set model.endpoint=bharatgen-api` to `patram-ref`, `parse_corpus.py` and `run_eval.py`, and `--endpoint bharatgen-api` to `bulk_parse.py`. The demo picks the API by itself when `PATRAM_API_KEY` is set.
-
-### Reproduce our results
-
-No GPU, API key or model download is needed. The [release](https://github.com/Rishiatweb/Patram-Ref/releases/tag/caches-2026-12-28) holds the cached Patram and Docling output, the judge's verdicts (9.5 MB) and the search vectors (152 MB).
-
-```bash
-pip install -e .[retrieval,benchmarks,dev]
-python scripts/download_benchmarks.py                     # ~800 MB, hash-checked
-gh release download caches-2026-12-28 --repo Rishiatweb/Patram-Ref --dir dist   # or download the 4 files into dist/
-python scripts/cache_archive.py unpack dist/patram-cache-02bef1fe.tar.gz
-python scripts/cache_archive.py unpack dist/patram-embeddings.tar.gz
-
-python scripts/reproduce.py final_      # rebuild the final system's results and compare with results/
-python scripts/reproduce.py             # the same for every committed result set
-
-# One experiment's full table, with confidence intervals and paired differences (rewrites results/final_custom)
-python scripts/run_eval.py --config configs/final.yaml --set name=final_custom --set data.benchmark=custom \
-  --set model.endpoint=bharatgen-api --offline
-```
 
 ## Judging free-form answers (custom set)
 
@@ -299,18 +363,30 @@ In the three mismatches, the judge accepted two pages whose figures contradict t
 
 To repeat this: `python scripts/judge_agreement.py sample --run results/<experiment>/<variant> --n 50` writes `data/manifests/judge_labels.csv` without the judge's verdicts; a person fills the `label` column; `python scripts/judge_agreement.py report` gives agreement, Cohen's kappa and every disagreement in `results/judge/agreement.json`.
 
-## Experiments
+## Repository layout
 
-| Config | Question |
+<details>
+<summary>Folders and files</summary>
+
+| Path | Contents |
 | --- | --- |
-| `e1_format` | Markdown vs HTML vs JSON |
-| `e2_chunking` | fixed vs page vs element-aware chunks |
-| `e2x_format_x_chunking` | does the best format change with the chunking? |
-| `e3_crop` | whole page vs element-region parsing (table and chart questions) |
-| `e4_abstention` | abstention prompt vs forced answer |
-| `e5_hindi` | English vs Hindi searched directly vs Hindi translated first |
-| `e6_readers` | Patram vs Docling vs PyMuPDF, with identical downstream steps |
-| `e7_components` | page images, retriever, context budget |
+| `src/patram_ref/` | `ingest`, `patram` (client and prompts), `readers` (Patram / PyMuPDF / Docling), `normalize`, `chunk`, `retrieve`, `answer`, `pipeline`, `runner`, `cli` |
+| `src/patram_ref/eval/` | metrics (ANLS, EM, evidence recall@k, abstention, bootstrap), scoring, report, LLM judge |
+| `src/patram_ref/benchmarks/` | loaders: `custom`, `mp_docvqa`, `mmlongbench` |
+| `configs/base.yaml` | defaults |
+| `configs/final.yaml` | the frozen system |
+| `configs/experiments/` | E1–E7. Each file lists `variants`, and each variant changes only the keys it names. |
+| `data/manifests/` | document lists, sources, licences, splits and questions (committed). See [SCHEMA.md](data/manifests/SCHEMA.md). |
+| `data/pdfs/`, `data/benchmarks/`, `data/cache/` | documents, benchmark files and cached model output (not committed) |
+| `results/<experiment>/<variant>/` | `predictions.jsonl`, `scores.jsonl`, `summary.json`, `config.json`, `parse_stats.json`, `run.json` (provenance) |
+| `results/env/` | GPU server record and smoke-test report |
+| `results/parse/<job>/<format>/report.json` | bulk-parse report: failures, truncated outputs, invalid JSON, latency, throughput, provenance |
+| `requirements/` | lockfile for the GPU machine and how to rebuild it |
+| `scripts/` | `run_eval.py`, `reproduce.py`, `parse_corpus.py`, `download_benchmarks.py`, `smoke_patram.py`, `model_manifest.py`, `gpu/setup_server.sh`, `gpu/kaggle_serve.py`, custom-set and Hindi tools |
+| `app/demo.py` | Gradio demo |
+| `docs/` | experiment plan |
+
+</details>
 
 ## Known gaps
 
@@ -320,7 +396,7 @@ To repeat this: `python scripts/judge_agreement.py sample --run results/<experim
 
 ## Affiliation
 
-This is an independent BharatGen Hackathon 2026 entry (Track 2) built on the Patram 1.5 open weights. It is not an official BharatGen project.
+This is an independent BharatGen Hackathon 2026 entry (Track 2) built on the Patram 1.5 open weights. It is not an official BharatGen project. The logo combines a page icon with BharatGen's mark to show what the project is built on; the mark belongs to BharatGen.
 
 ## Licence
 
