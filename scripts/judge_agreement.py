@@ -125,7 +125,7 @@ def _kappa(pairs: list[tuple[str, str]]) -> float | None:
 def _summary(items: list[dict]) -> dict:
     pairs = [(it["label"], it["judge"]) for it in items]
     return {"n": len(pairs), "agreement": sum(a == b for a, b in pairs) / len(pairs) if pairs else None,
-            "kappa": _kappa(pairs), "confusion": {f"human={a} judge={b}": c for (a, b), c in sorted(Counter(pairs).items())}}
+            "kappa": _kappa(pairs), "confusion": {f"label={a} judge={b}": c for (a, b), c in sorted(Counter(pairs).items())}}
 
 
 def report(labels: Path, out: Path) -> None:
@@ -158,7 +158,7 @@ def report(labels: Path, out: Path) -> None:
             judge, method = v["verdict"], "llm"
         items.append({**r, "label": r["label"].strip(), "judge": judge, "method": method})
     result = {"labels": labels.relative_to(ROOT).as_posix() if labels.is_relative_to(ROOT) else str(labels),
-              "unlabelled": unlabelled}
+              "labellers": sorted({it["labeller"] or "not recorded" for it in items}), "unlabelled": unlabelled}
     for kind in ("answer", "citation"):
         k_items = [it for it in items if it["kind"] == kind]
         if not k_items:

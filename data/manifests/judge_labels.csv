@@ -1,0 +1,2519 @@
+﻿item_id,kind,run,qid,lang,category,question,gold,prediction,page,page_text,label,labeller,notes
+j001,answer,results/final_custom/final,c005,en,chart,"Out of every rupee spent in Budget 2026-27, how many paise go to interest payments?",20 paise | 20,20 paise per rupee,,,correct,"AI draft (claude-opus-5-6), checked by Rishiatweb",
+j002,answer,results/e6_readers_custom/patram_text_only,c008,en,multi_page,"What are the total receipts in the 2026-27 Budget Estimates, and how many paise of every rupee of receipts come from borrowings and other liabilities?","₹53,47,315 crore; 24 paise | 53,47,315 crore and 24 paise","534,731.5 crore; 1.5 paise",,,incorrect,"AI draft (claude-opus-5-6), checked by Rishiatweb",
+j003,answer,results/final_custom/final,c026,en,table,"According to the PLFS Quarterly Bulletin for July-September 2026, what was the rural male unemployment rate in Assam for persons aged 15 years and above?",3.7% | 3.7 per cent | 3.7,4.7,,,incorrect,"AI draft (claude-opus-5-6), checked by Rishiatweb",
+j004,answer,results/e6_readers_custom/patram_text_only,c012,en,text,Over what time frame is the proposed Khelo India Mission meant to transform the sports sector?,over the next decade | the next decade | a decade,next decade,,,correct,"AI draft (claude-opus-5-6), checked by Rishiatweb",
+j005,answer,results/e6_readers_custom/docling,c028,en,chart,"What was the female labour force participation rate in urban areas (CWS, age 15+) in April-June 2026?",25.0% | 25.0 per cent | 25%,50.0%,,,incorrect,"AI draft (claude-opus-5-6), checked by Rishiatweb",
+j006,answer,results/e6_readers_custom/docling,c008,en,multi_page,"What are the total receipts in the 2026-27 Budget Estimates, and how many paise of every rupee of receipts come from borrowings and other liabilities?","₹53,47,315 crore; 24 paise | 53,47,315 crore and 24 paise",118397 paise,,,incorrect,"AI draft (claude-opus-5-6), checked by Rishiatweb",
+j007,answer,results/final_custom/final,c027,en,table,"According to the PLFS Quarterly Bulletin for July-September 2026, what was the urban female unemployment rate in Kerala for all ages?",10.2% | 10.2 per cent | 10.2,10.89,,,incorrect,"AI draft (claude-opus-5-6), checked by Rishiatweb",
+j008,answer,results/e6_readers_custom/docling,c030,en,text,What was the male worker population ratio (age 15+) in June 2026?,72.9% | 72.9 per cent,"51.4% (overall), 53.8% (rural), 50.1% (urban)",,,incorrect,"AI draft (claude-opus-5-6), checked by Rishiatweb",
+j009,answer,results/e6_readers_custom/patram_text_only,c003,en,chart,"In Budget 2026-27, how many paise of every rupee of receipts come from GST and other taxes?",15 paise | 15,118093 paise per rupee of receipts,,,incorrect,"AI draft (claude-opus-5-6), checked by Rishiatweb",
+j010,answer,results/e6_readers_custom/patram_text_only,c031,en,multi_page,"By how much did India's overall labour force participation rate (age 15+) change between March 2026 and June 2026, according to the PLFS monthly press notes?","fell by 1.0 percentage point | decreased by 1 percentage point, from 55.4% to 54.4% | -1.0 percentage point",1.0 percentage points decrease,,,correct,"AI draft (claude-opus-5-6), checked by Rishiatweb",
+j011,answer,results/e6_readers_custom/patram_text_only,c019,en,table,By what percentage did the Centre's capital expenditure on transfers to States grow year on year in FY25 (provisional actuals)?,34.9 per cent | 34.9%,34.9%,,,correct,"AI draft (claude-opus-5-6), checked by Rishiatweb",
+j012,answer,results/e6_readers_custom/patram_text_only,c034,en,text,What was the unemployment rate among urban women aged 15 and above in October 2026?,8.7% | 8.7 per cent,6.0,,,incorrect,"AI draft (claude-opus-5-6), checked by Rishiatweb",
+j013,answer,results/e6_readers_custom/docling,c005,en,chart,"Out of every rupee spent in Budget 2026-27, how many paise go to interest payments?",20 paise | 20,20%,,,correct,"AI draft (claude-opus-5-6), checked by Rishiatweb",BORDERLINE: 20% of a rupee is 20 paise
+j014,answer,results/e6_readers_custom/patram_text_only,c032,en,multi_page,How did India's overall unemployment rate (age 15+) in October 2026 compare with June 2026?,"fell by 0.6 percentage points, from 5.5% to 4.9% | 0.6 percentage points lower",4.9%,,,incorrect,"AI draft (claude-opus-5-6), checked by Rishiatweb","gives the October rate, no comparison with June"
+j015,answer,results/final_custom/final,c022,en,table,What was the railway freight volume in April-December of FY26?,"1215.0 million tonnes | 1,215 million tonnes | 1215 Mt",1215.0 Mt,,,correct,"AI draft (claude-opus-5-6), checked by Rishiatweb",
+j016,answer,results/final_custom/final,c011,en,text,"How many tourist guides will the proposed pilot scheme upskill, and at how many tourist sites?","10,000 guides at 20 iconic tourist sites | 10,000 guides in 20 iconic tourist sites","10,000 guides at 20 tourist sites",,,correct,"AI draft (claude-opus-5-6), checked by Rishiatweb",
+j017,answer,results/e6_readers_custom/pymupdf,c005,en,chart,"Out of every rupee spent in Budget 2026-27, how many paise go to interest payments?",20 paise | 20,26.19%,,,incorrect,"AI draft (claude-opus-5-6), checked by Rishiatweb",
+j018,answer,results/e6_readers_custom/docling,c032,en,multi_page,How did India's overall unemployment rate (age 15+) in October 2026 compare with June 2026?,"fell by 0.6 percentage points, from 5.5% to 4.9% | 0.6 percentage points lower",October 2026 is higher by 0.1 percentage points,,,incorrect,"AI draft (claude-opus-5-6), checked by Rishiatweb",
+j019,answer,results/final_custom/final,c024,en,table,What was the year-on-year growth in cargo traffic at major ports in April-December of FY26?,8.2 per cent | 8.2%,8.2%,,,correct,"AI draft (claude-opus-5-6), checked by Rishiatweb",
+j020,answer,results/final_custom/final,c029,en,text,What share of rural workers were engaged in agriculture in July-September 2026?,56.7% | 56.7 per cent,47.2%,,,incorrect,"AI draft (claude-opus-5-6), checked by Rishiatweb",
+j021,answer,results/e6_readers_custom/docling,c004,en,chart,"According to the comparison pie chart in Budget at a Glance 2026-27, how many paise of every rupee came from GST and other taxes in Budget 2025-26?",18 paise | 18,0.5 paise,,,incorrect,"AI draft (claude-opus-5-6), checked by Rishiatweb",
+j022,answer,results/final_custom/final,c032,en,multi_page,How did India's overall unemployment rate (age 15+) in October 2026 compare with June 2026?,"fell by 0.6 percentage points, from 5.5% to 4.9% | 0.6 percentage points lower",0.0 percentage points,,,incorrect,"AI draft (claude-opus-5-6), checked by Rishiatweb",
+j023,answer,results/final_custom/final,c018,en,table,What was the Centre's capital expenditure on telecommunications in FY25 (provisional actuals)?,₹0.74 lakh crore | 0.74 lakh crore | 0.74,0.74,,,correct,"AI draft (claude-opus-5-6), checked by Rishiatweb","BORDERLINE: no unit, but the gold answer accepts 0.74"
+j024,answer,results/e6_readers_custom/pymupdf,c036,en,text,What tax change does the Budget 2026-27 propose for interest awarded by the Motor Accident Claims Tribunal?,"It will be exempt from income tax, and TDS on it will be removed | exempt from income tax",Exempt from Income Tax and no TDS on interest awarded by the Motor Accident Claims Tribunal,,,correct,"AI draft (claude-opus-5-6), checked by Rishiatweb",
+j025,answer,results/e6_readers_custom/patram_text_only,c028,en,chart,"What was the female labour force participation rate in urban areas (CWS, age 15+) in April-June 2026?",25.0% | 25.0 per cent | 25%,25.5,,,incorrect,"AI draft (claude-opus-5-6), checked by Rishiatweb",
+j026,answer,results/final_custom/final,c031,en,multi_page,"By how much did India's overall labour force participation rate (age 15+) change between March 2026 and June 2026, according to the PLFS monthly press notes?","fell by 1.0 percentage point | decreased by 1 percentage point, from 55.4% to 54.4% | -1.0 percentage point",1.0 percentage points,,,incorrect,"AI draft (claude-opus-5-6), checked by Rishiatweb","BORDERLINE: size is right, direction (fell) is missing"
+j027,answer,results/e6_readers_custom/patram_text_only,c007,en,table,"What are the Revised Estimates of the effective revenue deficit for 2025-26, in rupees crore?","₹2,18,613 crore | 2,18,613 crore | 218613",96654,,,incorrect,"AI draft (claude-opus-5-6), checked by Rishiatweb",
+j028,answer,results/e6_readers_custom/docling,c029,en,text,What share of rural workers were engaged in agriculture in July-September 2026?,56.7% | 56.7 per cent,10.2%,,,incorrect,"AI draft (claude-opus-5-6), checked by Rishiatweb",
+j029,answer,results/final_custom/final,c028,en,chart,"What was the female labour force participation rate in urban areas (CWS, age 15+) in April-June 2026?",25.0% | 25.0 per cent | 25%,20.8%,,,incorrect,"AI draft (claude-opus-5-6), checked by Rishiatweb",
+j030,answer,results/final_custom/final,c008,en,multi_page,"What are the total receipts in the 2026-27 Budget Estimates, and how many paise of every rupee of receipts come from borrowings and other liabilities?","₹53,47,315 crore; 24 paise | 53,47,315 crore and 24 paise",24 paise per rupee of receipts,,,incorrect,"AI draft (claude-opus-5-6), checked by Rishiatweb","paise right, total receipts missing"
+j031,citation,results/e6_readers_custom/patram_text_only,c028,en,chart,"What was the female labour force participation rate in urban areas (CWS, age 15+) in April-June 2026?",25.0% | 25.0 per cent | 25%,25.5,"plfs-quarterly-bulletin-jul-sep-2026, p.17"," 
+ 
+ 
+14 
+Quarterly Bulletin, PLFS July – September, 2026 
+Statement 6: The First Stage Units (FSUs), households and persons considered for 
+generation of quarterly estimates for the quarter from July-Sept, 2025 to July-Sept, 2026 
+ 
+Survey period 
+Sector 
+Surveyed 
+FSUs 
+Surveyed 
+Households 
+Surveyed 
+Persons 
+July-Sept, 2025 
+rural 
+6,196 
+73,782 
+3,22,992 
+urban 
+5,054 
+60,119 
+2,41,836 
+rural + urban 
+11,250 
+1,33,901 
+5,64,828 
+Oct-Dec,2025 
+rural 
+6,188 
+73,765 
+3,21,040 
+urban 
+5,059 
+60,134 
+2,40,068 
+rural + urban 
+11,247 
+1,33,899 
+5,61,108 
+Jan-March, 2026 
+rural 
+6,185 
+73,679 
+3,20,387 
+urban 
+5,064 
+60,200 
+2,41,435 
+rural + urban 
+11,249 
+1,33,879 
+5,61,822 
+April-June, 2026 
+rural 
+6,173 
+73,462 
+3,18,792 
+urban 
+5,057 
+59,963 
+2,40,881 
+rural + urban 
+11,230 
+1,33,425 
+5,59,673 
+July-Sept, 2026 
+rural 
+6,175 
+73,504 
+3,16,683 
+urban 
+5,054 
+60,066 
+2,38,910 
+rural + urban 
+11,229 
+1,33,570 
+5,55,593 
+ 
+4. Reliability of the estimates 
+ 
+4.1 Reliability of the estimates of key labour market indicators is measured here by the Relative 
+Standard Error (RSE) of the estimates. 
+ 
+In Statement 7, the RSE (%) of the estimates of Labour Force Participation Rate (LFPR), Worker 
+Population Ratio (WPR) and Unemployment Rate (UR) during July – September, 2026 in CWS 
+is presented for persons of age 15 years and above. 
+ 
+ 
+Statement 7: RSE (%) of LFPR, WPR and UR estimates during July-September, 
+2026 in CWS for persons aged 15 years and above  
+ 
+Indicator 
+sector 
+male 
+female 
+person 
+LFPR 
+rural 
+0.28 
+0.74 
+0.36 
+urban 
+0.34 
+1.15 
+0.39 
+rural + urban 
+0.22 
+0.63 
+0.27 
+WPR 
+rural 
+0.31 
+0.77 
+0.38 
+urban 
+0.38 
+1.23 
+0.44 
+rural + urban 
+0.24 
+0.66 
+0.29 
+UR 
+rural 
+2.73 
+3.90 
+2.30 
+urban 
+2.95 
+4.71 
+2.61 
+rural + urban 
+2.01 
+3.02 
+1.72 
+ 
+ 
+",not_supported,"AI draft (claude-opus-5-6), checked by Rishiatweb",
+j032,citation,results/e6_readers_custom/pymupdf,c032,en,multi_page,How did India's overall unemployment rate (age 15+) in October 2026 compare with June 2026?,"fell by 0.6 percentage points, from 5.5% to 4.9% | 0.6 percentage points lower",5.5%,"plfs-monthly-bulletin-oct-2026, p.13"," 
+ 
+ 
+12 
+Monthly Bulletin, PLFS October, 2026 
+G. Reliability of the estimates 
+ 
+ 
+Reliability of the estimates of key labour market indicators is 
+measured here by the Relative Standard Error (RSE) of the 
+estimates. 
+ 
+ 
+In Statement 5, the RSE (%) of the estimates of Labour Force Participation Rate (LFPR), Worker 
+Population Ratio (WPR) and Unemployment Rate (UR) in CWS for June, 2026 to October, 2026 
+is presented for persons of age 15 years and above. 
+ 
+ 
+ 
+Statement 5: RSE (%) of LFPR, WPR and UR estimates in CWS for persons aged 15 years and above 
+for June, 2026 to October, 2026 
+Indicator sector 
+male 
+female 
+person 
+ 
+June, 2026 
+LFPR 
+rural 
+0.35 
+0.94 
+0.43 
+urban 
+0.40 
+1.47 
+0.48 
+rural + urban 
+0.27 
+0.78 
+0.33 
+WPR 
+rural 
+0.38 
+0.99 
+0.45 
+urban 
+0.47 
+1.60 
+0.55 
+rural + urban 
+0.30 
+0.83 
+0.35 
+UR 
+rural 
+2.97 
+4.58 
+2.58 
+urban 
+3.61 
+4.72 
+3.05 
+rural + urban 
+2.29 
+3.38 
+1.97 
+ 
+July, 2026 
+LFPR 
+rural 
+0.34 
+0.94 
+0.45 
+urban 
+0.42 
+1.42 
+0.48 
+rural + urban 
+0.27 
+0.78 
+0.34 
+WPR 
+rural 
+0.37 
+0.98 
+0.47 
+urban 
+0.47 
+1.54 
+0.53 
+rural + urban 
+0.29 
+0.82 
+0.36 
+UR 
+rural 
+3.36 
+5.14 
+2.94 
+urban 
+3.52 
+5.66 
+3.08 
+rural + urban 
+2.45 
+3.83 
+2.15 
+ 
+August, 2026 
+LFPR 
+rural 
+0.35 
+0.91 
+0.44 
+urban 
+0.42 
+1.48 
+0.50 
+rural + urban 
+0.27 
+0.77 
+0.34 
+WPR 
+rural 
+0.38 
+0.95 
+0.46 
+urban 
+0.47 
+1.60 
+0.55 
+rural + urban 
+0.30 
+0.81 
+0.36 
+UR 
+rural 
+3.16 
+5.01 
+2.83 
+urban 
+3.55 
+4.76 
+2.98 
+rural + urban 
+2.36 
+3.53 
+2.06 
+",not_supported,"AI draft (claude-opus-5-6), checked by Rishiatweb",
+j033,citation,results/e6_readers_custom/docling,c019,en,table,By what percentage did the Centre's capital expenditure on transfers to States grow year on year in FY25 (provisional actuals)?,34.9 per cent | 34.9%,34.1%,"economic-survey-2025-26-ch02-fiscal, p.19","Fiscal Developments
+55
+55
+2.30	Emphasis on asset creation is also reflected in the composition of capital expenditure 
+across key infrastructure sectors. Road transport and highways, along with railways, 
+continued to account for over half of total capital expenditure through FY25(PA). At the 
+same time, allocations towards transfers to States, telecommunications, and housing 
+and urban affairs recorded robust double-digit growth, leading to a higher share for 
+these sectors in overall capex.
+Table II.5: Capital expenditure by the Centre
+FY24
+FY25 PA
+₹ lakh crore
+YoY growth
+(per cent)
+Road Transport and Highways
+2.64
+2.85
+8.1
+Railways
+2.43
+2.52
+3.9
+Defence
+1.65
+1.71
+3.7
+Transfer to States
+1.23
+1.66
+34.9
+Telecommunications
+0.59
+0.74
+24.4
+Housing and urban affairs
+0.26
+0.32
+19.6
+Others
+0.69
+0.73
+5.0
+Total
+9.49
+10.52
+10.8
+Source: Union budget documents and CGA.
+Trends in expenditure in FY26
+2.31	During the current fiscal year, capex recorded a strong rebound, rising by 28 per 
+cent YoY as of the end of November 2025 (Chart II.7). This amounted to nearly 59 per 
+cent of the budgeted allocation for capex, which was in line with the trends in FY24 
+(FY25 had a lower expenditure rate in the first half as it was an election year). On 
+the other hand, revenue expenditure grew by only 1.8 per cent during the first eight 
+months of the year, reflecting a continued commitment to fiscal consolidation. Total 
+expenditure as a share of Budget Estimates was broadly in line with the performance 
+observed during the same period in the past two years.
+",not_supported,"AI draft (claude-opus-5-6), checked by Rishiatweb","page says 34.9, not 34.1"
+j034,citation,results/e6_readers_custom/patram_text_only,c033,en,text,"What was India's overall unemployment rate (CWS, age 15+) in October 2026?",4.9% | 4.9 per cent,4.9%,"plfs-monthly-bulletin-oct-2026, p.11"," 
+ 
+ 
+10 
+Monthly Bulletin, PLFS October, 2026 
+Statement 3: Unemployment Rate (in per cent) in CWS 
+ 
+sector 
+survey month 
+male 
+female 
+person 
+ 
+age group: 15-29 years 
+rural 
+June, 2026 
+13.9 
+18.6 
+15.1 
+July, 2026 
+13.4 
+16.0 
+14.1 
+August, 2026 
+12.7 
+14.9 
+13.3 
+September, 2026 
+12.7 
+14.5 
+13.2 
+October, 2026 
+12.7 
+13.9 
+13.0 
+age group: 15 years and above 
+June, 2026 
+4.9 
+5.0 
+5.0 
+July, 2026 
+4.6 
+4.3 
+4.5 
+August, 2026 
+4.3 
+3.9 
+4.1 
+September, 2026 
+4.4 
+3.9 
+4.2 
+October, 2026 
+4.3 
+3.8 
+4.2 
+age group: all age 
+June, 2026 
+4.9 
+5.0 
+5.0 
+July, 2026 
+4.6 
+4.3 
+4.5 
+August, 2026 
+4.3 
+3.9 
+4.2 
+September, 2026 
+4.4 
+3.9 
+4.2 
+October, 2026 
+4.3 
+3.8 
+4.2 
+urban 
+age group: 15-29 years 
+June, 2026 
+16.0 
+25.3 
+18.2 
+July, 2026 
+15.9 
+27.2 
+18.6 
+August, 2026 
+16.2 
+26.4 
+18.7 
+September, 2026 
+16.4 
+26.6 
+19.0 
+October, 2026 
+15.9 
+25.1 
+18.3 
+age group: 15 years and above 
+June, 2026 
+6.0 
+8.4 
+6.6 
+July, 2026 
+5.9 
+8.8 
+6.7 
+August, 2026 
+6.1 
+8.9 
+6.8 
+September, 2026 
+6.0 
+9.2 
+6.9 
+October, 2026 
+6.0 
+8.7 
+6.7 
+age group: all age 
+June, 2026 
+6.0 
+8.4 
+6.6 
+July, 2026 
+5.9 
+8.8 
+6.7 
+August, 2026 
+6.1 
+8.9 
+6.8 
+September, 2026 
+6.0 
+9.2 
+6.9 
+October, 2026 
+6.0 
+8.7 
+6.7 
+rural + urban 
+age group: 15-29 years 
+June, 2026 
+14.6 
+20.7 
+16.2 
+July, 2026 
+14.2 
+19.5 
+15.6 
+August, 2026 
+13.9 
+18.5 
+15.1 
+September, 2026 
+14.0 
+18.5 
+15.2 
+October, 2026 
+13.8 
+17.4 
+14.7 
+age group: 15 years and above 
+June, 2026 
+5.3 
+5.9 
+5.5 
+July, 2026 
+5.0 
+5.4 
+5.1 
+August, 2026 
+4.9 
+5.1 
+5.0 
+September, 2026 
+4.9 
+5.2 
+5.0 
+October, 2026 
+4.9 
+5.0 
+4.9 
+age group: all age 
+June, 2026 
+5.3 
+5.9 
+5.5 
+July, 2026 
+5.0 
+5.4 
+5.1 
+August, 2026 
+4.9 
+5.1 
+5.0 
+September, 2026 
+4.9 
+5.2 
+5.0 
+October, 2026 
+4.9 
+5.0 
+4.9 
+ 
+",supported,"AI draft (claude-opus-5-6), checked by Rishiatweb",
+j035,citation,results/e6_readers_custom/docling,c004,en,chart,"According to the comparison pie chart in Budget at a Glance 2026-27, how many paise of every rupee came from GST and other taxes in Budget 2025-26?",18 paise | 18,0.5 paise,"budget-at-a-glance-2026-27, p.5","1 
+बजट का सार   Budget at a Glance 
+(₹ करोड़) (In ₹ crore) 
+  
+  
+2024-2025 
+ वास्तववक 
+ 
+Actuals 
+2025-2026 
+बजट 
+अनुमान 
+Budget  
+Estimates 
+2025-2026 
+संशोवित 
+अनुमान 
+Revised  
+Estimates 
+2026-2027 
+बजट 
+अनुमान 
+Budget  
+Estimates 
+1. राजस्व प्रावियां  
+1. Revenue Receipts 
+3036619 
+3420409 
+3342323 
+3533150 
+2.  कर राजस्व  
+ 
+(केंद्र को वनवल) 1  
+    2.  Tax Revenue (Net to 
+ 
+Centre) 1 
+2500039 
+2837409 
+2674661 
+2866922 
+3. कर विन्न राजस्व  
+    3. Non Tax Revenue 
+536580 
+583000 
+667662 
+666228 
+     
+     
+4. प ंजीगत प्रावियां 
+4. Capital Receipts 
+1616249 
+1644936 
+1622519 
+1814165 
+5. ऋणों की वस ली  
+    5. Recovery of Loans 
+24617 
+29000 
+30190 
+38397 
+6. अन्य  प्रावियां  
+    6. Other Receipts 
+17202 
+47000 
+33837 
+80000 
+7. उिार और अन्य देयताएं 2 
+    7. Borrowings and Other 
+Liabilities 2 
+1574431 
+1568936 
+1558492 
+1695768 
+     
+     
+8. कुल प्रावियां (1+4) 
+8. Total Receipts (1+4) 
+4652867 
+5065345 
+4964842 
+5347315 
+     
+     
+9. कुल व्यय (10+13)  
+9. Total Expenditure 
+(10+13) 
+4652867 
+5065345 
+4964842 
+5347315 
+10. राजस्व  लेखा  
+    पर 
+    10. On Revenue Account 
+3600914 
+3944255 
+3869087 
+4125494 
+   वजसमें से  
+          of which 
+11. ब्याज िुगतान  
+    11. Interest Payments 
+1115575 
+1276338 
+1274338 
+1403972 
+12. प ंजीगत आवस्तयों के सृजन   
+      हेतु सहायता अनुदान 
+     
+    12. Grants in Aid for 
+creation of Capital 
+Assets 
+272656 
+427192 
+308151 
+492702 
+13. प ंजीगत लेखा पर  
+    13. On Capital Account 
+1051953 
+1121090 
+1095755 
+1221821 
+14. प्रिावी प ंजीगत व्यय
+ 
+(12+13) 
+14.  Effective Capital 
+ 
+Expenditure (12+13) 
+1324609 
+1548282 
+1403906 
+1714523 
+15. राजस्व घाटा (10-1) 
+15. Revenue Deficit (10-1) 
+564296 
+(1.7) 
+523846 
+(1.5) 
+526764 
+(1.5) 
+592344 
+(1.5) 
+16. प्रिावी राजस्व घाटा  
+    (15-12) 
+16.  Effective Revenue 
+ 
+Deficit (15-12) 
+291640 
+(0.9) 
+96654 
+(0.3) 
+218613 
+(0.6) 
+99642 
+(0.3) 
+17. राजकोषीय घाटा 
+    [9-(1+5+6)] 
+17. Fiscal Deficit  
+ 
+[9-(1+5+6)] 
+1574431 
+(4.8) 
+1568936 
+(4.4) 
+1558492 
+(4.4) 
+1695768 
+(4.3) 
+18. प्राथवमक घाटा (17-11) 
+18. Primary Deficit  
+ 
+(17-11) 
+458856 
+(1.4) 
+292598 
+(0.8) 
+284154 
+(0.8) 
+291796 
+(0.7) 
+ 
+1 केन्द्र द्वारा राज्यों को पिछले वर्षों के पलए देय पिवल रापि होिे के कारण सं.अं   
+2025-26 में ₹9,084 करोड़ की कमी की गई है। 
+2  इससे िगदी िेर्ष में आहरण द्वारा कमी िापमल है। 
+पिप्िणी : 
+(i) एिएसओ द्वारा जारी सूचिा के अधार िर पवत्त वर्ष 2026-27 के पलए जीडीिी 
+अिुमाि ₹393,00,393 करोड़ है और इसमें पवत्त वर्ष 2025-26 के पलए िूवष अिुमाि 
+₹357,13,886 करोड़ की रापि में 10% की वृपि हुई है। 
+(ii) इस दस्तावेज में िृथक -िृथक मदें िूणांकि के कारण जोड़ में िापमल की जा सकती। 
+ 
+(iii) कोष्ठक में पदये गए आंकड़े जीडीिी के प्रपतित के रूि में है। 
+1  RE 2025-26 is adjusted by ₹9,084 crore on account of net amount 
+receivable by Centre from the States for prior years.  
+2 
+Includes drawdown of Cash Balance. 
+Notes: 
+(i) 
+The GDP for FY 2026-27 is estimated at ₹393,00,393 crore, 
+which is 10% over the Advance Estimates for FY 2025-26 of 
+₹357,13,886 crore released by NSO. 
+(ii) 
+Individual items in this document may not sum up to the totals 
+due to rounding off. 
+(iii) 
+Figures in parentheses are percentages of GDP. 
+",not_supported,"AI draft (claude-opus-5-6), checked by Rishiatweb",
+j036,citation,results/e6_readers_custom/pymupdf,c031,en,multi_page,"By how much did India's overall labour force participation rate (age 15+) change between March 2026 and June 2026, according to the PLFS monthly press notes?","fell by 1.0 percentage point | decreased by 1 percentage point, from 55.4% to 54.4% | -1.0 percentage point",-1.0 percentage points,"plfs-monthly-press-note-jun-2026, p.3"," 
+Page 3 of 7 
+ 
+The Monthly Bulletins for April, 2025 to May, 2026 have already been released. The present 
+Monthly Bulletin for June, 2026 is the fifteenth in the series. 
+ 
+Key findings for persons of age 15 years and above following CWS: 
+ 
+ 
+Urban Labour Force Participation Rate (LFPR) increased marginally:  
+The overall Labour Force Participation Rate (LFPR) for persons aged 15 years and above stood at 
+54.4% in June, 2026, remaining at the same level as in May, 2026. In rural areas, the LFPR 
+estimated at 56.6%, unchanged from the level recorded in the previous month, whereas urban areas 
+registered a modest improvement, with the LFPR rising to 50.1% in June, 2026 from 49.8% in 
+May, 2026.  
+The overall LFPR in June, 2026 registered a modest increase of 0.2 percentage points compared 
+to June, 2025. Rural LFPR also recorded a notable rise of 0.5 percentage points over the same 
+period, while the urban LFPR experienced a decrease of 0.3 percentage points.  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Female labour force participation remained stable:  
+ 
+The overall female Labour Force Participation Rate (LFPR) for persons aged 15 years and above 
+stood at 32.7% in June, 2026 compared to 32.8% in May, 2026. In rural areas, female LFPR 
+remained broadly stable at 36.6% in June, 2026 against 36.7% May, 2026. Female LFPR in urban 
+areas maintained the same level at 24.8% in June, 2026 as compared to the previous month. 
+ 
+Urban LFPR experienced marginal increase to 50.1% in June, 2026, from 49.8% in May, 
+2026 
+56.1
+56.9
+57.0
+57.4
+57.8
+58.6
+59.0
+58.7
+58.7
+58.0
+57.5
+56.6
+56.6
+50.4
+50.7
+50.9
+50.9
+50.5
+50.4
+50.2
+50.3
+50.4
+50.3
+50.1
+49.8
+50.1
+54.2
+54.9
+55.0
+55.3
+55.4
+55.8
+56.1
+55.9
+55.9
+55.4
+55.0
+54.4
+54.4
+44.0
+46.0
+48.0
+50.0
+52.0
+54.0
+56.0
+58.0
+60.0
+Jun-25
+Jul-25 Aug-25 Sep-25 Oct-25 Nov-25 Dec-25 Jan-26 Feb-26 Mar-26 Apr-26 May-26 Jun-26
+LFPR (%) in CWS
+LFPR (%) in CWS during June, 2025 to June, 2026 for persons of age 15 years and 
+above
+rural person
+urban person
+overall person
+",supported,"AI draft (claude-opus-5-6), checked by Rishiatweb","chart on the page: March 55.4, June 54.4"
+j037,citation,results/e6_readers_custom/docling,c022,en,table,What was the railway freight volume in April-December of FY26?,"1215.0 million tonnes | 1,215 million tonnes | 1215 Mt",1215.0 Mt,"economic-survey-2025-26-ch07-services, p.9","Services: From Stability to New Frontiers
+267
+267
+FY22 average of 61.7 per cent, a period marked by relatively strong services-sector 
+hiring during the pandemic (Chart VII.7a). Consistent with this, EPFO data for April-
+July FY26 indicate sustained formal job creation, with services accounting for 51.7 per 
+cent of net employment additions (Chart VII.7b), led by expert services, trading and 
+commercial establishments, and cleaning services. Together, these trends underscore 
+the central role of services in strengthening labour market resilience amid global 
+uncertainty. 
+Chart VII.7a: Services sector drives 
+urban employment
+Chart VII.7b: Services continue to 
+drive net payroll additions
+50
+54
+58
+62
+66
+Sep-20
+Mar-21
+Sep-21
+Mar-22
+Sep-22
+Mar-23
+Sep-23
+Mar-24
+Sep-24
+Mar-25
+Sep-25
+Per cent
+% of people employed in tertiary sector
+(Urban)
+Avg (FY21-FY22)
+51.7%
+51.0%
+50.3%
+49.6%
+51.7%
+FY22
+FY23
+FY24
+FY25
+FY26
+(Upto
+July)
+Share of services sector in 
+EPFO net addtions 
+Source: MoSPI
+Source: EPFO
+High-frequency indicators signal steady growth in H2 of FY26
+7.15.		 High-frequency indicators suggest a continued strengthening of service activity 
+in Q3 FY26. The PMI Services Index remained firmly in the expansionary territory 
+(marked by a reading above 50), averaging 58.9 during Q3 of FY26. This was driven 
+by robust domestic demand, as reflected in the new business intakes that remained 
+well above their long-run average of 53.3 (Chart VII.8). International sales also 
+continued to expand to 53.5, above the long-period average of 48.5, although the pace 
+of growth moderated to a four-quarter low, amid heightened global competition and 
+protectionism.
+",not_supported,"AI draft (claude-opus-5-6), checked by Rishiatweb",
+j038,citation,results/e6_readers_custom/pymupdf,c029,en,text,What share of rural workers were engaged in agriculture in July-September 2026?,56.7% | 56.7 per cent,56.7%,"plfs-quarterly-press-note-jul-sep-2026, p.8","Page 8 of 9 
+ 
+ 
+ 
+ 
+ 
+• Share of agriculture sector increased in rural areas, tertiary sector remained stable in urban 
+areas: The sectoral distribution of employment continued to reflect the distinct rural–urban 
+employment patterns, with the rural workforce predominantly engaged in agriculture and the 
+urban workforce concentrated in the tertiary sector. In rural areas, the share of workers engaged 
+in agriculture increased from 52.9% in April–June, 2026 to 56.7% in July–September, 2026. 
+The share of workers engaged in the secondary sector, including mining and quarrying, stood at 
+21.9% against 24.4% in the previous quarter. In the tertiary sector, it is estimated at 21.4% in 
+the current quarter against 22.7% in the last quarter. 
+ 
+Compared with July–September, 2025, the share of rural workers engaged in the secondary 
+sector, including mining and quarrying, increased from 21.0% to 21.9%, while the share in the 
+tertiary sector remained broadly stable, increasing marginally from 21.3% to 21.4% in July–
+September, 2026. In urban areas, the share of workers engaged in secondary and tertiary sectors 
+remained broadly stable. 
+  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+  
+ 
+ 
+The share of workers engaged in casual labour employment declined during July-
+September, 2026, both quarter-on-quarter and year-on-year 
+49.2
+49.4
+46.3
+43.9
+47.2
+74.2
+75.5
+73.5
+70.7
+74.5
+57.7
+58.5
+55.8
+52.9
+56.7
+25.9
+26.0
+28.1
+29.8
+27.4
+11.4
+11.4
+12.2
+13.9
+11.5
+21.0
+20.9
+22.6
+24.4
+21.9
+24.9
+24.7
+25.6
+26.4
+25.4
+14.4
+13.1
+14.2
+15.4
+14.0
+21.3
+20.6
+21.7
+22.7
+21.4
+0.0
+10.0
+20.0
+30.0
+40.0
+50.0
+60.0
+70.0
+80.0
+July-Sept, 2025
+Oct-Dec, 2025
+Jan-March, 2026
+Apr-Jun, 2026
+July-Sept, 2026
+July-Sept, 2025
+Oct-Dec, 2025
+Jan-March, 2026
+Apr-Jun, 2026
+July-Sept, 2026
+July-Sept, 2025
+Oct-Dec, 2025
+Jan-March, 2026
+Apr-Jun, 2026
+July-Sept, 2026
+male
+female
+person
+Figure 11: Percentage distribution of workers of age 15 years and above in CWS by 
+broad industry of work in rural areas
+agriculture sector
+secondary sector along with
+mining and quarrying
+tertiary sector
+",supported,"AI draft (claude-opus-5-6), checked by Rishiatweb",
+j039,citation,results/e6_readers_custom/pymupdf,c005,en,chart,"Out of every rupee spent in Budget 2026-27, how many paise go to interest payments?",20 paise | 20,26.19%,"budget-at-a-glance-2026-27, p.7","3 
+रुपया कहां जाता है Rupee Goes To 
+(बजट Budget 2026-27) 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+पिप्िपणयां:-  1. कुल व्यय में करों और िुल्कों में राज्यों का पहस्सा िापमल है, पजन्द्हें िृष्ठ 1 िर सारणी में प्रापियों में से घिा पदया गया है। 
+ 
+2.  आंकड़ों को िूणांपकत पकया गया है। 
+Notes :- 
+1.  Total expenditure is inclusive of States' share of taxes and duties which have been netted against receipts in the table on page 1. 
+ 
+2.  
+Figures have been rounded off. 
+ 
+States Share of 
+Taxes, 22
+Finance 
+Commission & 
+Other transfers, 7
+Centrally 
+Sponsored Scheme, 
+8
+Interest Payment, 
+20
+Defence, 11
+Major Subsidies, 6
+Central Sector 
+Scheme*, 17
+Civil Pension, 2
+Other Expenditures, 
+7
+* Excluding capital outlay on defence and major subsidies.
+बजट Budget (2026-27) 
+ [िै. p.] 
+ [िै. p.] 
+बजट Budget (2025-26) 
+22
+8
+8
+20
+10
+6
+16
+2
+8
+ [िै. p.] 
+ [िै. p.] 
+ [िै. p.] 
+ [िै. p.] 
+ [िै. p.] 
+ [िै. p.] 
+ [िै. p.] 
+ [िै. p.] 
+ [िै. p.] 
+ [िै. p.] 
+ [िै. p.] 
+ [िै. p.] 
+ [िै. p.] 
+ [िै. p.] 
+ [िै. p.] 
+ [िै. p.] 
+*  रक्षा और प्रमुख सपससडी िर िूंजीगत िररव्यय को छोड़कर  
+",not_supported,"AI draft (claude-opus-5-6), checked by Rishiatweb",
+j040,citation,results/e6_readers_custom/pymupdf,c032,en,multi_page,How did India's overall unemployment rate (age 15+) in October 2026 compare with June 2026?,"fell by 0.6 percentage points, from 5.5% to 4.9% | 0.6 percentage points lower",5.5%,"plfs-monthly-bulletin-oct-2026, p.14"," 
+ 
+ 
+13 
+Monthly Bulletin, PLFS October, 2026 
+Statement 5: RSE (%) of LFPR, WPR and UR estimates in CWS for persons aged 15 years and above 
+for June, 2026 to October, 2026 
+Indicator sector 
+male 
+female 
+person 
+ 
+September, 2026 
+LFPR 
+rural 
+0.35 
+0.92 
+0.45 
+urban 
+0.42 
+1.46 
+0.51 
+rural + urban 
+0.27 
+0.78 
+0.35 
+WPR 
+rural 
+0.39 
+0.95 
+0.47 
+urban 
+0.47 
+1.58 
+0.57 
+rural + urban 
+0.30 
+0.81 
+0.37 
+UR 
+rural 
+3.33 
+4.27 
+2.67 
+urban 
+3.61 
+5.90 
+3.25 
+rural + urban 
+2.45 
+3.56 
+2.06 
+ 
+October, 2026 
+LFPR 
+rural 
+0.32 
+0.86 
+0.40 
+urban 
+0.42 
+1.28 
+0.49 
+rural + urban 
+0.25 
+0.73 
+0.31 
+WPR 
+rural 
+0.35 
+0.89 
+0.42 
+urban 
+0.46 
+1.32 
+0.53 
+rural + urban 
+0.28 
+0.76 
+0.34 
+UR 
+rural 
+3.10 
+4.28 
+2.63 
+urban 
+3.70 
+6.08 
+3.37 
+rural + urban 
+2.38 
+3.63 
+2.09 
+ 
+ 
+ 
+",not_supported,"AI draft (claude-opus-5-6), checked by Rishiatweb",
+j041,citation,results/e6_readers_custom/patram_text_only,c007,en,table,"What are the Revised Estimates of the effective revenue deficit for 2025-26, in rupees crore?","₹2,18,613 crore | 2,18,613 crore | 218613",96654,"budget-at-a-glance-2026-27, p.8","4 
+घाटे का सार  Deficit Statistics 
+(₹ करोड़) (In ₹ crore) 
+  
+  
+2024-2025 
+ वास्तववक 
+ 
+Actuals 
+2025-2026 
+बजट 
+अनुमान 
+Budget  
+Estimates 
+2025-2026 
+संशोवित 
+अनुमान 
+Revised  
+Estimates 
+2026-2027 
+बजट 
+अनुमान 
+Budget  
+Estimates 
+1. राजकोषीय घाटा  
+ 1. Fiscal Deficit 
+1574431 
+1568936 
+1558492 
+1695768 
+(4.8) 
+(4.4) 
+(4.4) 
+(4.3) 
+2. राजस्व घाटा  
+ 2. Revenue Deficit 
+564296 
+523846 
+526764 
+592344 
+ 
+(1.7) 
+(1.5) 
+(1.5) 
+(1.5) 
+3. प्रिावी राजस्व घाटा  
+ 3. Effective Revenue Deficit 
+291640 
+96654 
+218613 
+99642 
+(0.9) 
+(0.3) 
+(0.6) 
+(0.3) 
+4. प्राथवमक घाटा  
+ 4. Primary Deficit  
+458856 
+292598 
+284154 
+291796 
+(1.4) 
+(0.8) 
+(0.8) 
+(0.7) 
+ 
+कोष्ठक में पदये गए आंकड़ें जीडीिी के प्रपतित के रूि में हैं। 
+Figures in parentheses are as a percentage of GDP  
+ 
+ राजकोषीय घाटा ववत्तपोषण के स्रोत  Sources of Financing Fiscal Deficit 
+ (₹ करोड़) (In ₹ crore) 
+  
+  
+2024-2025 
+ वास्तववक 
+ 
+Actuals 
+2025-2026 
+बजट 
+अनुमान 
+Budget  
+Estimates 
+2025-2026 
+संशोवित 
+अनुमान 
+Revised  
+Estimates 
+2026-2027 
+बजट 
+अनुमान 
+Budget  
+Estimates 
+1. ऋण प्रावियां (वनवल)  
+1. Debt Receipts (Net) 
+1573823 
+1566452 
+1512770 
+1663066 
+i. बाजार उिार (सरकारी 
+प्रवति वत) * 
+ 
+i. Market Borrowings 
+(G-sec) * 
+1074512 
+1153834 
+1040439 
+1173210 
+ ii. अल्पकालीन उिार 
+ (राजकोषीय ह ंडी आवद) 
+  
+ ii. Short term 
+Borrowing  (T-Bill 
+etc.) 
+-160154 
+0 
+0 
+130000 
+ iii. अल्प बचतों की तुलना में 
+ प्रवति वतयां  
+ iii. Securities against 
+Small Savings 
+429502 
+343382 
+372192 
+386772 
+ iv. राज्य िववष्य वनवियां  
+ iv. State Provident 
+Funds 
+3999 
+5000 
+3800 
+3500 
+ v. अन्य प्रावियां (आंतररक 
+ ऋण वनवि और लोक 
+ लेखा) 
+ v. Other Receipts 
+(Internal Debts and 
+Public Account) 
+178692 
+40746 
+75877 
+(-)45801 
+ vi. ववदेशी ऋण  
+ vi. External Debt 
+47271 
+23490 
+20462 
+15385 
+2. नकद शेष में आहरण द्वारा 
+कमी  
+2. Draw Down of Cash 
+ Balance * 
+608 
+2484 
+45722 
+32702 
+कुल जोड़ 
+(राजकोषीय घाटा) 
+ Grand Total  
+ (Fiscal Deficit) 
+1574431 
+1568936 
+1558492 
+1695768 
+ 
+* 
+रापि िुि: खरीद और पस्वपचंग प्रचालि को हिाकर है। 
+*  
+The amounts are net of Buyback and Switching operations.  
+",not_supported,"AI draft (claude-opus-5-6), checked by Rishiatweb","96654 is on the page, but as the Budget Estimate, not the Revised Estimate"
+j042,citation,results/e6_readers_custom/docling,c033,en,text,"What was India's overall unemployment rate (CWS, age 15+) in October 2026?",4.9% | 4.9 per cent,4.9%,"plfs-monthly-bulletin-oct-2026, p.3"," 
+ 
+ 
+2 
+Monthly Bulletin, PLFS October, 2026 
+C. Labour Force Participation Rate (LFPR) 
+ 
+ 
+ 
+ 
+• LFPR (%) among rural 
+male of age 15 years and 
+above was 78.7% during 
+October, 2026. 
+ 
+• For rural female of the same 
+age 
+group, 
+LFPR 
+(%) 
+during October, 2026 was 
+found to be 39.5%. 
+ 
+• In urban areas, LFPR (%) 
+among female of age 15 
+years and above during 
+October, 2026 was 25.9% 
+compared 
+to 
+75.2% 
+observed for male of the 
+same age group. 
+ 
+ 
+LFPR (%) in CWS among persons of age 15-29 years during October, 2026 
+ 
+ 
+ 
+ 
+ 
+ 
+LFPR (%) among male of age 
+15-29 years 
+LFPR (%) among female of  
+age 15-29 years 
+LFPR (%) among persons of 
+age 15-29 years 
+22.1%
+LFPR 
+IN 
+CWS 
+ 
+Labour force refers to the part of the population which supplies or 
+offers to supply labour for pursuing economic activities for the 
+production of goods and services and therefore, includes both ‘employed’ 
+and ‘unemployed’ persons. 
+ 
+Labour force, according to Current Weekly Status (CWS), is the 
+number of persons either employed or unemployed on an average 
+in a week of 7 days preceding the date of survey. 
+ 
+• LFPR (%) in CWS for persons of age 15 years and above in the country 
+stood at 55.7% in October, 2026. 
+• LFPR (%) in CWS for persons of age 15 years and above in rural and 
+urban areas stood at 58.4% and 50.5%, respectively, in October, 2026. 
+female, 25.9
+female, 39.5
+male, 75.2
+male, 78.7
+0.0
+20.0
+40.0
+60.0
+80.0
+100.0
+urban
+rural
+LFPR (%) in CWS
+LFPR  (%) in CWS during October, 2026 for male and 
+female of age 15 years and above
+61.4%
+41.8%
+",not_supported,"AI draft (claude-opus-5-6), checked by Rishiatweb",
+j043,citation,results/e6_readers_custom/docling,c005,en,chart,"Out of every rupee spent in Budget 2026-27, how many paise go to interest payments?",20 paise | 20,20%,"budget-at-a-glance-2026-27, p.7","3 
+रुपया कहां जाता है Rupee Goes To 
+(बजट Budget 2026-27) 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+पिप्िपणयां:-  1. कुल व्यय में करों और िुल्कों में राज्यों का पहस्सा िापमल है, पजन्द्हें िृष्ठ 1 िर सारणी में प्रापियों में से घिा पदया गया है। 
+ 
+2.  आंकड़ों को िूणांपकत पकया गया है। 
+Notes :- 
+1.  Total expenditure is inclusive of States' share of taxes and duties which have been netted against receipts in the table on page 1. 
+ 
+2.  
+Figures have been rounded off. 
+ 
+States Share of 
+Taxes, 22
+Finance 
+Commission & 
+Other transfers, 7
+Centrally 
+Sponsored Scheme, 
+8
+Interest Payment, 
+20
+Defence, 11
+Major Subsidies, 6
+Central Sector 
+Scheme*, 17
+Civil Pension, 2
+Other Expenditures, 
+7
+* Excluding capital outlay on defence and major subsidies.
+बजट Budget (2026-27) 
+ [िै. p.] 
+ [िै. p.] 
+बजट Budget (2025-26) 
+22
+8
+8
+20
+10
+6
+16
+2
+8
+ [िै. p.] 
+ [िै. p.] 
+ [िै. p.] 
+ [िै. p.] 
+ [िै. p.] 
+ [िै. p.] 
+ [िै. p.] 
+ [िै. p.] 
+ [िै. p.] 
+ [िै. p.] 
+ [िै. p.] 
+ [िै. p.] 
+ [िै. p.] 
+ [िै. p.] 
+ [िै. p.] 
+ [िै. p.] 
+*  रक्षा और प्रमुख सपससडी िर िूंजीगत िररव्यय को छोड़कर  
+",supported,"AI draft (claude-opus-5-6), checked by Rishiatweb",
+j044,citation,results/e6_readers_custom/pymupdf,c032,en,multi_page,How did India's overall unemployment rate (age 15+) in October 2026 compare with June 2026?,"fell by 0.6 percentage points, from 5.5% to 4.9% | 0.6 percentage points lower",5.5%,"plfs-monthly-bulletin-oct-2026, p.12"," 
+ 
+ 
+11 
+Monthly Bulletin, PLFS October, 2026 
+F. Sample Size 
+ 
+In the revamped PLFS design adopted from January 2025, a rotational panel sampling design is 
+used and in this rotational panel scheme each selected household is visited four times in four 
+consecutive months – in the beginning with first visit schedule in the first month and other three 
+with the revisit schedule in the following three months for both rural and urban areas. 
+In the statement 4 given below, the sample size in terms of FSUs (census 2011 villages /Urban 
+Frame Survey blocks/ subunits), households and persons are given, separately for rural areas, 
+urban areas and rural and urban areas combined. It may be noted that, besides the first visit sample 
+(25 per cent of total sample size) of October, 2026, three revisit samples of the months July, 2026 
+to September, 2026 (75 per cent of total sample size) were also surveyed during October, 2026. 
+Statement 4: The First Stage Units (FSUs), households and persons surveyed during June, 
+2026 to October, 2026 
+ 
+Sector 
+Surveyed  
+FSUs 
+Surveyed 
+Households 
+Surveyed  
+Persons 
+ 
+June, 2026 
+rural 
+4,115 
+48,996 
+2,12,390 
+urban 
+3,368 
+39,979 
+1,60,462 
+rural + urban 
+7,483 
+88,975 
+3,72,852 
+ 
+July, 2026 
+rural 
+4,120 
+49,054 
+2,11,411 
+urban 
+3,367 
+40,015 
+1,59,610 
+rural + urban 
+7,487 
+89,069 
+3,71,021 
+ 
+August, 2026 
+rural 
+4,125 
+49,096 
+2,11,353 
+urban 
+3,371 
+40,061 
+1,58,807 
+rural + urban 
+7,496 
+89,157 
+3,70,160 
+ 
+September, 2026 
+rural 
+4,126 
+49,132 
+2,11,333 
+urban 
+3,376 
+40,191 
+1,59,180 
+rural + urban 
+7,502 
+89,323 
+3,70,513 
+ 
+October, 2026 
+rural 
+4,121 
+49,069 
+2,11,474 
+urban 
+3,377 
+40,174 
+1,59,001 
+rural + urban 
+7,498 
+89,243 
+3,70,475 
+",not_supported,"AI draft (claude-opus-5-6), checked by Rishiatweb",
+j045,citation,results/e6_readers_custom/patram_text_only,c024,en,table,What was the year-on-year growth in cargo traffic at major ports in April-December of FY26?,8.2 per cent | 8.2%,-21.3%,"economic-survey-2025-26-ch07-services, p.26","Economic Survey 2025-26
+284
+284
+in the domestic passenger segment. During this period, domestic passenger traffic 
+moderated to 2.6 per cent, while international passenger traffic recorded a relatively 
+strong growth of 7.3 per cent, despite subdued foreign tourist arrivals. 
+7.44.	 Similar trends were observed in the air cargo segment. After recording a robust 
+growth of 10.5 per cent in FY25, supported by steady trade flows, air cargo growth 
+moderated to about 5.0 per cent during April-November 2025. Industry assessments 
+suggest that this moderation reflects a combination of factors, including higher 
+operating costs, capacity constraints, geopolitical uncertainties affecting international 
+routes, and a normalisation of demand after strong growth in the previous year. 
+Table VII.1: Performance of Transport Indicators 
+Units
+FY16-
+FY20*
+FY24
+FY25
+FY16-FY20*: 
+Apr-Dec
+FY25 : 
+Apr-Dec
+FY26: 
+Apr-Dec
+Port Cargo 
+Traffic^ 
+Mt
+667.6
+819.2
+854.8
+494.2
+621.9
+672.9
+YoY Growth 
+%
+3.9
+4.5
+4.3
+3.9
+2.7
+8.2
+Air Cargo 
+Traffic#
+Mt
+3.2
+3.4
+3.7
+2.0
+2.5
+2.6
+YoY Growth 
+ %
+5.9
+7.0
+10.5
+6.3
+14.3
+5.1
+Air Passenger 
+Handled#
+Mn
+296.7
+376.4
+411.8
+194.0
+266.1
+275.5
+YoY Growth 
+%
+12.6
+15.0
+9.4
+13.6
+8.5
+3.5
+Railway 
+Freight
+Mt
+1159.2
+1588.0
+1614.9
+850.8
+1176.1
+1215.0
+YoY Growth 
+%
+2.0
+5.2
+1.7
+2.0
+2.1
+3.3
+Source: AAI,IPA, Ministry of Railways, MoSPI
+Note: *FY16-FY20 corresponds to average value/ growth in pre-covid period. 
+^ Port cargo traffic at major ports
+Mn stands for million, Mt stands for Million tonnes
+#Data up to November
+The data of Railway Freight is Excluding KRCL
+Railway freight services
+7.45.	 Rail freight services, a 50 per cent cost-effective cargo route compared to road 
+transport, continue to play a critical role in supporting the bulk and long-distance 
+movement of goods essential for core industrial activity.37 In FY25, freight loading by 
+Indian Railways exceeded 1.6 billion tonnes, witnessing a slight expansion over FY24. 
+However, it remains 12.5 per cent higher than the average of FY21-FY24, signalling a 
+healthy underlying momentum. This momentum has been sustained into FY26, with 
+freight loading growing by 3.3 per cent and reaching about 1,215 million tonnes (MT) 
+37 	https://www.pib.gov.in/PressReleasePage.aspx?PRID=2214076&utm
+",not_supported,"AI draft (claude-opus-5-6), checked by Rishiatweb",
+j046,citation,results/e6_readers_custom/docling,c035,en,text,Which bulletin in the rural-and-urban series is the PLFS Quarterly Bulletin for July-September 2026?,sixth | the sixth | 6th,"Quarterly Bulletin July - September, 2026","plfs-quarterly-bulletin-jul-sep-2026, p.41","Detailed Tables
+(1)
+(2)
+(3)
+(4)
+(7)
+(8)
+(9)
+(12)
+(13)
+(14)
+Andhra Pradesh
+6.6
+9.7
+7.8
+7.3
+9.5
+8.0
+6.8
+9.6
+7.8
+Assam
+3.9
+4.4
+4.1
+5.7
+10.0
+6.9
+4.1
+4.9
+4.4
+Bihar
+3.9
+2.1
+3.4
+7.4
+11.9
+8.2
+4.3
+2.8
+3.9
+Chhattisgarh
+8.3
+4.4
+7.0
+12.0
+7.7
+10.9
+9.0
+4.9
+7.7
+Delhi
+2.9
+9.9
+3.7
+4.6
+6.3
+4.8
+4.6
+6.3
+4.8
+Gujarat
+2.6
+2.6
+2.6
+4.1
+4.2
+4.1
+3.3
+3.0
+3.2
+Haryana
+5.4
+4.9
+5.3
+4.8
+6.8
+5.2
+5.1
+5.7
+5.2
+Himachal Pradesh
+6.1
+4.7
+5.5
+7.7
+14.5
+9.7
+6.3
+5.3
+5.9
+Jharkhand
+4.1
+0.7
+3.0
+8.2
+17.0
+9.8
+4.8
+2.2
+4.0
+Karnataka
+2.5
+1.8
+2.2
+3.2
+4.7
+3.6
+2.8
+2.8
+2.8
+Kerala
+5.5
+13.9
+8.6
+8.1
+10.2
+8.8
+6.8
+12.1
+8.7
+Madhya Pradesh
+3.0
+4.2
+3.4
+6.8
+8.6
+7.2
+4.1
+5.0
+4.4
+Maharashtra
+3.1
+3.7
+3.3
+6.5
+8.9
+7.1
+4.6
+5.5
+4.9
+Odisha
+3.8
+2.6
+3.4
+7.1
+11.0
+8.1
+4.4
+3.5
+4.0
+Punjab
+7.9
+10.7
+8.6
+5.8
+9.7
+6.7
+7.0
+10.3
+7.8
+Rajasthan
+5.7
+3.1
+4.5
+9.2
+12.5
+10.0
+6.8
+4.4
+5.8
+Tamil Nadu
+5.0
+4.9
+5.0
+4.7
+5.7
+5.0
+4.8
+5.2
+5.0
+Telangana
+4.9
+2.9
+4.1
+5.9
+18.5
+9.6
+5.4
+8.1
+6.4
+Uttarakhand
+5.1
+2.2
+4.1
+6.3
+14.1
+8.1
+5.5
+4.8
+5.2
+Uttar Pradesh
+5.6
+4.1
+5.1
+8.5
+13.1
+9.3
+6.4
+5.4
+6.1
+West Bengal
+3.2
+2.6
+3.0
+4.2
+4.7
+4.3
+3.5
+3.1
+3.4
+Jammu & Kashmir
+6.2
+11.5
+8.3
+8.2
+31.3
+14.1
+6.6
+14.0
+9.4
+all-India
+4.5
+4.1
+4.3
+6.1
+8.8
+6.8
+5.0
+5.2
+5.1
+Table (5): Unemployment Rate (UR) (in per cent) according to current weekly status for selected States 
+age group: all age                                                      July-September 2026
+State
+rural
+urban
+rural + urban
+male
+female
+person
+male
+female
+person
+male
+female
+person
+A-21
+Quarterly Bulletin, PLFS, July-September 2026
+",not_supported,"AI draft (claude-opus-5-6), checked by Rishiatweb","BORDERLINE: the header has these words, but the page does not say which bulletin in the series"
+j047,citation,results/e6_readers_custom/patram_text_only,c028,en,chart,"What was the female labour force participation rate in urban areas (CWS, age 15+) in April-June 2026?",25.0% | 25.0 per cent | 25%,25.5,"plfs-quarterly-bulletin-jul-sep-2026, p.11"," 
+ 
+ 
+8 
+Quarterly Bulletin, PLFS July – September, 2026 
+Statement 3: Percentage distribution of persons of age 15 years and above working according to CWS by 
+broad status in employment  
+all-India 
+gender 
+survey period 
+status in employment 
+own 
+account 
+worker, 
+employer 
+contributing 
+family 
+worker 
+self-
+employed* 
+regular 
+wage/ 
+salaried 
+employees 
+casual 
+labour 
+All 
+ 
+(5) + 
+(6) + 
+(7) 
+(1) 
+(2) 
+(3) 
+(4) 
+(5) 
+(6) 
+(7) 
+(8) 
+rural + urban 
+male 
+July-Sept, 2025 
+43.2 
+7.8 
+52.0 
+27.2 
+20.8 
+100.0 
+Oct-Dec, 2025 
+43.5 
+7.7 
+52.1 
+27.0 
+20.9 
+100.0 
+Jan-March, 2026 
+43.1 
+7.6 
+51.6 
+27.5 
+20.9 
+100.0 
+April-June, 2026 
+42.1 
+7.3 
+50.6 
+28.0 
+21.4 
+100.0 
+July-Sept, 2026 
+43.1 
+7.6 
+51.5 
+27.8 
+20.6 
+100.0 
+female 
+July-Sept, 2025 
+34.7 
+28.8 
+64.1 
+21.3 
+14.6 
+100.0 
+Oct-Dec, 2025 
+34.1 
+30.2 
+65.1 
+20.4 
+14.6 
+100.0 
+Jan-March, 2026 
+35.5 
+28.7 
+64.8 
+21.1 
+14.1 
+100.0 
+April-June, 2026 
+37.4 
+25.8 
+64.0 
+22.2 
+13.8 
+100.0 
+July-Sept, 2026 
+36.1 
+28.3 
+64.9 
+21.4 
+13.7 
+100.0 
+person  
+July-Sept, 2025 
+40.6 
+14.3 
+55.8 
+25.4 
+18.9 
+100.0 
+Oct-Dec, 2025 
+40.5 
+14.9 
+56.3 
+24.9 
+18.9 
+100.0 
+Jan-March, 2026 
+40.7 
+14.3 
+55.8 
+25.5 
+18.7 
+100.0 
+April-June,2026 
+40.6 
+13.0 
+54.8 
+26.2 
+19.0 
+100.0 
+July-Sept, 2026 
+40.9 
+14.2 
+55.8 
+25.8 
+18.4 
+100.0 
+self-employed*: self-employed persons include own account worker & employer, contributing family 
+worker and persons who did not work either due to sickness or due to other reasons though they had self-
+employment work. 
+  
+The percentage share of such self-employed persons who did not work either due to sickness or due to 
+other reasons, though they had self-employment work, can be obtained by subtracting columns (3), (4) 
+from column (5).  
+2.5 Distribution of workers in Current Weekly Status by broad industry of 
+employment  
+2.5.1 Three broad industries of work which have been considered here are agriculture sector 
+(NIC-2025 Divisions 01 - 03), secondary sector along with mining and quarrying (NIC-2025 
+Divisions 05 - 43) and tertiary sector (NIC-2025 Divisions 45 - 99).  
+2.5.2 Distribution of workers of age 15 years and above in CWS, in these three broad industries 
+of work, is given in Statement 4. 
+ 
+",not_supported,"AI draft (claude-opus-5-6), checked by Rishiatweb",
+j048,citation,results/e6_readers_custom/pymupdf,c032,en,multi_page,How did India's overall unemployment rate (age 15+) in October 2026 compare with June 2026?,"fell by 0.6 percentage points, from 5.5% to 4.9% | 0.6 percentage points lower",5.5%,"plfs-monthly-bulletin-oct-2026, p.4"," 
+ 
+ 
+3 
+Monthly Bulletin, PLFS October, 2026 
+LFPR (%) in CWS for persons of age 15 years and above during June, 2026 to October, 2026, 
+separately for rural areas, urban areas and rural and urban areas combined, are presented below. 
+ 
+               for rural areas  
+ 
+ 
+ 
+ 
+for urban areas 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+for rural and urban areas combined 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+In Statement 1, estimates of LFPR (%) in CWS for June, 2026 to October, 2026 are presented for 
+different gender, sector and broad age-group categories. 
+ 
+ 
+77.9
+78.3
+78.4
+78.4
+78.7
+36.6
+38.8
+39.4
+38.9
+39.5
+56.6
+58.0
+58.2
+58.0
+58.4
+0.0
+20.0
+40.0
+60.0
+80.0
+Jun-26
+Jul-26
+Aug-26
+Sep-26
+Oct-26
+LFPR (%) in CWS
+LFPR (%) in CWS during June, 2026 to October, 
+2026 for rural areas
+male
+female
+person
+75.3
+75.2
+75.3
+75.5
+75.2
+24.8
+25.3
+25.4
+25.9
+25.9
+50.1
+50.4
+50.4
+50.7
+50.5
+0.0
+20.0
+40.0
+60.0
+80.0
+Jun-26
+Jul-26
+Aug-26
+Sep-26
+Oct-26
+LFPR (%) in CWS
+LFPR (%) in CWS during June, 2026 to October, 
+2026 for urban areas
+male
+female
+person
+77.0
+77.2
+77.3
+77.4
+77.5
+32.7
+34.4
+34.8
+34.6
+35.0
+54.4
+55.4
+55.6
+55.5
+55.7
+0.0
+20.0
+40.0
+60.0
+80.0
+Jun-26
+Jul-26
+Aug-26
+Sep-26
+Oct-26
+LFPR (%) in CWS
+LFPR (%) in CWS during June, 2026 to October, 2026 for rural 
+and  urban areas combined
+male
+female
+person
+",not_supported,"AI draft (claude-opus-5-6), checked by Rishiatweb",
+j049,citation,results/final_custom/final,c026,en,table,"According to the PLFS Quarterly Bulletin for July-September 2026, what was the rural male unemployment rate in Assam for persons aged 15 years and above?",3.7% | 3.7 per cent | 3.7,4.7,"plfs-quarterly-bulletin-jul-sep-2026, p.53"," 
+C-1 
+Quarterly Bulletin, PLFS July – September, 2026 
+Appendix C 
+ 
+Mechanism adopted for generating worker estimates in absolute terms 
+The Worker Population Ratio (WPR) estimates in CWS obtained from PLFS has been applied on 
+the projected population1 made available by Ministry of Health and Family Welfare (MoHFW) to 
+generate the worker estimates in absolute terms. 
+For generation of the worker estimates the following calculation steps have been followed  
+(i) 
+The projected population figure for all age (0+) as on 1st October, 2026 from the 
+MoHFW report gender-wise separately for urban areas and total (i.e. rural and urban 
+areas combined) has been considered. The gender-wise population projections for all 
+age (0+) for rural areas has been obtained by subtracting the urban figures from the 
+total population projected. 
+ 
+(ii) 
+Using the sampling weights from PLFS the population proportion of male and female 
+of age 15 years and above among the total population is worked out for rural and 
+urban sectors. 
+ 
+(iii) 
+The proportion obtained from step (ii) is applied over the population projections 
+disaggregated by gender and sector to arrive at respective population projections of 
+age 15 years and above. The persons surveyed who have reported their gender as 
+transgender has not been considered for the projection exercise as separate 
+population projection for this gender category is not available in the MoHFW report.  
+ 
+(iv) 
+The Worker Population Ratio (WPR) in CWS for male and female of age 15 years 
+and above is applied on the projected population of age 15 years and above [arrived 
+following step (iii)] to generate estimates of the workers in absolute terms separately 
+for gender and sector categories. These component-wise worker estimates are 
+combined to arrive at the overall estimates. 
+The Table below describes how the steps mentioned above are applied for generating the worker 
+estimates for the quarter July - September, 2026 in absolute terms. It may be noted that estimated 
+totals 
+may 
+not 
+match 
+exactly 
+due 
+to 
+rounding-off 
+effects.
+ 
+1 https://www.mohfw-dohfw.gov.in/static/uploads/2025/10/1c3c2048814bd3747f44e661f8547055.pdf  
+",not_supported,"AI draft (claude-opus-5-6), checked by Rishiatweb",
+j050,citation,results/e6_readers_custom/patram_text_only,c034,en,text,What was the unemployment rate among urban women aged 15 and above in October 2026?,8.7% | 8.7 per cent,6.0,"plfs-monthly-bulletin-oct-2026, p.9"," 
+ 
+ 
+8 
+Monthly Bulletin, PLFS October, 2026 
+E. Unemployment Rate (UR) 
+UR 
+IN 
+CWS 
+ 
+The estimates of unemployed in CWS give an average picture of 
+unemployment in a short period of 7 days during the survey period.  
+ 
+ 
+A person was considered as unemployed in a week if he/she did not 
+work even for 1 hour on any day during the reference week but sought 
+or was available for work at least for 1 hour on any day during the 
+reference week 
+ 
+• UR (%) in CWS for persons of age 15 years and above in the country stood 
+at 4.9% in October, 2026. 
+• UR (%) in CWS for persons of age 15 years and above in rural areas stood 
+at 4.2% and was 6.7% in urban areas in October, 2026. 
+ 
+ 
+• UR (%) among rural male of age 
+15 years and above was 4.3% 
+during October, 2026. 
+ 
+• For rural female of the same age 
+group UR (%) during October, 
+2026 was found to be 3.8%. 
+ 
+• In urban areas UR (%) among 
+female of age 15 years and 
+above during October, 2026 was 
+8.7% 
+compared 
+to 
+6.0% 
+observed for male of the same 
+age group. 
+ 
+ 
+UR (%) in CWS among persons of age 15-29 years during October, 2026 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+UR (%) among male of age 
+15-29 years 
+UR (%) among female of age 15-
+29 years 
+UR (%) among persons of 
+age 15-29 years 
+14.7%
+female, 8.7
+female, 3.8
+male, 6.0
+male, 4.3
+0.0
+2.0
+4.0
+6.0
+8.0
+10.0
+12.0
+urban
+rural
+UR(%) in CWS
+UR  (%) in CWS during October, 2026 for male and 
+female of age 15 years and above
+13.8%
+17.4%
+",not_supported,"AI draft (claude-opus-5-6), checked by Rishiatweb",6.0 is the male rate; the page gives 8.7 for women

@@ -98,4 +98,6 @@ The Hindi questions are machine drafts written by an LLM (Claude Opus 5.5, recor
 
 Because acronyms and titles stay in Latin script, the Hindi questions are code-mixed. That is realistic, but it gives lexical retrieval (BM25) some English tokens to match. A fully Devanagari variant is not tested.
 
+All 153 pairs were checked on 28 Dec 2026, after the test runs, by one team member who reads Hindi, starting from an AI model's first pass; no wording was changed. Four rows carry a wording note in `review_comment`.
+
 `meta.translation.human_review` is `pending` until a Hindi reader checks the pair. `scripts/hindi_review_sheet.py export` writes all pairs to a CSV for review, and `apply` writes the verdicts back, keeping the machine draft of any corrected question. The write-up reports how many pairs were human-reviewed.

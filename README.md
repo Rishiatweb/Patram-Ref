@@ -57,7 +57,7 @@ On the custom set, direct Hindi loses 0.301 against English (p < 0.001), and tra
 | Hindi, direct | 0.453 | 0.476 (0.333–0.643) | 0.464 |
 | Hindi, translated first | 0.686 | 0.643 (0.500–0.786) | 0.640 |
 
-The judge agrees with ANLS on the readers (no significant difference from Patram) and on direct Hindi (0.238 below English, p = 0.003). Translating first gains 0.167 over direct Hindi, but on this score that is not significant (p = 0.08). Less context helps here too: a 4k text budget is judged correct on 0.810 against 0.714 for the final system's 8k (p = 0.03). Fixed rules decide most answers: the judge model decided 5 of the final system's 42, but every citation verdict is the model's. Its agreement with people has not been measured yet, so read citation support with care.
+The judge agrees with ANLS on the readers (no significant difference from Patram) and on direct Hindi (0.238 below English, p = 0.003). Translating first gains 0.167 over direct Hindi, but on this score that is not significant (p = 0.08). Less context helps here too: a 4k text budget is judged correct on 0.810 against 0.714 for the final system's 8k (p = 0.03). Fixed rules decide most answers: the judge model decided 5 of the final system's 42, but every citation verdict is the model's. On 50 checked labels, the judge matched all 30 answer labels and 17 of 20 citation labels (Cohen's kappa 0.57), so read citation support as approximate; see [how the labels were made](#judging-free-form-answers-custom-set).
 
 p-values are paired and not corrected for the number of comparisons. Per-question predictions and scores are in `results/`.
 
@@ -100,7 +100,7 @@ pytest                                       # runs without a GPU
 python scripts/download_benchmarks.py        # fixed MMLongBench-Doc and MP-DocVQA subsets (~800 MB, hash-checked)
 ```
 
-The benchmark subsets, their sources and licences are described in [data/manifests/benchmarks.md](data/manifests/benchmarks.md). The custom set has 53 questions over 17 public Government of India documents (Budget 2026-27, Economic Survey 2025-26, PLFS bulletins); the PDFs (40 MB) are committed in `data/pdfs/custom/`, with publisher and source URL in `data/manifests/documents.csv`. Every custom question and 100 benchmark questions also have a Hindi version, machine-drafted and awaiting review by a Hindi reader; see [data/manifests/SCHEMA.md](data/manifests/SCHEMA.md).
+The benchmark subsets, their sources and licences are described in [data/manifests/benchmarks.md](data/manifests/benchmarks.md). The custom set has 53 questions over 17 public Government of India documents (Budget 2026-27, Economic Survey 2025-26, PLFS bulletins); the PDFs (40 MB) are committed in `data/pdfs/custom/`, with publisher and source URL in `data/manifests/documents.csv`. Every custom question and 100 benchmark questions also have a Hindi version, machine-drafted; a team member who reads Hindi checked all 153 and changed none; see [data/manifests/SCHEMA.md](data/manifests/SCHEMA.md).
 
 ### BharatGen's hosted API (no GPU)
 
@@ -288,7 +288,16 @@ python scripts/run_eval.py --config configs/final.yaml --set name=final_custom -
   --set model.endpoint=bharatgen-api --rescore       # adds judge_correct, citation_support
 ```
 
-Agreement with people: `python scripts/judge_agreement.py sample --run results/<experiment>/<variant> --n 50` writes `data/manifests/judge_labels.csv` without the judge's verdicts; a person fills the `label` column; `python scripts/judge_agreement.py report` gives agreement, Cohen's kappa and every disagreement in `results/judge/agreement.json`.
+**Checking the judge.** 50 items (30 answers and 20 cited pages, a seeded draw from four of the English runs) were labelled. An AI model (Claude Opus 5.6) drafted every label with a note on borderline cases, and one team member checked them all and changed none. The checker saw the drafts, and the drafting model had already seen a few of the judge's verdicts, so this is weaker evidence than independent human labels.
+
+| Items | Judge matches the label | Cohen's kappa |
+| --- | --- | --- |
+| Answers | 30 of 30 (fixed rules decided 22, the judge model 8) | 1.00 |
+| Cited pages | 17 of 20 (all decided by the judge model) | 0.57 |
+
+In the three mismatches, the judge accepted two pages whose figures contradict the answer or belong to another column, and rejected one page whose chart supports it. Labels are in `data/manifests/judge_labels.csv`, results in `results/judge/agreement.json`.
+
+To repeat this: `python scripts/judge_agreement.py sample --run results/<experiment>/<variant> --n 50` writes `data/manifests/judge_labels.csv` without the judge's verdicts; a person fills the `label` column; `python scripts/judge_agreement.py report` gives agreement, Cohen's kappa and every disagreement in `results/judge/agreement.json`.
 
 ## Experiments
 
@@ -307,7 +316,7 @@ Agreement with people: `python scripts/judge_agreement.py sample --run results/<
 
 - Text budgets count four characters as one token, not Patram's own tokens. Image pages are budgeted at 2,500 tokens; we later measured 2,824. Both were kept, so all results stay comparable.
 - Not run, for lack of time: the reranker, 2×2 page tiles and Docling's own chunker.
-- No Hindi reader has checked the machine-drafted Hindi questions, and no person has checked the judge's verdicts.
+- The labels used to check the judge were drafted by an AI model and checked by one person, not labelled independently.
 
 ## Affiliation
 
