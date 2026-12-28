@@ -4,9 +4,8 @@ Start the server with the patch shipped in the model repo (see README):
     bash ./Patram1.5-7B/vllm_patch/launch_vllm.sh <gpu> 8000 ./Patram1.5-7B
 
 The parse prompts follow the formats the model card lists (Markdown, HTML, JSON); their exact
-wording is our own until checked against the model repo's examples/vllm_examples.py, which
-is gated (TODO day 1: compare once the model is downloaded). The element and answer prompts
-are our own and must be checked on real pages.
+wording is our own and has not been compared with the model repo's gated
+examples/vllm_examples.py. The element and answer prompts are our own too.
 """
 
 from __future__ import annotations
@@ -28,7 +27,7 @@ PARSE_PROMPTS = {
     "json": "Parse this document to JSON.",
 }
 
-# E3 element-region parsing; {element} is "tables", "charts", ... TODO: verify wording on real pages.
+# E3 element-region parsing; {element} is "tables", "charts", ...
 ELEMENT_PROMPT = "Give me every {element} on this page as {fmt_name}, including its title, headers, units and caption."
 FORMAT_NAMES = {"markdown": "Markdown", "html": "HTML", "json": "JSON"}
 

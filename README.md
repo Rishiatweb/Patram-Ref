@@ -67,7 +67,7 @@ p-values are paired and not corrected for the number of comparisons. Per-questio
 PDFs → page images (doc_id, 0-based page_index, printed page_label)
      → Patram parse (markdown | html | json; whole_page | element_crop | tile_2x2), cached
      → chunks (fixed | page | element-aware)
-     → index (BM25 + bge-m3, reciprocal rank fusion, optional reranker)
+     → index (BM25 + bge-m3, reciprocal rank fusion)
      → Patram answer from evidence text + up to 3 page images
      → answer with [doc, page] citations, or "not found"
 ```
@@ -88,7 +88,7 @@ PDFs → page images (doc_id, 0-based page_index, printed page_label)
 | `results/env/` | GPU server record and smoke-test report |
 | `results/parse/<job>/<format>/report.json` | bulk-parse report: failures, truncated outputs, invalid JSON, latency, throughput, provenance |
 | `requirements/` | lockfile for the GPU machine and how to rebuild it |
-| `scripts/` | `run_eval.py`, `parse_corpus.py`, `download_benchmarks.py`, `smoke_patram.py`, `model_manifest.py`, `gpu/setup_server.sh`, `gpu/kaggle_serve.py`, custom-set and Hindi tools |
+| `scripts/` | `run_eval.py`, `reproduce.py`, `parse_corpus.py`, `download_benchmarks.py`, `smoke_patram.py`, `model_manifest.py`, `gpu/setup_server.sh`, `gpu/kaggle_serve.py`, custom-set and Hindi tools |
 | `app/demo.py` | Gradio demo |
 | `docs/` | experiment plan |
 
@@ -244,10 +244,27 @@ python scripts/translate_queries.py --check    # offline: every Hindi question t
 python scripts/run_eval.py --config configs/experiments/e1_format.yaml
 python scripts/run_eval.py --config configs/final.yaml --limit 20                 # quick check
 python scripts/run_eval.py --config configs/final.yaml --set retrieve.method=bm25  # one-off override
+```
 
-# Reproduce without a GPU
-python scripts/run_eval.py --config configs/final.yaml --offline   # parse and answer caches only
-python scripts/run_eval.py --config configs/final.yaml --rescore   # re-score saved predictions
+Without your own Patram server, add `--set model.endpoint=bharatgen-api` to `patram-ref`, `parse_corpus.py` and `run_eval.py`, and `--endpoint bharatgen-api` to `bulk_parse.py`. The demo picks the API by itself when `PATRAM_API_KEY` is set.
+
+### Reproduce our results
+
+No GPU, API key or model download is needed. The [release](https://github.com/Rishiatweb/Patram-Ref/releases/tag/caches-2026-12-28) holds the cached Patram and Docling output, the judge's verdicts (9.5 MB) and the search vectors (152 MB).
+
+```bash
+pip install -e .[retrieval,benchmarks,dev]
+python scripts/download_benchmarks.py                     # ~800 MB, hash-checked
+gh release download caches-2026-12-28 --repo Rishiatweb/Patram-Ref --dir dist   # or download the 4 files into dist/
+python scripts/cache_archive.py unpack dist/patram-cache-02bef1fe.tar.gz
+python scripts/cache_archive.py unpack dist/patram-embeddings.tar.gz
+
+python scripts/reproduce.py final_      # rebuild the final system's results and compare with results/
+python scripts/reproduce.py             # the same for every committed result set
+
+# One experiment's full table, with confidence intervals and paired differences (rewrites results/final_custom)
+python scripts/run_eval.py --config configs/final.yaml --set name=final_custom --set data.benchmark=custom \
+  --set model.endpoint=bharatgen-api --offline
 ```
 
 ## Judging free-form answers (custom set)
@@ -280,18 +297,17 @@ Agreement with people: `python scripts/judge_agreement.py sample --run results/<
 | `e1_format` | Markdown vs HTML vs JSON |
 | `e2_chunking` | fixed vs page vs element-aware chunks |
 | `e2x_format_x_chunking` | does the best format change with the chunking? |
-| `e3_crop` | whole page vs element-region parsing vs 2×2 tiles (table and chart questions) |
+| `e3_crop` | whole page vs element-region parsing (table and chart questions) |
 | `e4_abstention` | abstention prompt vs forced answer |
 | `e5_hindi` | English vs Hindi searched directly vs Hindi translated first |
 | `e6_readers` | Patram vs Docling vs PyMuPDF, with identical downstream steps |
-| `e7_components` | page images, retriever, reranker, context budget, contents of element chunks |
+| `e7_components` | page images, retriever, context budget |
 
-## Not implemented yet
+## Known gaps
 
-Each stub is marked `TODO` in the code:
-
-- Real tokenizer and measured image-token cost (`tokens.py`, `answer.image_token_estimate`)
-- Prompt wording to check on real pages: element prompt, answer prompt, and the shape of Patram's JSON output
+- Text budgets count four characters as one token, not Patram's own tokens. Image pages are budgeted at 2,500 tokens; we later measured 2,824. Both were kept, so all results stay comparable.
+- Not run, for lack of time: the reranker, 2×2 page tiles and Docling's own chunker.
+- No Hindi reader has checked the machine-drafted Hindi questions, and no person has checked the judge's verdicts.
 
 ## Affiliation
 

@@ -87,7 +87,7 @@ def _write(out: Path, files: list[Path]) -> None:
             info.size, info.mtime, info.mode = len(data), 0, 0o644
             tar.addfile(info, io.BytesIO(data))
     digest = sha256(out)
-    out.with_name(out.name + ".sha256").write_text(f"{digest}  {out.name}\n", encoding="utf-8")
+    out.with_name(out.name + ".sha256").write_bytes(f"{digest}  {out.name}\n".encode())  # bytes: sha256sum rejects CRLF
     print(f"{out} ({len(files)} files, {out.stat().st_size / 1e6:.1f} MB)\nsha256 {digest}")
 
 
