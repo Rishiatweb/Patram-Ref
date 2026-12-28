@@ -1,9 +1,8 @@
 """Token counting for context budgets.
 
-TODO(day 1): replace the character heuristic with Patram's tokenizer
-(``AutoTokenizer.from_pretrained(model_id, trust_remote_code=True)``) once the model is
-available, and measure the real image-token cost per page for ``answer.image_token_estimate``.
-Budgets must be compared with the same counter across all configurations.
+Counts are an estimate, four characters per token, unless a tokenizer is set. The frozen
+system and every committed result use the estimate, so budgets are comparable with each other
+but are not exact token counts.
 """
 
 from __future__ import annotations

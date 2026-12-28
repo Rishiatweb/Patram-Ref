@@ -7,7 +7,7 @@ Subsets are fixed by `mmlongbench_subset.json` and `mp_docvqa_subset.json` in th
 | MMLongBench-Doc | [yubo2333/MMLongBench-Doc](https://huggingface.co/datasets/yubo2333/MMLongBench-Doc) at revision in manifest | Project repository [mayubo2333/MMLongBench-Doc](https://github.com/mayubo2333/MMLongBench-Doc) is Apache-2.0; the dataset card states no licence; the PDFs are public documents under their publishers' terms | all 1,091 questions, split dev/test by document |
 | MP-DocVQA | [lmms-lab-encoder/MP-DocVQA](https://huggingface.co/datasets/lmms-lab-encoder/MP-DocVQA) (ungated mirror of the [RRC release](https://rrc.cvc.uab.es/?ch=17)) at revision in manifest | MIT, per the authors' dataset card ([rubentito/mp-docvqa](https://huggingface.co/datasets/rubentito/mp-docvqa)); page images come from the UCSF Industry Documents Library via DocVQA | validation (test answers are hidden), split dev/test by document |
 
-Whether parsed text of these documents may be published with the caches is open (issue #26).
+The [cache release](https://github.com/Rishiatweb/Patram-Ref/releases/tag/caches-2026-12-28) contains text that the readers extracted from these documents, for research and to reproduce our results. It contains no PDFs or page images. To have a document's text removed, open an issue.
 
 ## Selection
 

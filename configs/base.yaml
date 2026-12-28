@@ -53,7 +53,7 @@ answer:
   context_budget_tokens: 8000  # evidence text only; page images come on top
   use_page_images: true
   max_page_images: 3
-  image_token_estimate: 2500  # TODO day 1: measure real image tokens per page
+  image_token_estimate: 2500  # measured later: 2,824 at 144 DPI; kept, because every result used 2500
   max_answer_tokens: 512
   abstain: true
   reasoning: false          # true: work step by step before the answer (raise max_answer_tokens too)
