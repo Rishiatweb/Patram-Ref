@@ -10,8 +10,10 @@ from the retrieved evidence. Uploaded documents' text and answers are cached in
 ``data/cache/demo``, apart from the experiment caches, so ``scripts/cache_archive.py`` never
 packs them for publishing. Its API credits are therefore logged and capped separately too.
 
-It listens on this computer only. ``--share`` makes a public link: anyone who has it can
-upload files and spend your API credits.
+It listens on this computer only. ``--share`` makes a public link, and ``--host 0.0.0.0``
+accepts connections from outside (needed on a hosting service). Either way, anyone who can
+open the page can upload files and spend your API credits, so set a spending cap with
+``--set model.endpoints.bharatgen-api.budget_credits=N``.
 """
 
 from __future__ import annotations
@@ -225,13 +227,14 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--endpoint", help="model.endpoint: local or bharatgen-api (default: the API if its key is set)")
     ap.add_argument("--retriever", choices=["hybrid", "dense", "bm25"], help="default: hybrid if FlagEmbedding is installed")
     ap.add_argument("--max-pages", type=int, default=100, help="limit per upload; each page costs API credits")
+    ap.add_argument("--host", default="127.0.0.1", help="address to listen on; 0.0.0.0 lets others connect")
     ap.add_argument("--port", type=int, default=7860)
     ap.add_argument("--share", action="store_true", help="public link: anyone who has it can spend your credits")
     ap.add_argument("--set", action="append", metavar="KEY=VALUE", help="config override")
     a = ap.parse_args(argv)
     cfg = make_config(a)
     print(f"Patram endpoint: {cfg['model']['endpoint']}; retrieval: {cfg['retrieve']['method']}")
-    build_ui(cfg, a.max_pages).queue().launch(server_name="127.0.0.1", server_port=a.port, share=a.share)
+    build_ui(cfg, a.max_pages).queue().launch(server_name=a.host, server_port=a.port, share=a.share)
 
 
 if __name__ == "__main__":
